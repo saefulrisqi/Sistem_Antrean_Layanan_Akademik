@@ -37,7 +37,7 @@ Output JSON:
 
 ## Output tipe apa aja
 
-**ANSWER** — KB match ketemu
+**ANSWER** - KB match ketemu
 ```json
 {
   "assignment_id": 1,
@@ -48,7 +48,7 @@ Output JSON:
 }
 ```
 
-**ESCALATE** — Butuh manusia (cuti, perubahan data, dll)
+**ESCALATE** - Butuh manusia (cuti, perubahan data, dll)
 ```json
 {
   "assignment_id": 3,
@@ -58,7 +58,7 @@ Output JSON:
 }
 ```
 
-**TEMPLATE** — Fallback kalo KB kosong
+**TEMPLATE** - Fallback kalo KB kosong
 ```json
 {
   "assignment_id": 2,
@@ -113,7 +113,7 @@ Field lain boleh tapi bakal di-filter (privacy):
 
 Auto-load dari `/knowledge-base/`:
 - `template_permasalahan.json` — 33 KB entries
-- `dataset_permasalahan_akademik.json` — 165 keluhan untuk matching
+- `dataset_permasalahan_akademik.json` - 165 keluhan untuk matching
 
 Jangan perlu pass dari backend.
 
@@ -129,6 +129,6 @@ Harus output: `Passed: 5/5`
 ## Notes
 
 - KB search gunakan keyword matching + user_type filter
-- Jika KB ga match, coba 9Router API (kalo mode production)
+- Jika KB tidak match, coba 9Router API (kalo mode production)
 - Jika 9Router gagal/timeout, return ESCALATE
 - Private fields otomatis dihapus sebelum kirim ke API
