@@ -101,10 +101,10 @@ Mode `demo` buat testing. Pake `9router` kalo mau API real.
 ## Input yang dibutuh
 
 Minimal:
-- `description` — pertanyaan user
-- `category_id` — tipe tiket (ACADEMIC, TECHNICAL, OFFICIAL_ACTION, dll)
-- `service_id` — service code (LM001, LD005, dll)
-- `user_type` — mahasiswa atau dosen
+- `description` - pertanyaan user
+- `category_id` - tipe tiket (ACADEMIC, TECHNICAL, OFFICIAL_ACTION, dll)
+- `service_id` - service code (LM001, LD005, dll)
+- `user_type` - mahasiswa atau dosen
 
 Field lain boleh tapi bakal di-filter (privacy):
 - user_id, user_email, user_phone, dll
