@@ -3,110 +3,198 @@
   "metode_estimasi": {
     "nama": "Moving Average",
     "jumlah_transaksi_maksimal": 20,
-    "batas_minimum_transaksi": 5,
-    "aturan_data_kurang": "Jika transaksi kurang dari 5, gunakan durasi bawaan simulasi.",
-    "aturan_pencilan": "Durasi lebih dari 3 kali median tidak digunakan dalam perhitungan."
+    "jumlah_transaksi_minimal": 5,
+    "metode_jika_data_kurang": "Menggunakan durasi bawaan simulasi",
+    "metode_penanganan_pencilan": "Mengabaikan durasi yang lebih dari 3 kali median",
+    "keterangan": "Estimasi dihitung berdasarkan maksimal 20 transaksi terakhir untuk setiap layanan."
   },
-  "aturan_spm": {
-    "spm_menit": 15,
-    "keterangan": "Nilai SPM digunakan sebagai asumsi simulasi untuk seluruh layanan."
-  },
-  "data_layanan": [
+  "standar_spm_menit": 15,
+  "klasifikasi_spm": [
     {
-      "id_durasi": "DR001",
-      "id_layanan": "LM001",
+      "status": "AMAN",
+      "kondisi": "Estimasi waktu tunggu kurang dari atau sama dengan 80% SPM.",
+      "tindakan": "Tidak memerlukan tindakan khusus."
+    },
+    {
+      "status": "WASPADA",
+      "kondisi": "Estimasi waktu tunggu lebih dari 80% dan kurang dari atau sama dengan 100% SPM.",
+      "tindakan": "Tiket ditandai sebagai peringatan pada dashboard petugas."
+    },
+    {
+      "status": "BERISIKO",
+      "kondisi": "Estimasi waktu tunggu melebihi SPM.",
+      "tindakan": "Tiket ditandai sebagai berisiko dan admin dapat menerima peringatan."
+    }
+  ],
+  "durasi_layanan": [
+    {
+      "service_id": "LM001",
       "nama_layanan": "Konsultasi Kartu Rencana Studi",
-      "durasi_bawaan_menit": 8
+      "durasi_bawaan_menit": 8,
+      "tingkat_kesulitan": "SEDANG",
+      "indikator_keberhasilan": [
+        "Pertanyaan mahasiswa mendapatkan penjelasan.",
+        "Kendala pengisian KRS mendapatkan solusi atau tindak lanjut."
+      ]
     },
     {
-      "id_durasi": "DR002",
-      "id_layanan": "LM002",
+      "service_id": "LM002",
       "nama_layanan": "Pengajuan Surat Aktif Kuliah",
-      "durasi_bawaan_menit": 5
+      "durasi_bawaan_menit": 5,
+      "tingkat_kesulitan": "MUDAH",
+      "indikator_keberhasilan": [
+        "Persyaratan pengajuan telah diperiksa.",
+        "Pengajuan surat berhasil dicatat dan mendapatkan tindak lanjut."
+      ]
     },
     {
-      "id_durasi": "DR003",
-      "id_layanan": "LM003",
+      "service_id": "LM003",
       "nama_layanan": "Pengajuan Surat Keterangan",
-      "durasi_bawaan_menit": 5
+      "durasi_bawaan_menit": 5,
+      "tingkat_kesulitan": "MUDAH",
+      "indikator_keberhasilan": [
+        "Jenis dan tujuan surat telah diketahui.",
+        "Pengajuan berhasil dicatat dan diteruskan sesuai prosedur."
+      ]
     },
     {
-      "id_durasi": "DR004",
-      "id_layanan": "LM004",
+      "service_id": "LM004",
       "nama_layanan": "Perbaikan Data Akademik",
-      "durasi_bawaan_menit": 10
+      "durasi_bawaan_menit": 10,
+      "tingkat_kesulitan": "SULIT",
+      "indikator_keberhasilan": [
+        "Kesalahan data berhasil diidentifikasi.",
+        "Bukti pendukung telah diperiksa jika diperlukan.",
+        "Permohonan perbaikan diteruskan kepada petugas berwenang."
+      ]
     },
     {
-      "id_durasi": "DR005",
-      "id_layanan": "LM005",
+      "service_id": "LM005",
       "nama_layanan": "Konsultasi Nilai Akademik",
-      "durasi_bawaan_menit": 8
+      "durasi_bawaan_menit": 8,
+      "tingkat_kesulitan": "SEDANG",
+      "indikator_keberhasilan": [
+        "Permasalahan nilai berhasil diidentifikasi.",
+        "Mahasiswa mendapatkan penjelasan atau tindak lanjut."
+      ]
     },
     {
-      "id_durasi": "DR006",
-      "id_layanan": "LM006",
+      "service_id": "LM006",
       "nama_layanan": "Pengaduan Kendala Perkuliahan",
-      "durasi_bawaan_menit": 12
+      "durasi_bawaan_menit": 12,
+      "tingkat_kesulitan": "SEDANG",
+      "indikator_keberhasilan": [
+        "Pengaduan berhasil dicatat.",
+        "Kronologi permasalahan telah diterima.",
+        "Pengaduan diteruskan kepada pihak terkait jika diperlukan."
+      ]
     },
     {
-      "id_durasi": "DR007",
-      "id_layanan": "LM007",
+      "service_id": "LM007",
       "nama_layanan": "Pengajuan Cuti Akademik",
-      "durasi_bawaan_menit": 10
+      "durasi_bawaan_menit": 10,
+      "tingkat_kesulitan": "SULIT",
+      "indikator_keberhasilan": [
+        "Persyaratan pengajuan telah diperiksa.",
+        "Dokumen pendukung telah diterima jika diperlukan.",
+        "Pengajuan diteruskan kepada petugas berwenang."
+      ]
     },
     {
-      "id_durasi": "DR008",
-      "id_layanan": "LM008",
+      "service_id": "LM008",
       "nama_layanan": "Konsultasi Tugas Akhir",
-      "durasi_bawaan_menit": 12
+      "durasi_bawaan_menit": 12,
+      "tingkat_kesulitan": "SEDANG",
+      "indikator_keberhasilan": [
+        "Permasalahan tugas akhir berhasil diidentifikasi.",
+        "Mahasiswa mendapatkan arahan atau informasi tahapan berikutnya."
+      ]
     },
     {
-      "id_durasi": "DR009",
-      "id_layanan": "LM009",
+      "service_id": "LM009",
       "nama_layanan": "Pengaduan Kesalahan Sistem Akademik",
-      "durasi_bawaan_menit": 12
+      "durasi_bawaan_menit": 12,
+      "tingkat_kesulitan": "SULIT",
+      "indikator_keberhasilan": [
+        "Gangguan sistem berhasil dicatat.",
+        "Informasi pendukung gangguan telah diterima.",
+        "Laporan diteruskan kepada petugas teknis jika diperlukan."
+      ]
     },
     {
-      "id_durasi": "DR010",
-      "id_layanan": "LD001",
+      "service_id": "LD001",
       "nama_layanan": "Pengajuan Surat Tugas",
-      "durasi_bawaan_menit": 5
+      "durasi_bawaan_menit": 5,
+      "tingkat_kesulitan": "MUDAH",
+      "indikator_keberhasilan": [
+        "Informasi kegiatan telah diterima.",
+        "Persyaratan pengajuan telah diperiksa.",
+        "Pengajuan diteruskan untuk proses administrasi."
+      ]
     },
     {
-      "id_durasi": "DR011",
-      "id_layanan": "LD002",
+      "service_id": "LD002",
       "nama_layanan": "Perbaikan Data Dosen",
-      "durasi_bawaan_menit": 10
+      "durasi_bawaan_menit": 10,
+      "tingkat_kesulitan": "SULIT",
+      "indikator_keberhasilan": [
+        "Kesalahan data berhasil diidentifikasi.",
+        "Bukti pendukung telah diperiksa jika diperlukan.",
+        "Permohonan diteruskan kepada petugas berwenang."
+      ]
     },
     {
-      "id_durasi": "DR012",
-      "id_layanan": "LD003",
+      "service_id": "LD003",
       "nama_layanan": "Konsultasi Beban Mengajar",
-      "durasi_bawaan_menit": 8
+      "durasi_bawaan_menit": 8,
+      "tingkat_kesulitan": "SEDANG",
+      "indikator_keberhasilan": [
+        "Permasalahan beban mengajar berhasil diidentifikasi.",
+        "Dosen mendapatkan informasi atau arahan yang dibutuhkan."
+      ]
     },
     {
-      "id_durasi": "DR013",
-      "id_layanan": "LD004",
-      "nama_layanan": "Pengajuan Perubahan Jadwal Kuliah",
-      "durasi_bawaan_menit": 10
+      "service_id": "LD004",
+      "nama_layanan": "Perubahan Jadwal Kuliah",
+      "durasi_bawaan_menit": 10,
+      "tingkat_kesulitan": "SULIT",
+      "indikator_keberhasilan": [
+        "Informasi jadwal yang ingin diubah telah diterima.",
+        "Alasan perubahan telah dicatat.",
+        "Pengajuan diteruskan untuk pemeriksaan dan koordinasi."
+      ]
     },
     {
-      "id_durasi": "DR014",
-      "id_layanan": "LD005",
+      "service_id": "LD005",
       "nama_layanan": "Pengaduan Kendala Sistem Akademik",
-      "durasi_bawaan_menit": 12
+      "durasi_bawaan_menit": 12,
+      "tingkat_kesulitan": "SULIT",
+      "indikator_keberhasilan": [
+        "Gangguan sistem berhasil dicatat.",
+        "Informasi pendukung gangguan telah diterima.",
+        "Laporan diteruskan kepada petugas teknis jika diperlukan."
+      ]
     },
     {
-      "id_durasi": "DR015",
-      "id_layanan": "LD006",
+      "service_id": "LD006",
       "nama_layanan": "Konsultasi Administrasi Nilai",
-      "durasi_bawaan_menit": 8
+      "durasi_bawaan_menit": 8,
+      "tingkat_kesulitan": "SEDANG",
+      "indikator_keberhasilan": [
+        "Permasalahan administrasi nilai berhasil diidentifikasi.",
+        "Dosen mendapatkan penjelasan atau tindak lanjut."
+      ]
     },
     {
-      "id_durasi": "DR016",
-      "id_layanan": "LD007",
+      "service_id": "LD007",
       "nama_layanan": "Pengajuan Dokumen Akademik",
-      "durasi_bawaan_menit": 5
+      "durasi_bawaan_menit": 5,
+      "tingkat_kesulitan": "MUDAH",
+      "indikator_keberhasilan": [
+        "Jenis dan tujuan dokumen telah diketahui.",
+        "Persyaratan pengajuan telah diperiksa.",
+        "Pengajuan diteruskan sesuai prosedur."
+      ]
     }
   ]
 }

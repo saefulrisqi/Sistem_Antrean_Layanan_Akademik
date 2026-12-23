@@ -1,0 +1,195 @@
+
+[
+  {
+    "id": "PS001",
+    "id_layanan": "LM001",
+    "nama_layanan": "Pengisian KRS",
+    "langkah_penyelesaian": [
+      "Meminta NIM, semester, dan mata kuliah yang ingin diambil.",
+      "Memeriksa kelengkapan informasi pengajuan.",
+      "Mengarahkan mahasiswa untuk memeriksa informasi KRS melalui sistem akademik.",
+      "Mengalihkan kepada petugas jika terdapat kendala atau membutuhkan perubahan data."
+    ],
+    "perlu_verifikasi_petugas": true
+  },
+  {
+    "id": "PS002",
+    "id_layanan": "LM002",
+    "nama_layanan": "Surat Keterangan Aktif Kuliah",
+    "langkah_penyelesaian": [
+      "Meminta NIM dan keperluan surat.",
+      "Memeriksa kelengkapan informasi pemohon.",
+      "Mengarahkan pengajuan kepada petugas administrasi.",
+      "Petugas memeriksa data dan memproses penerbitan surat sesuai ketentuan."
+    ],
+    "perlu_verifikasi_petugas": true
+  },
+  {
+    "id": "PS003",
+    "id_layanan": "LM003",
+    "nama_layanan": "Surat Keterangan",
+    "langkah_penyelesaian": [
+      "Meminta NIM, jenis surat, dan keperluan.",
+      "Memeriksa kelengkapan informasi pengajuan.",
+      "Mengalihkan pengajuan kepada petugas administrasi.",
+      "Petugas memeriksa dan memproses permohonan sesuai ketentuan."
+    ],
+    "perlu_verifikasi_petugas": true
+  },
+  {
+    "id": "PS004",
+    "id_layanan": "LM004",
+    "nama_layanan": "Perbaikan Data Akademik",
+    "langkah_penyelesaian": [
+      "Meminta NIM dan data yang ingin diperbaiki.",
+      "Meminta informasi data yang seharusnya serta bukti pendukung.",
+      "Memeriksa kelengkapan informasi dan dokumen.",
+      "Mengalihkan permohonan kepada petugas untuk verifikasi dan perbaikan data."
+    ],
+    "perlu_verifikasi_petugas": true
+  },
+  {
+    "id": "PS005",
+    "id_layanan": "LM005",
+    "nama_layanan": "Konsultasi Nilai",
+    "langkah_penyelesaian": [
+      "Meminta NIM, mata kuliah, semester, dan permasalahan nilai.",
+      "Meminta penjelasan mengenai ketidaksesuaian yang ditemukan.",
+      "Memberikan panduan awal mengenai pemeriksaan informasi nilai.",
+      "Mengalihkan kepada petugas jika diperlukan pemeriksaan atau klarifikasi."
+    ],
+    "perlu_verifikasi_petugas": true
+  },
+  {
+    "id": "PS006",
+    "id_layanan": "LM006",
+    "nama_layanan": "Kendala Perkuliahan",
+    "langkah_penyelesaian": [
+      "Meminta NIM, mata kuliah, dan jenis kendala.",
+      "Meminta penjelasan mengenai kendala yang dialami.",
+      "Memberikan panduan awal berdasarkan informasi yang tersedia.",
+      "Mengalihkan kepada petugas jika kendala belum dapat diselesaikan."
+    ],
+    "perlu_verifikasi_petugas": false
+  },
+  {
+    "id": "PS007",
+    "id_layanan": "LM007",
+    "nama_layanan": "Cuti Akademik",
+    "langkah_penyelesaian": [
+      "Meminta NIM, semester, dan alasan pengajuan cuti.",
+      "Meminta dokumen pendukung sesuai kebutuhan pengajuan.",
+      "Memeriksa kelengkapan informasi dan dokumen.",
+      "Mengalihkan permohonan kepada petugas untuk verifikasi dan keputusan."
+    ],
+    "perlu_verifikasi_petugas": true
+  },
+  {
+    "id": "PS008",
+    "id_layanan": "LM008",
+    "nama_layanan": "Konsultasi Tugas Akhir",
+    "langkah_penyelesaian": [
+      "Meminta NIM, judul tugas akhir, dan topik konsultasi.",
+      "Memahami permasalahan yang ingin dikonsultasikan.",
+      "Memberikan arahan awal berdasarkan informasi yang tersedia.",
+      "Mengarahkan mahasiswa kepada dosen pembimbing jika membutuhkan konsultasi akademik langsung."
+    ],
+    "perlu_verifikasi_petugas": false
+  },
+  {
+    "id": "PS009",
+    "id_layanan": "LM009",
+    "nama_layanan": "Pengaduan Kesalahan Sistem Akademik",
+    "langkah_penyelesaian": [
+      "Meminta NIM, nama sistem, dan deskripsi kendala.",
+      "Meminta bukti tangkapan layar jika tersedia.",
+      "Memeriksa informasi awal mengenai kendala.",
+      "Mengalihkan laporan kepada petugas teknis jika membutuhkan pemeriksaan sistem."
+    ],
+    "perlu_verifikasi_petugas": false
+  },
+  {
+    "id": "PS010",
+    "id_layanan": "LD001",
+    "nama_layanan": "Pengajuan Surat Tugas",
+    "langkah_penyelesaian": [
+      "Meminta NIDN, nama kegiatan, dan tanggal kegiatan.",
+      "Memeriksa dokumen pendukung jika diperlukan.",
+      "Memeriksa kelengkapan informasi pengajuan.",
+      "Mengalihkan permohonan kepada petugas untuk verifikasi dan pemrosesan."
+    ],
+    "perlu_verifikasi_petugas": true
+  },
+  {
+    "id": "PS011",
+    "id_layanan": "LD002",
+    "nama_layanan": "Perbaikan Data Dosen",
+    "langkah_penyelesaian": [
+      "Meminta NIDN dan data yang ingin diperbaiki.",
+      "Meminta data yang seharusnya serta bukti pendukung.",
+      "Memeriksa kelengkapan informasi.",
+      "Mengalihkan permohonan kepada petugas untuk verifikasi dan perbaikan."
+    ],
+    "perlu_verifikasi_petugas": true
+  },
+  {
+    "id": "PS012",
+    "id_layanan": "LD003",
+    "nama_layanan": "Konsultasi Beban Mengajar",
+    "langkah_penyelesaian": [
+      "Meminta NIDN, semester, dan jumlah SKS.",
+      "Meminta penjelasan mengenai permasalahan beban mengajar.",
+      "Memberikan panduan awal berdasarkan informasi yang tersedia.",
+      "Mengalihkan kepada petugas jika membutuhkan pemeriksaan data."
+    ],
+    "perlu_verifikasi_petugas": false
+  },
+  {
+    "id": "PS013",
+    "id_layanan": "LD004",
+    "nama_layanan": "Perubahan Jadwal Kuliah",
+    "langkah_penyelesaian": [
+      "Meminta NIDN dan mata kuliah yang jadwalnya ingin diubah.",
+      "Meminta jadwal awal, jadwal usulan, dan alasan perubahan.",
+      "Memeriksa kelengkapan informasi pengajuan.",
+      "Mengalihkan kepada petugas untuk pemeriksaan dan keputusan perubahan jadwal."
+    ],
+    "perlu_verifikasi_petugas": true
+  },
+  {
+    "id": "PS014",
+    "id_layanan": "LD005",
+    "nama_layanan": "Pengaduan Kendala Sistem Akademik",
+    "langkah_penyelesaian": [
+      "Meminta NIDN, nama sistem, dan deskripsi kendala.",
+      "Meminta bukti tangkapan layar jika tersedia.",
+      "Memeriksa informasi awal mengenai kendala.",
+      "Mengalihkan laporan kepada petugas teknis jika membutuhkan pemeriksaan sistem."
+    ],
+    "perlu_verifikasi_petugas": false
+  },
+  {
+    "id": "PS015",
+    "id_layanan": "LD006",
+    "nama_layanan": "Konsultasi Administrasi Nilai",
+    "langkah_penyelesaian": [
+      "Meminta NIDN, mata kuliah, dan semester.",
+      "Meminta penjelasan mengenai permasalahan administrasi nilai.",
+      "Memeriksa kelengkapan informasi.",
+      "Mengalihkan kepada petugas untuk pemeriksaan dan klarifikasi."
+    ],
+    "perlu_verifikasi_petugas": true
+  },
+  {
+    "id": "PS016",
+    "id_layanan": "LD007",
+    "nama_layanan": "Pengajuan Dokumen Akademik",
+    "langkah_penyelesaian": [
+      "Meminta NIDN, jenis dokumen, dan keperluan.",
+      "Memeriksa kelengkapan informasi pengajuan.",
+      "Mengalihkan permohonan kepada petugas administrasi.",
+      "Petugas memeriksa dan memproses permohonan sesuai ketentuan."
+    ],
+    "perlu_verifikasi_petugas": true
+  }
+]

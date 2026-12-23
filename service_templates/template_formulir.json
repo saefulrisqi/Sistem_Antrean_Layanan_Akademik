@@ -1,0 +1,696 @@
+
+[
+  {
+    "id": "TF001",
+    "id_layanan": "LM001",
+    "nama_formulir": "Formulir Pengajuan KRS",
+    "field": [
+      {
+        "nama": "nim",
+        "label": "NIM",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true,
+          "format": "angka",
+          "panjang": "sesuai_ketentuan_kampus"
+        }
+      },
+      {
+        "nama": "semester",
+        "label": "Semester",
+        "tipe": "number",
+        "wajib": true,
+        "validasi": {
+          "bilangan_bulat": true,
+          "minimal": 1
+        }
+      },
+      {
+        "nama": "mata_kuliah",
+        "label": "Mata Kuliah yang Dipilih",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "TF002",
+    "id_layanan": "LM002",
+    "nama_formulir": "Formulir Surat Aktif Kuliah",
+    "field": [
+      {
+        "nama": "nim",
+        "label": "NIM",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true,
+          "format": "angka",
+          "panjang": "sesuai_ketentuan_kampus"
+        }
+      },
+      {
+        "nama": "keperluan",
+        "label": "Keperluan Surat",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "TF003",
+    "id_layanan": "LM003",
+    "nama_formulir": "Formulir Surat Keterangan",
+    "field": [
+      {
+        "nama": "nim",
+        "label": "NIM",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true,
+          "format": "angka",
+          "panjang": "sesuai_ketentuan_kampus"
+        }
+      },
+      {
+        "nama": "jenis_surat",
+        "label": "Jenis Surat",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true
+        }
+      },
+      {
+        "nama": "keperluan",
+        "label": "Keperluan Surat",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "TF004",
+    "id_layanan": "LM004",
+    "nama_formulir": "Formulir Perbaikan Data Akademik",
+    "field": [
+      {
+        "nama": "nim",
+        "label": "NIM",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true,
+          "format": "angka",
+          "panjang": "sesuai_ketentuan_kampus"
+        }
+      },
+      {
+        "nama": "data_yang_diperbaiki",
+        "label": "Data yang Ingin Diperbaiki",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true
+        }
+      },
+      {
+        "nama": "data_seharusnya",
+        "label": "Data yang Seharusnya",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true
+        }
+      },
+      {
+        "nama": "bukti_pendukung",
+        "label": "Bukti Pendukung",
+        "tipe": "file",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true,
+          "format_file": "sesuai_ketentuan_sistem",
+          "ukuran_maksimal": "sesuai_konfigurasi_sistem"
+        }
+      }
+    ]
+  },
+  {
+    "id": "TF005",
+    "id_layanan": "LM005",
+    "nama_formulir": "Formulir Konsultasi Nilai",
+    "field": [
+      {
+        "nama": "nim",
+        "label": "NIM",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true,
+          "format": "angka",
+          "panjang": "sesuai_ketentuan_kampus"
+        }
+      },
+      {
+        "nama": "mata_kuliah",
+        "label": "Mata Kuliah",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true
+        }
+      },
+      {
+        "nama": "semester",
+        "label": "Semester",
+        "tipe": "number",
+        "wajib": true,
+        "validasi": {
+          "bilangan_bulat": true,
+          "minimal": 1
+        }
+      },
+      {
+        "nama": "permasalahan",
+        "label": "Permasalahan Nilai",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "TF006",
+    "id_layanan": "LM006",
+    "nama_formulir": "Formulir Kendala Perkuliahan",
+    "field": [
+      {
+        "nama": "nim",
+        "label": "NIM",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true,
+          "format": "angka",
+          "panjang": "sesuai_ketentuan_kampus"
+        }
+      },
+      {
+        "nama": "mata_kuliah",
+        "label": "Mata Kuliah",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true
+        }
+      },
+      {
+        "nama": "jenis_kendala",
+        "label": "Jenis Kendala",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true
+        }
+      },
+      {
+        "nama": "deskripsi",
+        "label": "Deskripsi Kendala",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "TF007",
+    "id_layanan": "LM007",
+    "nama_formulir": "Formulir Pengajuan Cuti Akademik",
+    "field": [
+      {
+        "nama": "nim",
+        "label": "NIM",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true,
+          "format": "angka",
+          "panjang": "sesuai_ketentuan_kampus"
+        }
+      },
+      {
+        "nama": "semester",
+        "label": "Semester Cuti",
+        "tipe": "number",
+        "wajib": true,
+        "validasi": {
+          "bilangan_bulat": true,
+          "minimal": 1
+        }
+      },
+      {
+        "nama": "alasan",
+        "label": "Alasan Cuti",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true
+        }
+      },
+      {
+        "nama": "dokumen_pendukung",
+        "label": "Dokumen Pendukung",
+        "tipe": "file",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true,
+          "format_file": "sesuai_ketentuan_sistem",
+          "ukuran_maksimal": "sesuai_konfigurasi_sistem"
+        }
+      }
+    ]
+  },
+  {
+    "id": "TF008",
+    "id_layanan": "LM008",
+    "nama_formulir": "Formulir Konsultasi Tugas Akhir",
+    "field": [
+      {
+        "nama": "nim",
+        "label": "NIM",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true,
+          "format": "angka",
+          "panjang": "sesuai_ketentuan_kampus"
+        }
+      },
+      {
+        "nama": "judul_tugas_akhir",
+        "label": "Judul Tugas Akhir",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true
+        }
+      },
+      {
+        "nama": "topik_konsultasi",
+        "label": "Topik Konsultasi",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "TF009",
+    "id_layanan": "LM009",
+    "nama_formulir": "Formulir Pengaduan Kesalahan Sistem Akademik",
+    "field": [
+      {
+        "nama": "nim",
+        "label": "NIM",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true,
+          "format": "angka",
+          "panjang": "sesuai_ketentuan_kampus"
+        }
+      },
+      {
+        "nama": "nama_sistem",
+        "label": "Nama Sistem",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true
+        }
+      },
+      {
+        "nama": "deskripsi_kendala",
+        "label": "Deskripsi Kendala",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true
+        }
+      },
+      {
+        "nama": "bukti_screenshot",
+        "label": "Screenshot Kendala",
+        "tipe": "file",
+        "wajib": false,
+        "validasi": {
+          "format_file": "sesuai_ketentuan_sistem",
+          "ukuran_maksimal": "sesuai_konfigurasi_sistem"
+        }
+      }
+    ]
+  },
+  {
+    "id": "TF010",
+    "id_layanan": "LD001",
+    "nama_formulir": "Formulir Pengajuan Surat Tugas",
+    "field": [
+      {
+        "nama": "nidn",
+        "label": "NIDN",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true,
+          "format": "angka",
+          "panjang": "sesuai_ketentuan_kampus"
+        }
+      },
+      {
+        "nama": "nama_kegiatan",
+        "label": "Nama Kegiatan",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true
+        }
+      },
+      {
+        "nama": "tanggal_kegiatan",
+        "label": "Tanggal Kegiatan",
+        "tipe": "date",
+        "wajib": true,
+        "validasi": {
+          "format": "YYYY-MM-DD",
+          "tanggal_harus_valid": true
+        }
+      },
+      {
+        "nama": "dokumen_pendukung",
+        "label": "Dokumen Pendukung",
+        "tipe": "file",
+        "wajib": false,
+        "validasi": {
+          "format_file": "sesuai_ketentuan_sistem",
+          "ukuran_maksimal": "sesuai_konfigurasi_sistem"
+        }
+      }
+    ]
+  },
+  {
+    "id": "TF011",
+    "id_layanan": "LD002",
+    "nama_formulir": "Formulir Perbaikan Data Dosen",
+    "field": [
+      {
+        "nama": "nidn",
+        "label": "NIDN",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true,
+          "format": "angka",
+          "panjang": "sesuai_ketentuan_kampus"
+        }
+      },
+      {
+        "nama": "data_yang_diperbaiki",
+        "label": "Data yang Ingin Diperbaiki",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true
+        }
+      },
+      {
+        "nama": "data_seharusnya",
+        "label": "Data yang Seharusnya",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true
+        }
+      },
+      {
+        "nama": "bukti_pendukung",
+        "label": "Bukti Pendukung",
+        "tipe": "file",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true,
+          "format_file": "sesuai_ketentuan_sistem",
+          "ukuran_maksimal": "sesuai_konfigurasi_sistem"
+        }
+      }
+    ]
+  },
+  {
+    "id": "TF012",
+    "id_layanan": "LD003",
+    "nama_formulir": "Formulir Konsultasi Beban Mengajar",
+    "field": [
+      {
+        "nama": "nidn",
+        "label": "NIDN",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true,
+          "format": "angka",
+          "panjang": "sesuai_ketentuan_kampus"
+        }
+      },
+      {
+        "nama": "semester",
+        "label": "Semester",
+        "tipe": "number",
+        "wajib": true,
+        "validasi": {
+          "bilangan_bulat": true,
+          "minimal": 1
+        }
+      },
+      {
+        "nama": "jumlah_sks",
+        "label": "Jumlah SKS",
+        "tipe": "number",
+        "wajib": true,
+        "validasi": {
+          "bilangan_bulat": true,
+          "minimal": 1
+        }
+      },
+      {
+        "nama": "permasalahan",
+        "label": "Permasalahan Beban Mengajar",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "TF013",
+    "id_layanan": "LD004",
+    "nama_formulir": "Formulir Perubahan Jadwal Kuliah",
+    "field": [
+      {
+        "nama": "nidn",
+        "label": "NIDN",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true,
+          "format": "angka",
+          "panjang": "sesuai_ketentuan_kampus"
+        }
+      },
+      {
+        "nama": "mata_kuliah",
+        "label": "Mata Kuliah",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true
+        }
+      },
+      {
+        "nama": "jadwal_awal",
+        "label": "Jadwal Awal",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true,
+          "format": "hari_dan_jam"
+        }
+      },
+      {
+        "nama": "jadwal_usulan",
+        "label": "Jadwal Usulan",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true,
+          "format": "hari_dan_jam"
+        }
+      },
+      {
+        "nama": "alasan",
+        "label": "Alasan Perubahan",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "TF014",
+    "id_layanan": "LD005",
+    "nama_formulir": "Formulir Pengaduan Kendala Sistem Akademik",
+    "field": [
+      {
+        "nama": "nidn",
+        "label": "NIDN",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true,
+          "format": "angka",
+          "panjang": "sesuai_ketentuan_kampus"
+        }
+      },
+      {
+        "nama": "nama_sistem",
+        "label": "Nama Sistem",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true
+        }
+      },
+      {
+        "nama": "deskripsi_kendala",
+        "label": "Deskripsi Kendala",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true
+        }
+      },
+      {
+        "nama": "bukti_screenshot",
+        "label": "Screenshot Kendala",
+        "tipe": "file",
+        "wajib": false,
+        "validasi": {
+          "format_file": "sesuai_ketentuan_sistem",
+          "ukuran_maksimal": "sesuai_konfigurasi_sistem"
+        }
+      }
+    ]
+  },
+  {
+    "id": "TF015",
+    "id_layanan": "LD006",
+    "nama_formulir": "Formulir Konsultasi Administrasi Nilai",
+    "field": [
+      {
+        "nama": "nidn",
+        "label": "NIDN",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true,
+          "format": "angka",
+          "panjang": "sesuai_ketentuan_kampus"
+        }
+      },
+      {
+        "nama": "mata_kuliah",
+        "label": "Mata Kuliah",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true
+        }
+      },
+      {
+        "nama": "semester",
+        "label": "Semester",
+        "tipe": "number",
+        "wajib": true,
+        "validasi": {
+          "bilangan_bulat": true,
+          "minimal": 1
+        }
+      },
+      {
+        "nama": "permasalahan",
+        "label": "Permasalahan Administrasi Nilai",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "TF016",
+    "id_layanan": "LD007",
+    "nama_formulir": "Formulir Pengajuan Dokumen Akademik Dosen",
+    "field": [
+      {
+        "nama": "nidn",
+        "label": "NIDN",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true,
+          "format": "angka",
+          "panjang": "sesuai_ketentuan_kampus"
+        }
+      },
+      {
+        "nama": "jenis_dokumen",
+        "label": "Jenis Dokumen",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true
+        }
+      },
+      {
+        "nama": "keperluan",
+        "label": "Keperluan Dokumen",
+        "tipe": "text",
+        "wajib": true,
+        "validasi": {
+          "tidak_boleh_kosong": true
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,185 @@
+
+[
+  {
+    "id": "PL001",
+    "id_layanan": "LM001",
+    "nama_layanan": "Pengajuan KRS",
+    "persyaratan": [
+      "Memiliki akun sistem akademik yang aktif.",
+      "Mengisi data mata kuliah yang akan diambil.",
+      "Memenuhi ketentuan akademik terkait pengambilan SKS."
+    ],
+    "dokumen": []
+  },
+  {
+    "id": "PL002",
+    "id_layanan": "LM002",
+    "nama_layanan": "Surat Aktif Kuliah",
+    "persyaratan": [
+      "Mengisi identitas mahasiswa dengan benar.",
+      "Mencantumkan keperluan penerbitan surat."
+    ],
+    "dokumen": []
+  },
+  {
+    "id": "PL003",
+    "id_layanan": "LM003",
+    "nama_layanan": "Surat Keterangan",
+    "persyaratan": [
+      "Mengisi identitas mahasiswa dengan benar.",
+      "Menentukan jenis surat yang dibutuhkan.",
+      "Mencantumkan keperluan penerbitan surat."
+    ],
+    "dokumen": []
+  },
+  {
+    "id": "PL004",
+    "id_layanan": "LM004",
+    "nama_layanan": "Perbaikan Data Akademik",
+    "persyaratan": [
+      "Menjelaskan data yang ingin diperbaiki.",
+      "Mencantumkan data yang seharusnya.",
+      "Menyertakan bukti pendukung."
+    ],
+    "dokumen": [
+      "Bukti pendukung kesalahan data"
+    ]
+  },
+  {
+    "id": "PL005",
+    "id_layanan": "LM005",
+    "nama_layanan": "Konsultasi Nilai",
+    "persyaratan": [
+      "Mencantumkan mata kuliah yang bermasalah.",
+      "Mencantumkan semester terkait.",
+      "Menjelaskan permasalahan nilai."
+    ],
+    "dokumen": []
+  },
+  {
+    "id": "PL006",
+    "id_layanan": "LM006",
+    "nama_layanan": "Kendala Perkuliahan",
+    "persyaratan": [
+      "Mencantumkan mata kuliah terkait.",
+      "Menjelaskan jenis dan kronologi kendala."
+    ],
+    "dokumen": []
+  },
+  {
+    "id": "PL007",
+    "id_layanan": "LM007",
+    "nama_layanan": "Pengajuan Cuti Akademik",
+    "persyaratan": [
+      "Mengisi identitas mahasiswa.",
+      "Mencantumkan semester cuti.",
+      "Menjelaskan alasan pengajuan cuti.",
+      "Menyertakan dokumen pendukung."
+    ],
+    "dokumen": [
+      "Dokumen pendukung pengajuan cuti"
+    ]
+  },
+  {
+    "id": "PL008",
+    "id_layanan": "LM008",
+    "nama_layanan": "Konsultasi Tugas Akhir",
+    "persyaratan": [
+      "Mencantumkan judul atau topik tugas akhir.",
+      "Menjelaskan hal yang ingin dikonsultasikan."
+    ],
+    "dokumen": []
+  },
+  {
+    "id": "PL009",
+    "id_layanan": "LM009",
+    "nama_layanan": "Pengaduan Kesalahan Sistem Akademik",
+    "persyaratan": [
+      "Mencantumkan nama sistem yang mengalami kendala.",
+      "Menjelaskan kronologi dan pesan kesalahan jika ada."
+    ],
+    "dokumen": [
+      "Screenshot kendala (jika tersedia)"
+    ]
+  },
+  {
+    "id": "PL010",
+    "id_layanan": "LD001",
+    "nama_layanan": "Pengajuan Surat Tugas",
+    "persyaratan": [
+      "Mencantumkan identitas dosen.",
+      "Mencantumkan nama dan tanggal kegiatan.",
+      "Menyertakan dokumen pendukung jika diperlukan."
+    ],
+    "dokumen": [
+      "Dokumen pendukung kegiatan (jika diperlukan)"
+    ]
+  },
+  {
+    "id": "PL011",
+    "id_layanan": "LD002",
+    "nama_layanan": "Perbaikan Data Dosen",
+    "persyaratan": [
+      "Mencantumkan data yang ingin diperbaiki.",
+      "Mencantumkan data yang seharusnya.",
+      "Menyertakan bukti pendukung."
+    ],
+    "dokumen": [
+      "Bukti pendukung perbaikan data"
+    ]
+  },
+  {
+    "id": "PL012",
+    "id_layanan": "LD003",
+    "nama_layanan": "Konsultasi Beban Mengajar",
+    "persyaratan": [
+      "Mencantumkan semester yang dimaksud.",
+      "Mencantumkan jumlah SKS.",
+      "Menjelaskan permasalahan beban mengajar."
+    ],
+    "dokumen": []
+  },
+  {
+    "id": "PL013",
+    "id_layanan": "LD004",
+    "nama_layanan": "Perubahan Jadwal Kuliah",
+    "persyaratan": [
+      "Mencantumkan mata kuliah terkait.",
+      "Mencantumkan jadwal awal dan jadwal usulan.",
+      "Menjelaskan alasan perubahan jadwal."
+    ],
+    "dokumen": []
+  },
+  {
+    "id": "PL014",
+    "id_layanan": "LD005",
+    "nama_layanan": "Pengaduan Kendala Sistem Akademik",
+    "persyaratan": [
+      "Mencantumkan nama sistem yang mengalami kendala.",
+      "Menjelaskan kronologi kendala."
+    ],
+    "dokumen": [
+      "Screenshot kendala (jika tersedia)"
+    ]
+  },
+  {
+    "id": "PL015",
+    "id_layanan": "LD006",
+    "nama_layanan": "Konsultasi Administrasi Nilai",
+    "persyaratan": [
+      "Mencantumkan mata kuliah dan semester.",
+      "Menjelaskan permasalahan administrasi nilai."
+    ],
+    "dokumen": []
+  },
+  {
+    "id": "PL016",
+    "id_layanan": "LD007",
+    "nama_layanan": "Pengajuan Dokumen Akademik Dosen",
+    "persyaratan": [
+      "Mencantumkan jenis dokumen yang dibutuhkan.",
+      "Menjelaskan keperluan dokumen."
+    ],
+    "dokumen": []
+  }
+]

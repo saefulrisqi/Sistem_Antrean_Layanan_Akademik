@@ -1,0 +1,83 @@
+
+[
+  {
+    "id": "IA001",
+    "topik": "Kartu Rencana Studi (KRS)",
+    "kategori": "Akademik dan Perkuliahan",
+    "informasi": "KRS merupakan dokumen yang memuat rencana mata kuliah yang akan diambil mahasiswa dalam satu semester. Mahasiswa perlu memperhatikan ketentuan akademik dan jadwal pengisian KRS yang berlaku.",
+    "sumber_informasi": "Ketentuan akademik resmi universitas dan fakultas",
+    "status_verifikasi": "PERLU_VERIFIKASI"
+  },
+  {
+    "id": "IA002",
+    "topik": "Surat Keterangan Aktif Kuliah",
+    "kategori": "Administrasi Akademik",
+    "informasi": "Surat keterangan aktif kuliah merupakan dokumen yang menerangkan status mahasiswa sebagai mahasiswa aktif. Pengajuan dan penerbitannya perlu mengikuti prosedur administrasi akademik yang berlaku.",
+    "sumber_informasi": "Petugas administrasi akademik",
+    "status_verifikasi": "PERLU_VERIFIKASI"
+  },
+  {
+    "id": "IA003",
+    "topik": "Perbaikan Data Akademik",
+    "kategori": "Administrasi Akademik",
+    "informasi": "Mahasiswa yang menemukan ketidaksesuaian data akademik dapat mengajukan permohonan perbaikan dengan menyertakan informasi data yang salah, data yang seharusnya, serta bukti pendukung jika diperlukan.",
+    "sumber_informasi": "Petugas administrasi akademik",
+    "status_verifikasi": "PERLU_VERIFIKASI"
+  },
+  {
+    "id": "IA004",
+    "topik": "Konsultasi Nilai",
+    "kategori": "Akademik dan Perkuliahan",
+    "informasi": "Mahasiswa dapat mengajukan konsultasi apabila menemukan ketidaksesuaian atau memiliki pertanyaan mengenai nilai mata kuliah. Pemeriksaan dan klarifikasi nilai perlu melibatkan pihak yang berwenang.",
+    "sumber_informasi": "Dosen pengampu dan petugas akademik",
+    "status_verifikasi": "PERLU_VERIFIKASI"
+  },
+  {
+    "id": "IA005",
+    "topik": "Cuti Akademik",
+    "kategori": "Administrasi Akademik",
+    "informasi": "Cuti akademik merupakan permohonan penghentian sementara kegiatan studi mahasiswa sesuai ketentuan universitas. Pengajuan harus mengikuti persyaratan, prosedur, dan persetujuan pihak berwenang.",
+    "sumber_informasi": "Peraturan akademik resmi universitas",
+    "status_verifikasi": "PERLU_VERIFIKASI"
+  },
+  {
+    "id": "IA006",
+    "topik": "Tugas Akhir",
+    "kategori": "Akademik dan Perkuliahan",
+    "informasi": "Tugas akhir merupakan karya ilmiah yang disusun mahasiswa sebagai bagian dari penyelesaian pendidikan. Mahasiswa dapat berkonsultasi dengan dosen pembimbing mengenai topik, proses penyusunan, dan perbaikan tugas akhir.",
+    "sumber_informasi": "Pedoman tugas akhir resmi program studi",
+    "status_verifikasi": "PERLU_VERIFIKASI"
+  },
+  {
+    "id": "IA007",
+    "topik": "Beban Mengajar Dosen",
+    "kategori": "Administrasi Dosen",
+    "informasi": "Beban mengajar berkaitan dengan pelaksanaan kegiatan pembelajaran oleh dosen. Informasi mengenai jumlah SKS dan ketentuan beban mengajar perlu mengacu pada aturan yang berlaku di universitas.",
+    "sumber_informasi": "Ketentuan akademik dan petugas terkait",
+    "status_verifikasi": "PERLU_VERIFIKASI"
+  },
+  {
+    "id": "IA008",
+    "topik": "Perubahan Jadwal Kuliah",
+    "kategori": "Akademik dan Perkuliahan",
+    "informasi": "Permohonan perubahan jadwal kuliah perlu menyertakan informasi mata kuliah, jadwal awal, jadwal usulan, dan alasan perubahan. Pelaksanaannya memerlukan pemeriksaan serta persetujuan pihak berwenang.",
+    "sumber_informasi": "Program studi dan petugas akademik",
+    "status_verifikasi": "PERLU_VERIFIKASI"
+  },
+  {
+    "id": "IA009",
+    "topik": "Kendala Sistem Akademik",
+    "kategori": "Teknologi Informasi Akademik",
+    "informasi": "Pengguna yang mengalami kendala pada sistem akademik dapat menyampaikan nama sistem, deskripsi masalah, dan bukti pendukung jika tersedia. Kendala teknis yang membutuhkan pemeriksaan lebih lanjut perlu diteruskan kepada petugas terkait.",
+    "sumber_informasi": "Petugas teknologi informasi akademik",
+    "status_verifikasi": "PERLU_VERIFIKASI"
+  },
+  {
+    "id": "IA010",
+    "topik": "Pengajuan Dokumen Akademik Dosen",
+    "kategori": "Administrasi Dosen",
+    "informasi": "Dosen dapat mengajukan dokumen akademik melalui layanan administrasi yang tersedia. Jenis dokumen, persyaratan, dan proses penerbitannya mengikuti ketentuan universitas.",
+    "sumber_informasi": "Petugas administrasi dosen",
+    "status_verifikasi": "PERLU_VERIFIKASI"
+  }
+]

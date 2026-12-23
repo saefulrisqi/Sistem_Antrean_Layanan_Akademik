@@ -1,0 +1,115 @@
+
+[
+  {
+    "id": "TJ001",
+    "id_layanan": "LM001",
+    "nama_template": "Jawaban Pengajuan KRS",
+    "respons": "Halo, pengajuan KRS Anda telah diterima. Pastikan mata kuliah yang dipilih sesuai dengan ketentuan akademik dan jumlah SKS yang diperbolehkan. Jika terdapat kendala, silakan sampaikan detail permasalahannya.",
+    "perlu_petugas": false
+  },
+  {
+    "id": "TJ002",
+    "id_layanan": "LM002",
+    "nama_template": "Jawaban Surat Aktif Kuliah",
+    "respons": "Halo, permohonan surat aktif kuliah Anda telah diterima. Pastikan data diri dan keperluan surat sudah diisi dengan benar. Proses penerbitan surat akan ditindaklanjuti sesuai prosedur administrasi.",
+    "perlu_petugas": true
+  },
+  {
+    "id": "TJ003",
+    "id_layanan": "LM003",
+    "nama_template": "Jawaban Surat Keterangan",
+    "respons": "Halo, permohonan surat keterangan Anda telah diterima. Silakan pastikan jenis surat dan keperluan sudah dicantumkan dengan jelas. Permohonan akan diperiksa sesuai ketentuan yang berlaku.",
+    "perlu_petugas": true
+  },
+  {
+    "id": "TJ004",
+    "id_layanan": "LM004",
+    "nama_template": "Jawaban Perbaikan Data Akademik",
+    "respons": "Halo, laporan perbaikan data akademik Anda telah diterima. Silakan lampirkan bukti pendukung agar petugas dapat memeriksa kesesuaian data yang dilaporkan.",
+    "perlu_petugas": true
+  },
+  {
+    "id": "TJ005",
+    "id_layanan": "LM005",
+    "nama_template": "Jawaban Konsultasi Nilai",
+    "respons": "Halo, pertanyaan mengenai nilai akademik Anda telah diterima. Silakan cantumkan mata kuliah dan semester terkait agar permasalahan dapat ditindaklanjuti.",
+    "perlu_petugas": true
+  },
+  {
+    "id": "TJ006",
+    "id_layanan": "LM006",
+    "nama_template": "Jawaban Kendala Perkuliahan",
+    "respons": "Halo, laporan kendala perkuliahan Anda telah diterima. Silakan jelaskan kendala yang dialami secara rinci agar dapat diberikan panduan penyelesaian yang sesuai.",
+    "perlu_petugas": false
+  },
+  {
+    "id": "TJ007",
+    "id_layanan": "LM007",
+    "nama_template": "Jawaban Pengajuan Cuti Akademik",
+    "respons": "Halo, pengajuan cuti akademik Anda telah diterima. Pastikan alasan dan dokumen pendukung telah dilengkapi. Persetujuan pengajuan akan ditentukan oleh petugas yang berwenang.",
+    "perlu_petugas": true
+  },
+  {
+    "id": "TJ008",
+    "id_layanan": "LM008",
+    "nama_template": "Jawaban Konsultasi Tugas Akhir",
+    "respons": "Halo, pertanyaan mengenai tugas akhir Anda telah diterima. Silakan jelaskan topik konsultasi dan perkembangan tugas akhir agar dapat diberikan arahan awal.",
+    "perlu_petugas": false
+  },
+  {
+    "id": "TJ009",
+    "id_layanan": "LM009",
+    "nama_template": "Jawaban Pengaduan Sistem Akademik",
+    "respons": "Halo, laporan kendala sistem akademik Anda telah diterima. Silakan sertakan nama sistem, kronologi kendala, dan bukti tangkapan layar jika tersedia.",
+    "perlu_petugas": false
+  },
+  {
+    "id": "TJ010",
+    "id_layanan": "LD001",
+    "nama_template": "Jawaban Pengajuan Surat Tugas",
+    "respons": "Halo, pengajuan surat tugas Anda telah diterima. Pastikan informasi kegiatan dan tanggal pelaksanaan sudah benar. Penerbitan surat akan diproses sesuai prosedur administrasi.",
+    "perlu_petugas": true
+  },
+  {
+    "id": "TJ011",
+    "id_layanan": "LD002",
+    "nama_template": "Jawaban Perbaikan Data Dosen",
+    "respons": "Halo, laporan perbaikan data dosen Anda telah diterima. Silakan sertakan data yang perlu diperbaiki beserta bukti pendukung untuk diperiksa oleh petugas.",
+    "perlu_petugas": true
+  },
+  {
+    "id": "TJ012",
+    "id_layanan": "LD003",
+    "nama_template": "Jawaban Konsultasi Beban Mengajar",
+    "respons": "Halo, pertanyaan mengenai beban mengajar Anda telah diterima. Silakan cantumkan semester dan jumlah SKS agar dapat diberikan informasi awal yang sesuai.",
+    "perlu_petugas": false
+  },
+  {
+    "id": "TJ013",
+    "id_layanan": "LD004",
+    "nama_template": "Jawaban Perubahan Jadwal Kuliah",
+    "respons": "Halo, usulan perubahan jadwal kuliah Anda telah diterima. Silakan pastikan jadwal awal, jadwal usulan, dan alasan perubahan telah dicantumkan. Persetujuan perubahan jadwal memerlukan pemeriksaan petugas.",
+    "perlu_petugas": true
+  },
+  {
+    "id": "TJ014",
+    "id_layanan": "LD005",
+    "nama_template": "Jawaban Pengaduan Kendala Sistem",
+    "respons": "Halo, laporan kendala sistem akademik Anda telah diterima. Silakan sertakan nama sistem dan penjelasan kendala agar dapat diperiksa lebih lanjut.",
+    "perlu_petugas": false
+  },
+  {
+    "id": "TJ015",
+    "id_layanan": "LD006",
+    "nama_template": "Jawaban Konsultasi Administrasi Nilai",
+    "respons": "Halo, pertanyaan mengenai administrasi nilai telah diterima. Silakan cantumkan mata kuliah, semester, dan detail permasalahan untuk ditindaklanjuti.",
+    "perlu_petugas": true
+  },
+  {
+    "id": "TJ016",
+    "id_layanan": "LD007",
+    "nama_template": "Jawaban Pengajuan Dokumen Akademik Dosen",
+    "respons": "Halo, pengajuan dokumen akademik Anda telah diterima. Silakan pastikan jenis dokumen dan keperluannya sudah dicantumkan dengan jelas. Permohonan akan diperiksa sesuai prosedur.",
+    "perlu_petugas": true
+  }
+]

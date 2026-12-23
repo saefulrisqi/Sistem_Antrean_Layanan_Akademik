@@ -3,57 +3,134 @@
   {
     "id": "LD001",
     "nama_layanan": "Pengajuan Surat Tugas",
-    "kategori": "Administrasi Dosen",
-    "deskripsi": "Pengajuan surat tugas untuk kegiatan akademik, seminar, atau kegiatan resmi lainnya.",
-    "prioritas_default": "rendah",
-    "status": "aktif"
+    "category_id": "CAT004",
+    "deskripsi": "Layanan pengajuan surat tugas untuk kegiatan akademik, seminar, penelitian, atau kegiatan resmi lainnya.",
+    "informasi_dibutuhkan": [
+      "NIDN atau NIP",
+      "Nama dosen",
+      "Program studi",
+      "Jenis kegiatan",
+      "Waktu dan tempat kegiatan",
+      "Tujuan pengajuan surat tugas"
+    ],
+    "persyaratan": [
+      "Menjelaskan kegiatan yang akan dilaksanakan",
+      "Melengkapi informasi pendukung kegiatan",
+      "Melampirkan undangan atau dokumen pendukung jika diperlukan"
+    ],
+    "prioritas_default": "LOW"
   },
   {
     "id": "LD002",
     "nama_layanan": "Perbaikan Data Dosen",
-    "kategori": "Data Kepegawaian",
-    "deskripsi": "Permintaan perbaikan data identitas dan administrasi dosen.",
-    "prioritas_default": "sedang",
-    "status": "aktif"
+    "category_id": "CAT004",
+    "deskripsi": "Layanan pengajuan perbaikan data dosen yang tidak sesuai pada sistem informasi akademik.",
+    "informasi_dibutuhkan": [
+      "NIDN atau NIP",
+      "Nama dosen",
+      "Jenis data yang perlu diperbaiki",
+      "Data yang tercatat saat ini",
+      "Data yang seharusnya"
+    ],
+    "persyaratan": [
+      "Menjelaskan bagian data yang mengalami kesalahan",
+      "Melampirkan bukti pendukung perubahan data jika diperlukan"
+    ],
+    "prioritas_default": "MEDIUM"
   },
   {
     "id": "LD003",
     "nama_layanan": "Konsultasi Beban Mengajar",
-    "kategori": "Administrasi Akademik",
-    "deskripsi": "Konsultasi mengenai pembagian mata kuliah dan beban mengajar dosen.",
-    "prioritas_default": "sedang",
-    "status": "aktif"
+    "category_id": "CAT002",
+    "deskripsi": "Layanan konsultasi mengenai pembagian beban mengajar, jumlah SKS, dan penugasan mata kuliah dosen.",
+    "informasi_dibutuhkan": [
+      "NIDN atau NIP",
+      "Nama dosen",
+      "Program studi",
+      "Semester berjalan",
+      "Permasalahan beban mengajar"
+    ],
+    "persyaratan": [
+      "Menjelaskan permasalahan beban mengajar",
+      "Menyertakan informasi mata kuliah atau jadwal terkait jika tersedia"
+    ],
+    "prioritas_default": "MEDIUM"
   },
   {
     "id": "LD004",
-    "nama_layanan": "Pengajuan Perubahan Jadwal Kuliah",
-    "kategori": "Jadwal Perkuliahan",
-    "deskripsi": "Pengajuan perubahan jadwal perkuliahan karena kebutuhan akademik.",
-    "prioritas_default": "sedang",
-    "status": "aktif"
+    "nama_layanan": "Perubahan Jadwal Kuliah",
+    "category_id": "CAT002",
+    "deskripsi": "Layanan pengajuan perubahan jadwal perkuliahan yang berkaitan dengan waktu, ruang, atau penyesuaian kegiatan mengajar.",
+    "informasi_dibutuhkan": [
+      "NIDN atau NIP",
+      "Nama dosen",
+      "Nama mata kuliah",
+      "Jadwal saat ini",
+      "Jadwal yang diajukan",
+      "Alasan perubahan jadwal"
+    ],
+    "persyaratan": [
+      "Menjelaskan alasan perubahan jadwal",
+      "Menyertakan informasi jadwal yang ingin diubah",
+      "Memastikan usulan perubahan dapat dikoordinasikan dengan pihak terkait"
+    ],
+    "prioritas_default": "MEDIUM"
   },
   {
     "id": "LD005",
     "nama_layanan": "Pengaduan Kendala Sistem Akademik",
-    "kategori": "Pengaduan Akademik",
-    "deskripsi": "Pelaporan gangguan sistem akademik yang digunakan dosen.",
-    "prioritas_default": "sedang",
-    "status": "aktif"
+    "category_id": "CAT003",
+    "deskripsi": "Layanan pelaporan gangguan atau kesalahan sistem informasi akademik yang menghambat aktivitas dosen.",
+    "informasi_dibutuhkan": [
+      "NIDN atau NIP",
+      "Nama dosen",
+      "Nama sistem atau aplikasi",
+      "Jenis gangguan",
+      "Kronologi kejadian",
+      "Waktu terjadinya gangguan"
+    ],
+    "persyaratan": [
+      "Menjelaskan gangguan yang dialami",
+      "Menyertakan tangkapan layar jika tersedia",
+      "Memberikan informasi perangkat atau browser jika relevan"
+    ],
+    "prioritas_default": "MEDIUM"
   },
   {
     "id": "LD006",
     "nama_layanan": "Konsultasi Administrasi Nilai",
-    "kategori": "Administrasi Akademik",
-    "deskripsi": "Konsultasi mengenai penginputan, perubahan, dan administrasi nilai mahasiswa.",
-    "prioritas_default": "sedang",
-    "status": "aktif"
+    "category_id": "CAT002",
+    "deskripsi": "Layanan konsultasi mengenai penginputan, perubahan, dan pengelolaan nilai mahasiswa pada sistem akademik.",
+    "informasi_dibutuhkan": [
+      "NIDN atau NIP",
+      "Nama dosen",
+      "Nama mata kuliah",
+      "Semester berjalan",
+      "Jenis permasalahan administrasi nilai"
+    ],
+    "persyaratan": [
+      "Menjelaskan permasalahan administrasi nilai",
+      "Menyertakan informasi mata kuliah terkait",
+      "Melampirkan bukti pendukung jika diperlukan"
+    ],
+    "prioritas_default": "MEDIUM"
   },
   {
     "id": "LD007",
     "nama_layanan": "Pengajuan Dokumen Akademik",
-    "kategori": "Administrasi Dosen",
-    "deskripsi": "Pengajuan dokumen yang diperlukan untuk mendukung kegiatan akademik dosen.",
-    "prioritas_default": "rendah",
-    "status": "aktif"
+    "category_id": "CAT004",
+    "deskripsi": "Layanan pengajuan dokumen akademik yang dibutuhkan dosen untuk keperluan administrasi dan kegiatan akademik.",
+    "informasi_dibutuhkan": [
+      "NIDN atau NIP",
+      "Nama dosen",
+      "Program studi",
+      "Jenis dokumen yang diajukan",
+      "Tujuan penggunaan dokumen"
+    ],
+    "persyaratan": [
+      "Menjelaskan jenis dan tujuan dokumen",
+      "Melengkapi informasi pendukung jika diperlukan"
+    ],
+    "prioritas_default": "LOW"
   }
 ]

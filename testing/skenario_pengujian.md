@@ -1,9 +1,8 @@
-
 # SKENARIO PENGUJIAN SISTEM QDEMIC
 
 ## 1. Tujuan Pengujian
 
-Pengujian dilakukan untuk memastikan bahwa fitur-fitur pada sistem QDEMIC berjalan sesuai dengan kebutuhan dan rancangan sistem. Pengujian mencakup fungsi mahasiswa, dosen, administrator, pengelolaan antrean, klasifikasi prioritas, estimasi waktu pelayanan, serta pencocokan permasalahan menggunakan AI.
+Pengujian dilakukan untuk memastikan bahwa fitur-fitur pada sistem QDEMIC berjalan sesuai dengan kebutuhan dan rancangan sistem. Pengujian mencakup fungsi mahasiswa, dosen, administrator, petugas, pengelolaan antrean, klasifikasi prioritas, estimasi waktu pelayanan, pencocokan permasalahan menggunakan AI, notifikasi, serta pengaturan hak akses pengguna.
 
 ## 2. Metode Pengujian
 
@@ -25,7 +24,7 @@ Pengujian dilakukan dengan memberikan masukan tertentu, kemudian membandingkan h
 | MHS008 | Batas antrean | Mahasiswa mengajukan antrean ketika sudah memiliki 3 antrean aktif | Pengajuan keempat ditolak |
 | MHS009 | Status antrean | Mahasiswa melihat posisi antrean | Posisi antrean ditampilkan |
 | MHS010 | Estimasi waktu | Mahasiswa melihat estimasi waktu tunggu | Estimasi waktu ditampilkan |
-| MHS011 | Pembatalan | Mahasiswa membatalkan antrean yang memenuhi syarat | Antrean berhasil dibatalkan |
+| MHS011 | Pembatalan | Mahasiswa membatalkan antrean yang memenuhi syarat | Antrean berhasil dibatalkan dan status menjadi CANCELLED |
 | MHS012 | Riwayat | Mahasiswa membuka riwayat pelayanan | Riwayat antrean ditampilkan |
 | MHS013 | Profil | Mahasiswa memperbarui informasi profil | Perubahan profil tersimpan |
 
@@ -66,14 +65,14 @@ Pengujian dilakukan dengan memberikan masukan tertentu, kemudian membandingkan h
 
 | ID | Fitur | Skenario Pengujian | Hasil yang Diharapkan |
 |---|---|---|---|
-| ANT001 | Prioritas | Pengguna mengajukan permasalahan dengan urgensi tinggi | Sistem memberikan rekomendasi prioritas tinggi |
-| ANT002 | Prioritas | Pengguna mengajukan permasalahan dengan urgensi sedang | Sistem memberikan rekomendasi prioritas sedang |
-| ANT003 | Prioritas | Pengguna mengajukan permintaan informasi biasa | Sistem memberikan rekomendasi prioritas rendah |
+| ANT001 | Prioritas | Pengguna mengajukan permasalahan dengan urgensi tinggi | Sistem memberikan rekomendasi prioritas HIGH |
+| ANT002 | Prioritas | Pengguna mengajukan permasalahan dengan urgensi sedang | Sistem memberikan rekomendasi prioritas MEDIUM |
+| ANT003 | Prioritas | Pengguna mengajukan permintaan informasi biasa | Sistem memberikan rekomendasi prioritas LOW |
 | ANT004 | Aging | Antrean berprioritas rendah menunggu dalam waktu lama | Nilai prioritas meningkat sesuai aturan Aging |
 | ANT005 | Urutan antrean | Terdapat antrean dengan tingkat prioritas berbeda | Antrean diurutkan sesuai aturan prioritas dan Aging |
 | ANT006 | Non-preemptive | Antrean baru dengan prioritas tinggi masuk ketika pelayanan sedang berlangsung | Pelayanan yang sedang berlangsung tetap diselesaikan |
-| ANT007 | Pemanggilan | Petugas memanggil antrean berikutnya | Status antrean berubah menjadi dipanggil |
-| ANT008 | Penyelesaian | Petugas menyelesaikan pelayanan | Status antrean berubah menjadi selesai |
+| ANT007 | Pemanggilan | Petugas memanggil antrean berikutnya | Antrean masuk ke proses pelayanan dengan status HUMAN_PROCESSING |
+| ANT008 | Penyelesaian | Petugas menyelesaikan pelayanan | Status antrean berubah menjadi COMPLETED |
 
 ## 7. Skenario Pengujian AI dan Dataset
 
@@ -83,7 +82,7 @@ Pengujian dilakukan dengan memberikan masukan tertentu, kemudian membandingkan h
 | AI002 | Pencocokan keluhan | Pengguna memasukkan variasi kalimat dari permasalahan yang sama | Sistem dapat mengenali permasalahan yang sesuai |
 | AI003 | Pencocokan keluhan | Pengguna memasukkan keluhan yang tidak terdapat dalam dataset | Sistem memberikan respons bahwa permasalahan belum dikenali atau meminta klarifikasi |
 | AI004 | Identifikasi layanan | AI berhasil mengenali permasalahan | Sistem menghubungkan hasil identifikasi dengan layanan yang sesuai |
-| AI005 | Klasifikasi prioritas | Keluhan mengandung kondisi mendesak dan berdampak besar | Sistem mempertimbangkan rekomendasi prioritas tinggi |
+| AI005 | Klasifikasi prioritas | Keluhan mengandung kondisi mendesak dan berdampak besar | Sistem mempertimbangkan rekomendasi prioritas HIGH |
 | AI006 | Asisten AI | Pengguna mengajukan pertanyaan mengenai layanan akademik | AI memberikan informasi sesuai knowledge base |
 
 ## 8. Skenario Pengujian Estimasi Waktu
@@ -96,9 +95,9 @@ Pengujian dilakukan dengan memberikan masukan tertentu, kemudian membandingkan h
 | EST004 | Pencilan | Terdapat durasi lebih dari 3 kali median | Data pencilan tidak digunakan dalam perhitungan |
 | EST005 | Estimasi antrean | Terdapat beberapa antrean yang menunggu | Sistem menghitung perkiraan waktu tunggu |
 | EST006 | Banyak loket | Terdapat lebih dari satu loket aktif | Estimasi memperhitungkan jumlah loket aktif |
-| EST007 | Status SPM | Estimasi tidak lebih dari 80% SPM | Status ditampilkan sebagai Safe |
-| EST008 | Status SPM | Estimasi lebih dari 80% hingga SPM | Status ditampilkan sebagai Waspada |
-| EST009 | Status SPM | Estimasi melebihi SPM | Status ditampilkan sebagai Berisiko |
+| EST007 | Status SPM | Estimasi tidak lebih dari 80% SPM | Status ditampilkan sebagai AMAN |
+| EST008 | Status SPM | Estimasi lebih dari 80% hingga sama dengan SPM | Status ditampilkan sebagai WASPADA |
+| EST009 | Status SPM | Estimasi melebihi SPM | Status ditampilkan sebagai BERISIKO |
 
 ## 9. Skenario Pengujian Kasus Khusus
 
@@ -113,7 +112,45 @@ Pengujian dilakukan dengan memberikan masukan tertentu, kemudian membandingkan h
 | KHS007 | Estimasi | Tidak terdapat data transaksi dan durasi bawaan tidak tersedia | Sistem menampilkan informasi estimasi tidak tersedia |
 | KHS008 | Antrean | Tidak ada loket yang aktif | Sistem tidak melakukan pemanggilan antrean dan memberikan informasi kondisi loket |
 
-## 10. Dokumentasi Hasil Pengujian
+## 10. Skenario Pengujian Petugas, Notifikasi, dan Hak Akses
+
+### A. Pengujian Petugas
+
+| ID | Fitur | Skenario Pengujian | Hasil yang Diharapkan |
+|---|---|---|---|
+| PTG001 | Login | Petugas memasukkan akun yang valid | Berhasil masuk ke dashboard petugas |
+| PTG002 | Monitoring | Petugas melihat antrean yang tersedia | Daftar antrean ditampilkan |
+| PTG003 | Pengambilan antrean | Petugas mengambil antrean berikutnya | Antrean berhasil diproses dengan status HUMAN_PROCESSING |
+| PTG004 | Penyelesaian | Petugas menyelesaikan pelayanan | Status antrean berubah menjadi COMPLETED |
+
+### B. Pengujian Notifikasi
+
+| ID | Fitur | Skenario Pengujian | Hasil yang Diharapkan |
+|---|---|---|---|
+| NOT001 | Notifikasi | Antrean berhasil dibuat | Pengguna menerima pemberitahuan |
+| NOT002 | Notifikasi | Status antrean berubah | Pengguna menerima informasi perubahan status |
+| NOT003 | Notifikasi | Antrean dialihkan kepada petugas | Pengguna menerima pemberitahuan pengalihan |
+
+### C. Pengujian Hak Akses
+
+| ID | Fitur | Skenario Pengujian | Hasil yang Diharapkan |
+|---|---|---|---|
+| AKS001 | Hak akses | Mahasiswa mencoba membuka halaman administrator | Akses ditolak |
+| AKS002 | Hak akses | Dosen mencoba mengakses fitur administrator | Akses ditolak |
+| AKS003 | Hak akses | Petugas mencoba mengakses pengaturan administrator | Akses ditolak |
+| AKS004 | Hak akses | Pengguna membuka data yang bukan miliknya | Akses ditolak |
+
+### D. Pengujian Pengeditan dan Pengalihan AI
+
+| ID | Fitur | Skenario Pengujian | Hasil yang Diharapkan |
+|---|---|---|---|
+| EDT001 | Pengeditan antrean | Pengguna mengubah informasi antrean sebelum diproses | Perubahan berhasil disimpan |
+| EDT002 | Pengeditan antrean | Pengguna mengubah antrean yang sudah selesai | Sistem menolak perubahan |
+| ESC001 | Pengalihan AI | AI tidak menemukan jawaban dalam knowledge base | Permasalahan dialihkan kepada petugas dengan status ESCALATED |
+| ESC002 | Pengalihan AI | Pengguna meminta bantuan petugas | Permasalahan diteruskan kepada petugas dengan status ESCALATED |
+| ESC003 | Pengalihan AI | Permasalahan membutuhkan persetujuan manusia | AI tidak mengambil keputusan dan mengalihkan kepada petugas dengan status ESCALATED |
+
+## 11. Dokumentasi Hasil Pengujian
 
 Setiap skenario pengujian akan dilaksanakan dan dicatat dalam file `hasil_pengujian.md`.
 
@@ -124,3 +161,17 @@ Hasil pengujian mencakup:
 - Catatan kendala jika ditemukan.
 
 Status pengujian hanya ditentukan setelah skenario benar-benar dijalankan.
+
+## 12. Catatan Konsistensi Sistem
+
+Seluruh skenario pengujian menggunakan kode status antrean yang telah disepakati dalam rancangan sistem QDEMIC, yaitu:
+
+- `WAITING`
+- `AI_PROCESSING`
+- `AI_RESPONDED`
+- `ESCALATED`
+- `HUMAN_PROCESSING`
+- `COMPLETED`
+- `CANCELLED`
+
+Sistem tidak menggunakan status antrean tambahan di luar daftar tersebut. Status prioritas menggunakan `HIGH`, `MEDIUM`, dan `LOW`, sedangkan status estimasi pelayanan menggunakan `AMAN`, `WASPADA`, dan `BERISIKO`.

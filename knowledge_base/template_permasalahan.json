@@ -7,12 +7,10 @@
     "contoh_keluhan": [
       "Saya tidak bisa mengisi KRS.",
       "Halaman KRS tidak bisa dibuka.",
-      "Saya mengalami kendala ketika memilih mata kuliah.",
-      "Saya tidak bisa mengisi KRS padahal batas pengisian sudah dekat."
+      "Saya mengalami kendala ketika memilih mata kuliah."
     ],
-    "prioritas_rekomendasi": "sedang",
-    "alasan_prioritas": "Menghambat proses pengisian KRS mahasiswa, terutama apabila terjadi menjelang batas waktu pengisian.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "MEDIUM",
+    "alasan_prioritas": "Menghambat proses pengisian KRS mahasiswa."
   },
   {
     "id_permasalahan": "PM002",
@@ -23,9 +21,8 @@
       "Daftar mata kuliah di KRS saya kosong.",
       "Ada mata kuliah yang seharusnya tersedia tetapi tidak muncul."
     ],
-    "prioritas_rekomendasi": "sedang",
-    "alasan_prioritas": "Menghambat mahasiswa dalam memilih mata kuliah dan menyelesaikan pengisian KRS.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "MEDIUM",
+    "alasan_prioritas": "Menghambat mahasiswa dalam memilih mata kuliah."
   },
   {
     "id_permasalahan": "PM003",
@@ -34,12 +31,10 @@
     "contoh_keluhan": [
       "KRS saya belum disetujui dosen wali.",
       "Status persetujuan KRS belum berubah.",
-      "Saya belum mendapatkan persetujuan KRS.",
-      "KRS saya belum disetujui padahal batas pengisian hampir berakhir."
+      "Saya belum mendapatkan persetujuan KRS."
     ],
-    "prioritas_rekomendasi": "sedang",
-    "alasan_prioritas": "Proses pengisian KRS belum dapat diselesaikan dan dapat berdampak pada kegiatan akademik mahasiswa.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "MEDIUM",
+    "alasan_prioritas": "Proses pengisian KRS belum dapat diselesaikan."
   },
   {
     "id_permasalahan": "PM004",
@@ -50,9 +45,8 @@
       "Surat aktif kuliah saya belum diterbitkan.",
       "Bagaimana status pengajuan surat aktif kuliah saya?"
     ],
-    "prioritas_rekomendasi": "rendah",
-    "alasan_prioritas": "Memerlukan pemeriksaan status dan proses administrasi surat.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "LOW",
+    "alasan_prioritas": "Memerlukan pemeriksaan status dan proses administrasi surat."
   },
   {
     "id_permasalahan": "PM005",
@@ -63,9 +57,8 @@
       "NIM pada surat yang diterbitkan tidak sesuai.",
       "Terdapat kesalahan informasi pada surat saya."
     ],
-    "prioritas_rekomendasi": "sedang",
-    "alasan_prioritas": "Kesalahan dokumen perlu diperbaiki agar dapat digunakan sesuai kebutuhan administrasi mahasiswa.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "MEDIUM",
+    "alasan_prioritas": "Kesalahan dokumen perlu diperbaiki agar dapat digunakan."
   },
   {
     "id_permasalahan": "PM006",
@@ -76,9 +69,8 @@
       "Saya tidak mengetahui dokumen yang harus disiapkan.",
       "Bagaimana prosedur pengajuan surat keterangan?"
     ],
-    "prioritas_rekomendasi": "rendah",
-    "alasan_prioritas": "Permasalahan berupa permintaan informasi administrasi.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "LOW",
+    "alasan_prioritas": "Permasalahan berupa permintaan informasi administrasi."
   },
   {
     "id_permasalahan": "PM007",
@@ -89,9 +81,8 @@
       "Pengajuan surat saya belum mendapatkan tanggapan.",
       "Saya ingin mengetahui perkembangan pengajuan surat."
     ],
-    "prioritas_rekomendasi": "rendah",
-    "alasan_prioritas": "Memerlukan pemeriksaan proses administrasi pengajuan.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "LOW",
+    "alasan_prioritas": "Memerlukan pemeriksaan proses administrasi pengajuan."
   },
   {
     "id_permasalahan": "PM008",
@@ -102,9 +93,8 @@
       "NIM saya tidak sesuai dengan data yang tertera.",
       "Tempat tanggal lahir saya salah pada data akademik."
     ],
-    "prioritas_rekomendasi": "sedang",
-    "alasan_prioritas": "Data identitas yang tidak sesuai perlu diperbaiki agar tidak mengganggu proses administrasi akademik.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "MEDIUM",
+    "alasan_prioritas": "Data identitas yang tidak sesuai perlu diperbaiki."
   },
   {
     "id_permasalahan": "PM009",
@@ -115,9 +105,8 @@
       "Informasi program studi saya salah.",
       "Terdapat data akademik yang berbeda dengan dokumen saya."
     ],
-    "prioritas_rekomendasi": "sedang",
-    "alasan_prioritas": "Ketidaksesuaian data dapat mengganggu administrasi akademik mahasiswa.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "MEDIUM",
+    "alasan_prioritas": "Ketidaksesuaian data dapat mengganggu administrasi akademik."
   },
   {
     "id_permasalahan": "PM010",
@@ -126,12 +115,10 @@
     "contoh_keluhan": [
       "Nilai mata kuliah saya belum muncul.",
       "Nilai di sistem masih kosong.",
-      "Saya belum bisa melihat hasil nilai semester.",
-      "Nilai belum muncul padahal batas pengajuan klarifikasi sudah dekat."
+      "Saya belum bisa melihat hasil nilai semester."
     ],
-    "prioritas_rekomendasi": "sedang",
-    "alasan_prioritas": "Mahasiswa belum dapat memastikan hasil akademiknya dan kondisi dapat menjadi lebih mendesak apabila berkaitan dengan batas waktu administrasi.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "MEDIUM",
+    "alasan_prioritas": "Mahasiswa belum dapat memastikan hasil akademiknya."
   },
   {
     "id_permasalahan": "PM011",
@@ -142,9 +129,8 @@
       "Nilai mata kuliah saya sepertinya salah.",
       "Saya ingin melakukan klarifikasi terhadap nilai."
     ],
-    "prioritas_rekomendasi": "sedang",
-    "alasan_prioritas": "Memerlukan klarifikasi dan pemeriksaan hasil penilaian.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "MEDIUM",
+    "alasan_prioritas": "Memerlukan klarifikasi dan pemeriksaan hasil penilaian."
   },
   {
     "id_permasalahan": "PM012",
@@ -155,9 +141,8 @@
       "Materi perkuliahan belum tersedia.",
       "Ada masalah dalam pelaksanaan kegiatan perkuliahan."
     ],
-    "prioritas_rekomendasi": "sedang",
-    "alasan_prioritas": "Permasalahan dapat mengganggu kegiatan pembelajaran mahasiswa.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "MEDIUM",
+    "alasan_prioritas": "Permasalahan dapat mengganggu kegiatan pembelajaran."
   },
   {
     "id_permasalahan": "PM013",
@@ -168,9 +153,8 @@
       "Saya ingin melaporkan masalah dalam layanan perkuliahan.",
       "Ada kendala yang mengganggu kegiatan belajar."
     ],
-    "prioritas_rekomendasi": "sedang",
-    "alasan_prioritas": "Memerlukan pemeriksaan dan tindak lanjut dari pihak terkait.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "MEDIUM",
+    "alasan_prioritas": "Memerlukan pemeriksaan dan tindak lanjut dari pihak terkait."
   },
   {
     "id_permasalahan": "PM014",
@@ -181,9 +165,8 @@
       "Apa saja syarat untuk cuti akademik?",
       "Saya ingin mengetahui prosedur pengajuan cuti."
     ],
-    "prioritas_rekomendasi": "rendah",
-    "alasan_prioritas": "Permasalahan berupa permintaan informasi prosedur.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "LOW",
+    "alasan_prioritas": "Permasalahan berupa permintaan informasi prosedur."
   },
   {
     "id_permasalahan": "PM015",
@@ -192,12 +175,10 @@
     "contoh_keluhan": [
       "Pengajuan cuti saya belum diproses.",
       "Saya tidak bisa mengajukan cuti melalui sistem.",
-      "Status pengajuan cuti saya belum berubah.",
-      "Pengajuan cuti saya terkendala padahal batas pengajuan hampir berakhir."
+      "Status pengajuan cuti saya belum berubah."
     ],
-    "prioritas_rekomendasi": "sedang",
-    "alasan_prioritas": "Memerlukan pemeriksaan proses administrasi cuti, terutama apabila berkaitan dengan batas waktu pengajuan.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "MEDIUM",
+    "alasan_prioritas": "Memerlukan pemeriksaan proses administrasi cuti."
   },
   {
     "id_permasalahan": "PM016",
@@ -208,9 +189,8 @@
       "Saya belum memahami tahapan penyelesaian tugas akhir.",
       "Saya ingin mengetahui prosedur pengajuan tugas akhir."
     ],
-    "prioritas_rekomendasi": "sedang",
-    "alasan_prioritas": "Membutuhkan arahan terkait proses akademik tugas akhir.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "MEDIUM",
+    "alasan_prioritas": "Membutuhkan arahan terkait proses akademik tugas akhir."
   },
   {
     "id_permasalahan": "PM017",
@@ -221,9 +201,8 @@
       "Persyaratan administrasi tugas akhir saya belum terpenuhi.",
       "Saya mengalami masalah dalam proses pengajuan tugas akhir."
     ],
-    "prioritas_rekomendasi": "sedang",
-    "alasan_prioritas": "Menghambat proses administrasi penyelesaian studi mahasiswa.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "MEDIUM",
+    "alasan_prioritas": "Menghambat proses administrasi penyelesaian studi."
   },
   {
     "id_permasalahan": "PM018",
@@ -232,12 +211,10 @@
     "contoh_keluhan": [
       "Saya tidak bisa login ke sistem akademik.",
       "Akun saya tidak dapat digunakan.",
-      "Sistem selalu menolak ketika saya mencoba masuk.",
-      "Saya tidak bisa login ketika harus mengurus administrasi yang batas waktunya hampir berakhir."
+      "Sistem selalu menolak ketika saya mencoba masuk."
     ],
-    "prioritas_rekomendasi": "tinggi",
-    "alasan_prioritas": "Gangguan akses dapat menghambat penggunaan berbagai layanan akademik dan berpotensi berdampak lebih besar apabila terjadi menjelang batas waktu administrasi.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "HIGH",
+    "alasan_prioritas": "Gangguan akses dapat menghambat penggunaan berbagai layanan akademik."
   },
   {
     "id_permasalahan": "PM019",
@@ -246,12 +223,10 @@
     "contoh_keluhan": [
       "Website akademik tidak bisa dibuka.",
       "Halaman sistem mengalami error.",
-      "Saya tidak bisa menyimpan perubahan pada sistem.",
-      "Sistem akademik tidak dapat digunakan oleh beberapa mahasiswa."
+      "Saya tidak bisa menyimpan perubahan pada sistem."
     ],
-    "prioritas_rekomendasi": "tinggi",
-    "alasan_prioritas": "Gangguan sistem dapat berdampak pada banyak pengguna dan menghambat berbagai layanan akademik.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "HIGH",
+    "alasan_prioritas": "Gangguan sistem dapat berdampak pada banyak pengguna."
   },
   {
     "id_permasalahan": "PD001",
@@ -262,9 +237,8 @@
       "Pengajuan surat tugas saya belum diproses.",
       "Saya belum menerima surat tugas yang diajukan."
     ],
-    "prioritas_rekomendasi": "rendah",
-    "alasan_prioritas": "Memerlukan pemeriksaan proses administrasi surat tugas.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "LOW",
+    "alasan_prioritas": "Memerlukan pemeriksaan proses administrasi surat tugas."
   },
   {
     "id_permasalahan": "PD002",
@@ -275,9 +249,8 @@
       "Tanggal kegiatan pada surat tugas tidak sesuai.",
       "Terdapat informasi yang keliru pada surat tugas."
     ],
-    "prioritas_rekomendasi": "sedang",
-    "alasan_prioritas": "Dokumen perlu diperbaiki agar informasi yang tercantum sesuai dengan kebutuhan kegiatan.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "MEDIUM",
+    "alasan_prioritas": "Dokumen perlu diperbaiki agar informasi yang tercantum sesuai."
   },
   {
     "id_permasalahan": "PD003",
@@ -288,9 +261,8 @@
       "NIP atau NIDN saya tidak sesuai.",
       "Data identitas saya di sistem perlu diperbaiki."
     ],
-    "prioritas_rekomendasi": "sedang",
-    "alasan_prioritas": "Data identitas perlu diperiksa dan diperbaiki agar sesuai dengan dokumen resmi.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "MEDIUM",
+    "alasan_prioritas": "Data identitas perlu diperiksa dan diperbaiki."
   },
   {
     "id_permasalahan": "PD004",
@@ -301,9 +273,8 @@
       "Data kepegawaian saya belum diperbarui.",
       "Terdapat kesalahan pada informasi kepegawaian."
     ],
-    "prioritas_rekomendasi": "sedang",
-    "alasan_prioritas": "Ketidaksesuaian data dapat memengaruhi administrasi dosen.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "MEDIUM",
+    "alasan_prioritas": "Ketidaksesuaian data dapat memengaruhi administrasi dosen."
   },
   {
     "id_permasalahan": "PD005",
@@ -314,9 +285,8 @@
       "Mata kuliah yang menjadi tanggung jawab saya belum tercantum.",
       "Data beban mengajar saya perlu diperiksa."
     ],
-    "prioritas_rekomendasi": "sedang",
-    "alasan_prioritas": "Memerlukan pemeriksaan data beban mengajar agar sesuai dengan tugas akademik dosen.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "MEDIUM",
+    "alasan_prioritas": "Memerlukan pemeriksaan data beban mengajar."
   },
   {
     "id_permasalahan": "PD006",
@@ -327,9 +297,8 @@
       "Bagaimana perhitungan beban SKS dosen?",
       "Saya ingin berkonsultasi mengenai pembagian beban mengajar."
     ],
-    "prioritas_rekomendasi": "rendah",
-    "alasan_prioritas": "Permasalahan berupa permintaan informasi dan konsultasi.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "LOW",
+    "alasan_prioritas": "Permasalahan berupa permintaan informasi dan konsultasi."
   },
   {
     "id_permasalahan": "PD007",
@@ -340,9 +309,8 @@
       "Jadwal mengajar saya berbenturan dengan kegiatan lain.",
       "Saya perlu mengajukan perubahan jadwal kuliah."
     ],
-    "prioritas_rekomendasi": "sedang",
-    "alasan_prioritas": "Perubahan jadwal perlu dikoordinasikan agar kegiatan perkuliahan tetap berjalan.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "MEDIUM",
+    "alasan_prioritas": "Perubahan jadwal perlu dikoordinasikan agar kegiatan perkuliahan tetap berjalan."
   },
   {
     "id_permasalahan": "PD008",
@@ -353,9 +321,8 @@
       "Terdapat kesalahan waktu pada jadwal kuliah.",
       "Jadwal mata kuliah saya belum diperbarui."
     ],
-    "prioritas_rekomendasi": "sedang",
-    "alasan_prioritas": "Ketidaksesuaian jadwal dapat mengganggu pelaksanaan perkuliahan.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "MEDIUM",
+    "alasan_prioritas": "Ketidaksesuaian jadwal dapat mengganggu pelaksanaan perkuliahan."
   },
   {
     "id_permasalahan": "PD009",
@@ -364,12 +331,10 @@
     "contoh_keluhan": [
       "Saya tidak bisa login ke sistem akademik.",
       "Akun dosen saya tidak dapat digunakan.",
-      "Sistem menolak akses ketika saya mencoba masuk.",
-      "Saya tidak dapat mengakses sistem ketika harus menyelesaikan penginputan nilai."
+      "Sistem menolak akses ketika saya mencoba masuk."
     ],
-    "prioritas_rekomendasi": "tinggi",
-    "alasan_prioritas": "Gangguan akses dapat menghambat penggunaan layanan akademik dan pelaksanaan tugas dosen.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "HIGH",
+    "alasan_prioritas": "Gangguan akses dapat menghambat penggunaan layanan akademik."
   },
   {
     "id_permasalahan": "PD010",
@@ -378,12 +343,10 @@
     "contoh_keluhan": [
       "Saya tidak bisa memasukkan nilai mahasiswa.",
       "Halaman sistem akademik mengalami error.",
-      "Data yang saya masukkan tidak tersimpan.",
-      "Fitur sistem akademik yang saya gunakan tidak dapat diakses."
+      "Data yang saya masukkan tidak tersimpan."
     ],
-    "prioritas_rekomendasi": "tinggi",
-    "alasan_prioritas": "Gangguan sistem dapat menghambat pekerjaan akademik dosen.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "HIGH",
+    "alasan_prioritas": "Gangguan sistem dapat menghambat pekerjaan akademik dosen."
   },
   {
     "id_permasalahan": "PD011",
@@ -394,9 +357,8 @@
       "Nilai mahasiswa tidak berhasil tersimpan.",
       "Data nilai pada sistem tidak sesuai."
     ],
-    "prioritas_rekomendasi": "sedang",
-    "alasan_prioritas": "Memerlukan pemeriksaan proses administrasi penilaian agar data nilai tercatat dengan benar.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "MEDIUM",
+    "alasan_prioritas": "Memerlukan pemeriksaan proses administrasi penilaian."
   },
   {
     "id_permasalahan": "PD012",
@@ -407,9 +369,8 @@
       "Bagaimana prosedur perubahan nilai mahasiswa?",
       "Saya ingin mengetahui ketentuan pengumpulan nilai."
     ],
-    "prioritas_rekomendasi": "rendah",
-    "alasan_prioritas": "Permasalahan berupa konsultasi dan permintaan informasi.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "LOW",
+    "alasan_prioritas": "Permasalahan berupa konsultasi dan permintaan informasi."
   },
   {
     "id_permasalahan": "PD013",
@@ -420,9 +381,8 @@
       "Bagaimana prosedur permintaan dokumen akademik?",
       "Apa saja persyaratan pengajuan dokumen?"
     ],
-    "prioritas_rekomendasi": "rendah",
-    "alasan_prioritas": "Memerlukan pelayanan administrasi dokumen.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "LOW",
+    "alasan_prioritas": "Memerlukan pelayanan administrasi dokumen."
   },
   {
     "id_permasalahan": "PD014",
@@ -433,8 +393,7 @@
       "Pengajuan dokumen saya belum mendapatkan tanggapan.",
       "Saya ingin mengetahui status pengajuan dokumen."
     ],
-    "prioritas_rekomendasi": "rendah",
-    "alasan_prioritas": "Memerlukan pemeriksaan status pengajuan dokumen.",
-    "status": "aktif"
+    "prioritas_rekomendasi": "LOW",
+    "alasan_prioritas": "Memerlukan pemeriksaan status pengajuan dokumen."
   }
 ]

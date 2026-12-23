@@ -1,0 +1,23 @@
+
+[
+  {
+    "id": "CAT001",
+    "nama_kategori": "Administrasi Akademik",
+    "deskripsi": "Kategori layanan yang berkaitan dengan pengurusan dokumen, surat, data, dan administrasi akademik mahasiswa."
+  },
+  {
+    "id": "CAT002",
+    "nama_kategori": "Akademik dan Perkuliahan",
+    "deskripsi": "Kategori layanan yang berkaitan dengan kegiatan perkuliahan, KRS, nilai, jadwal, beban mengajar, dan tugas akhir."
+  },
+  {
+    "id": "CAT003",
+    "nama_kategori": "Teknologi Informasi Akademik",
+    "deskripsi": "Kategori layanan yang berkaitan dengan gangguan, kesalahan, dan kendala penggunaan sistem informasi akademik."
+  },
+  {
+    "id": "CAT004",
+    "nama_kategori": "Administrasi Dosen",
+    "deskripsi": "Kategori layanan yang berkaitan dengan dokumen, surat tugas, dan pengelolaan data administrasi dosen."
+  }
+]

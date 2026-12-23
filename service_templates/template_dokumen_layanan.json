@@ -1,0 +1,35 @@
+
+[
+  {
+    "id": "TD001",
+    "id_layanan": "LM002",
+    "nama_dokumen": "Surat Keterangan Aktif Kuliah",
+    "format_dokumen": "surat",
+    "isi_template": "KOP SURAT INSTANSI\nNomor: [nomor_surat]\n\nSURAT KETERANGAN AKTIF KULIAH\n\nYang bertanda tangan di bawah ini menerangkan bahwa:\nNama: [nama_mahasiswa]\nNIM: [nim]\nProgram Studi: [program_studi]\n\nBenar bahwa mahasiswa tersebut masih terdaftar sebagai mahasiswa aktif.\n\nDemikian surat keterangan ini dibuat untuk keperluan [keperluan].\n\n[Tanggal]\nPejabat Berwenang\n[Nama dan Jabatan]",
+    "perlu_verifikasi_petugas": true
+  },
+  {
+    "id": "TD002",
+    "id_layanan": "LM003",
+    "nama_dokumen": "Surat Keterangan Umum",
+    "format_dokumen": "surat",
+    "isi_template": "KOP SURAT INSTANSI\nNomor: [nomor_surat]\n\nSURAT KETERANGAN\n\nYang bertanda tangan di bawah ini menerangkan bahwa:\nNama: [nama]\nNIM: [nim]\nKeperluan: [keperluan]\n\nDemikian surat keterangan ini dibuat untuk digunakan sebagaimana mestinya.\n\n[Tanggal]\nPejabat Berwenang\n[Nama dan Jabatan]",
+    "perlu_verifikasi_petugas": true
+  },
+  {
+    "id": "TD003",
+    "id_layanan": "LD001",
+    "nama_dokumen": "Surat Tugas",
+    "format_dokumen": "surat",
+    "isi_template": "KOP SURAT INSTANSI\nNomor: [nomor_surat]\n\nSURAT TUGAS\n\nYang bertanda tangan di bawah ini menugaskan:\nNama: [nama_dosen]\nNIDN: [nidn]\n\nUntuk melaksanakan kegiatan:\nNama Kegiatan: [nama_kegiatan]\nTanggal: [tanggal_kegiatan]\n\nDemikian surat tugas ini dibuat untuk dilaksanakan dengan penuh tanggung jawab.\n\n[Tanggal]\nPejabat Berwenang\n[Nama dan Jabatan]",
+    "perlu_verifikasi_petugas": true
+  },
+  {
+    "id": "TD004",
+    "id_layanan": "LD007",
+    "nama_dokumen": "Dokumen Akademik Dosen",
+    "format_dokumen": "dokumen",
+    "isi_template": "KOP SURAT INSTANSI\nNomor: [nomor_dokumen]\n\nJENIS DOKUMEN: [jenis_dokumen]\n\nNama Dosen: [nama_dosen]\nNIDN: [nidn]\nKeperluan: [keperluan]\n\nKeterangan:\n[isi_keterangan]\n\n[Tanggal]\nPejabat Berwenang\n[Nama dan Jabatan]",
+    "perlu_verifikasi_petugas": true
+  }
+]

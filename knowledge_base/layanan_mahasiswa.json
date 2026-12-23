@@ -3,73 +3,166 @@
   {
     "id": "LM001",
     "nama_layanan": "Konsultasi Kartu Rencana Studi",
-    "kategori": "Administrasi Akademik",
-    "deskripsi": "Konsultasi mengenai pengisian, perubahan, dan persetujuan KRS.",
-    "prioritas_default": "sedang",
-    "status": "aktif"
+    "category_id": "CAT002",
+    "deskripsi": "Layanan konsultasi terkait pengisian, perubahan, dan persetujuan Kartu Rencana Studi (KRS).",
+    "informasi_dibutuhkan": [
+      "NIM",
+      "Nama mahasiswa",
+      "Program studi",
+      "Semester aktif",
+      "Permasalahan KRS"
+    ],
+    "persyaratan": [
+      "Memiliki akun sistem akademik",
+      "Menjelaskan kendala pengisian atau perubahan KRS"
+    ],
+    "prioritas_default": "MEDIUM"
   },
   {
     "id": "LM002",
     "nama_layanan": "Pengajuan Surat Aktif Kuliah",
-    "kategori": "Surat Akademik",
-    "deskripsi": "Pengajuan surat keterangan bahwa mahasiswa masih aktif kuliah.",
-    "prioritas_default": "rendah",
-    "status": "aktif"
+    "category_id": "CAT001",
+    "deskripsi": "Layanan pengajuan surat keterangan yang menyatakan bahwa mahasiswa masih aktif mengikuti kegiatan perkuliahan.",
+    "informasi_dibutuhkan": [
+      "NIM",
+      "Nama mahasiswa",
+      "Program studi",
+      "Keperluan surat"
+    ],
+    "persyaratan": [
+      "Terdaftar sebagai mahasiswa",
+      "Tidak sedang berstatus cuti atau nonaktif"
+    ],
+    "prioritas_default": "LOW"
   },
   {
     "id": "LM003",
     "nama_layanan": "Pengajuan Surat Keterangan",
-    "kategori": "Surat Akademik",
-    "deskripsi": "Pengajuan surat keterangan untuk keperluan administrasi akademik.",
-    "prioritas_default": "rendah",
-    "status": "aktif"
+    "category_id": "CAT001",
+    "deskripsi": "Layanan pengajuan berbagai surat keterangan akademik sesuai kebutuhan mahasiswa.",
+    "informasi_dibutuhkan": [
+      "NIM",
+      "Nama mahasiswa",
+      "Program studi",
+      "Jenis surat yang diajukan",
+      "Tujuan penggunaan surat"
+    ],
+    "persyaratan": [
+      "Menjelaskan jenis dan tujuan surat",
+      "Melengkapi dokumen pendukung jika diperlukan"
+    ],
+    "prioritas_default": "LOW"
   },
   {
     "id": "LM004",
     "nama_layanan": "Perbaikan Data Akademik",
-    "kategori": "Data Akademik",
-    "deskripsi": "Permintaan perbaikan data mahasiswa yang berkaitan dengan administrasi akademik.",
-    "prioritas_default": "sedang",
-    "status": "aktif"
+    "category_id": "CAT001",
+    "deskripsi": "Layanan pengajuan perbaikan data mahasiswa yang tidak sesuai pada sistem informasi akademik.",
+    "informasi_dibutuhkan": [
+      "NIM",
+      "Nama mahasiswa",
+      "Jenis data yang perlu diperbaiki",
+      "Data yang tercatat saat ini",
+      "Data yang seharusnya"
+    ],
+    "persyaratan": [
+      "Menjelaskan bagian data yang mengalami kesalahan",
+      "Melampirkan bukti pendukung jika diperlukan"
+    ],
+    "prioritas_default": "MEDIUM"
   },
   {
     "id": "LM005",
     "nama_layanan": "Konsultasi Nilai Akademik",
-    "kategori": "Akademik",
-    "deskripsi": "Konsultasi mengenai nilai mata kuliah dan hasil studi.",
-    "prioritas_default": "sedang",
-    "status": "aktif"
+    "category_id": "CAT002",
+    "deskripsi": "Layanan konsultasi mengenai nilai mata kuliah, hasil evaluasi akademik, dan ketidaksesuaian nilai.",
+    "informasi_dibutuhkan": [
+      "NIM",
+      "Nama mahasiswa",
+      "Nama mata kuliah",
+      "Semester pengambilan mata kuliah",
+      "Permasalahan nilai"
+    ],
+    "persyaratan": [
+      "Menjelaskan permasalahan nilai secara rinci",
+      "Melampirkan bukti nilai jika tersedia"
+    ],
+    "prioritas_default": "MEDIUM"
   },
   {
     "id": "LM006",
     "nama_layanan": "Pengaduan Kendala Perkuliahan",
-    "kategori": "Pengaduan Akademik",
-    "deskripsi": "Pelaporan kendala yang mengganggu kegiatan perkuliahan mahasiswa.",
-    "prioritas_default": "sedang",
-    "status": "aktif"
+    "category_id": "CAT002",
+    "deskripsi": "Layanan pengaduan terkait kendala pelaksanaan kegiatan perkuliahan, seperti jadwal, kelas, dosen pengampu, dan kegiatan pembelajaran.",
+    "informasi_dibutuhkan": [
+      "NIM",
+      "Nama mahasiswa",
+      "Program studi",
+      "Mata kuliah terkait",
+      "Jenis kendala",
+      "Kronologi permasalahan"
+    ],
+    "persyaratan": [
+      "Menjelaskan kendala yang dialami",
+      "Menyertakan informasi pendukung jika tersedia"
+    ],
+    "prioritas_default": "MEDIUM"
   },
   {
     "id": "LM007",
     "nama_layanan": "Pengajuan Cuti Akademik",
-    "kategori": "Administrasi Akademik",
-    "deskripsi": "Pengajuan permohonan cuti akademik sesuai ketentuan program studi.",
-    "prioritas_default": "sedang",
-    "status": "aktif"
+    "category_id": "CAT001",
+    "deskripsi": "Layanan pengajuan izin cuti akademik bagi mahasiswa yang tidak dapat mengikuti kegiatan perkuliahan pada semester tertentu.",
+    "informasi_dibutuhkan": [
+      "NIM",
+      "Nama mahasiswa",
+      "Program studi",
+      "Semester pengajuan cuti",
+      "Alasan pengajuan cuti"
+    ],
+    "persyaratan": [
+      "Menjelaskan alasan pengajuan cuti",
+      "Melengkapi dokumen pendukung sesuai ketentuan akademik",
+      "Memenuhi prosedur pengajuan cuti yang berlaku"
+    ],
+    "prioritas_default": "MEDIUM"
   },
   {
     "id": "LM008",
     "nama_layanan": "Konsultasi Tugas Akhir",
-    "kategori": "Akademik",
-    "deskripsi": "Konsultasi administrasi dan proses penyelesaian tugas akhir.",
-    "prioritas_default": "sedang",
-    "status": "aktif"
+    "category_id": "CAT002",
+    "deskripsi": "Layanan konsultasi mengenai proses penyusunan tugas akhir, persyaratan akademik, dan administrasi penyelesaian studi.",
+    "informasi_dibutuhkan": [
+      "NIM",
+      "Nama mahasiswa",
+      "Program studi",
+      "Tahapan tugas akhir",
+      "Permasalahan yang dihadapi"
+    ],
+    "persyaratan": [
+      "Menjelaskan tahapan tugas akhir yang sedang dijalani",
+      "Melampirkan dokumen pendukung jika diperlukan"
+    ],
+    "prioritas_default": "MEDIUM"
   },
   {
     "id": "LM009",
     "nama_layanan": "Pengaduan Kesalahan Sistem Akademik",
-    "kategori": "Pengaduan Akademik",
-    "deskripsi": "Pelaporan kesalahan atau gangguan pada sistem informasi akademik.",
-    "prioritas_default": "sedang",
-    "status": "aktif"
+    "category_id": "CAT003",
+    "deskripsi": "Layanan pelaporan gangguan atau kesalahan pada sistem informasi akademik yang menghambat aktivitas mahasiswa.",
+    "informasi_dibutuhkan": [
+      "NIM",
+      "Nama mahasiswa",
+      "Nama sistem atau aplikasi",
+      "Jenis gangguan",
+      "Kronologi kejadian",
+      "Waktu terjadinya gangguan"
+    ],
+    "persyaratan": [
+      "Menjelaskan gangguan yang dialami",
+      "Menyertakan tangkapan layar jika tersedia",
+      "Memberikan informasi perangkat atau browser jika relevan"
+    ],
+    "prioritas_default": "MEDIUM"
   }
 ]
