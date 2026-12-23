@@ -1,0 +1,59 @@
+
+[
+  {
+    "id": "LD001",
+    "nama_layanan": "Pengajuan Surat Tugas",
+    "kategori": "Administrasi Dosen",
+    "deskripsi": "Pengajuan surat tugas untuk kegiatan akademik, seminar, atau kegiatan resmi lainnya.",
+    "prioritas_default": "rendah",
+    "status": "aktif"
+  },
+  {
+    "id": "LD002",
+    "nama_layanan": "Perbaikan Data Dosen",
+    "kategori": "Data Kepegawaian",
+    "deskripsi": "Permintaan perbaikan data identitas dan administrasi dosen.",
+    "prioritas_default": "sedang",
+    "status": "aktif"
+  },
+  {
+    "id": "LD003",
+    "nama_layanan": "Konsultasi Beban Mengajar",
+    "kategori": "Administrasi Akademik",
+    "deskripsi": "Konsultasi mengenai pembagian mata kuliah dan beban mengajar dosen.",
+    "prioritas_default": "sedang",
+    "status": "aktif"
+  },
+  {
+    "id": "LD004",
+    "nama_layanan": "Pengajuan Perubahan Jadwal Kuliah",
+    "kategori": "Jadwal Perkuliahan",
+    "deskripsi": "Pengajuan perubahan jadwal perkuliahan karena kebutuhan akademik.",
+    "prioritas_default": "sedang",
+    "status": "aktif"
+  },
+  {
+    "id": "LD005",
+    "nama_layanan": "Pengaduan Kendala Sistem Akademik",
+    "kategori": "Pengaduan Akademik",
+    "deskripsi": "Pelaporan gangguan sistem akademik yang digunakan dosen.",
+    "prioritas_default": "sedang",
+    "status": "aktif"
+  },
+  {
+    "id": "LD006",
+    "nama_layanan": "Konsultasi Administrasi Nilai",
+    "kategori": "Administrasi Akademik",
+    "deskripsi": "Konsultasi mengenai penginputan, perubahan, dan administrasi nilai mahasiswa.",
+    "prioritas_default": "sedang",
+    "status": "aktif"
+  },
+  {
+    "id": "LD007",
+    "nama_layanan": "Pengajuan Dokumen Akademik",
+    "kategori": "Administrasi Dosen",
+    "deskripsi": "Pengajuan dokumen yang diperlukan untuk mendukung kegiatan akademik dosen.",
+    "prioritas_default": "rendah",
+    "status": "aktif"
+  }
+]

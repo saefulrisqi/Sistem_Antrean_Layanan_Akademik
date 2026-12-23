@@ -1,0 +1,62 @@
+
+[
+  {
+    "id_aturan": "PR001",
+    "tingkat_prioritas": "tinggi",
+    "kriteria": [
+      "Permasalahan menghambat aktivitas akademik yang mendesak.",
+      "Permasalahan berkaitan dengan batas waktu administrasi yang sudah dekat.",
+      "Gangguan sistem berdampak pada banyak pengguna.",
+      "Permasalahan menghambat proses akademik penting yang tidak dapat ditunda.",
+      "Permasalahan berpotensi menyebabkan pengguna kehilangan kesempatan menyelesaikan proses akademik apabila tidak segera ditangani."
+    ],
+    "contoh_kondisi": [
+      "Sistem akademik tidak dapat diakses oleh banyak pengguna.",
+      "Mahasiswa tidak dapat mengisi KRS ketika batas waktu hampir berakhir.",
+      "Gangguan sistem menghambat penginputan nilai menjelang batas waktu.",
+      "Dosen tidak dapat mengakses sistem untuk menyelesaikan penginputan nilai menjelang batas waktu.",
+      "Gangguan sistem menghambat proses administrasi akademik yang memiliki tenggat waktu dekat."
+    ],
+    "keterangan": "Diprioritaskan karena memiliki tingkat urgensi atau dampak yang tinggi dan membutuhkan penanganan lebih dahulu.",
+    "status": "aktif"
+  },
+  {
+    "id_aturan": "PR002",
+    "tingkat_prioritas": "sedang",
+    "kriteria": [
+      "Permasalahan menghambat sebagian aktivitas akademik.",
+      "Permasalahan membutuhkan pemeriksaan atau perbaikan data.",
+      "Permasalahan membutuhkan tindak lanjut tetapi tidak memiliki urgensi tinggi.",
+      "Permasalahan mengganggu proses administrasi akademik tetapi masih memungkinkan untuk ditangani melalui antrean reguler."
+    ],
+    "contoh_kondisi": [
+      "Terdapat kesalahan identitas mahasiswa pada sistem.",
+      "Nilai mahasiswa belum muncul.",
+      "Pengajuan perubahan jadwal kuliah membutuhkan pemeriksaan.",
+      "Terdapat ketidaksesuaian data kepegawaian dosen.",
+      "Mahasiswa mengalami kendala administrasi pengajuan cuti akademik."
+    ],
+    "keterangan": "Diprioritaskan secara normal karena membutuhkan penanganan tetapi tidak bersifat sangat mendesak.",
+    "status": "aktif"
+  },
+  {
+    "id_aturan": "PR003",
+    "tingkat_prioritas": "rendah",
+    "kriteria": [
+      "Permasalahan berupa permintaan informasi umum.",
+      "Permasalahan berupa konsultasi administrasi biasa.",
+      "Permasalahan tidak menghambat aktivitas akademik secara langsung.",
+      "Permasalahan tidak memiliki batas waktu mendesak.",
+      "Permasalahan dapat diselesaikan melalui pemberian informasi atau arahan administrasi."
+    ],
+    "contoh_kondisi": [
+      "Menanyakan persyaratan surat aktif kuliah.",
+      "Meminta informasi prosedur cuti akademik.",
+      "Berkonsultasi mengenai prosedur administrasi tugas akhir.",
+      "Menanyakan ketentuan beban mengajar dosen.",
+      "Meminta informasi mengenai persyaratan pengajuan dokumen akademik."
+    ],
+    "keterangan": "Dapat ditangani melalui antrean reguler karena tidak memiliki urgensi khusus.",
+    "status": "aktif"
+  }
+]

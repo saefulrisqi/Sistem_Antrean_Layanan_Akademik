@@ -1,0 +1,1158 @@
+
+[
+  {
+    "id": "DS001",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Saya tidak bisa mengisi KRS.",
+    "id_permasalahan": "PM001",
+    "id_layanan": "LM001"
+  },
+  {
+    "id": "DS002",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Menu pengisian KRS tidak dapat dibuka.",
+    "id_permasalahan": "PM001",
+    "id_layanan": "LM001"
+  },
+  {
+    "id": "DS003",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Saya mengalami kendala ketika memilih mata kuliah di KRS.",
+    "id_permasalahan": "PM001",
+    "id_layanan": "LM001"
+  },
+  {
+    "id": "DS004",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "KRS saya tidak bisa disimpan setelah memilih mata kuliah.",
+    "id_permasalahan": "PM001",
+    "id_layanan": "LM001"
+  },
+  {
+    "id": "DS005",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Saya gagal melakukan pengisian KRS melalui sistem akademik.",
+    "id_permasalahan": "PM001",
+    "id_layanan": "LM001"
+  },
+  {
+    "id": "DS006",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Mata kuliah yang ingin saya ambil tidak muncul di pilihan KRS.",
+    "id_permasalahan": "PM002",
+    "id_layanan": "LM001"
+  },
+  {
+    "id": "DS007",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Daftar mata kuliah pada KRS saya kosong.",
+    "id_permasalahan": "PM002",
+    "id_layanan": "LM001"
+  },
+  {
+    "id": "DS008",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Mata kuliah semester ini tidak tersedia di sistem.",
+    "id_permasalahan": "PM002",
+    "id_layanan": "LM001"
+  },
+  {
+    "id": "DS009",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Saya tidak menemukan mata kuliah yang seharusnya bisa dipilih.",
+    "id_permasalahan": "PM002",
+    "id_layanan": "LM001"
+  },
+  {
+    "id": "DS010",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Beberapa mata kuliah tidak tampil ketika saya membuka halaman KRS.",
+    "id_permasalahan": "PM002",
+    "id_layanan": "LM001"
+  },
+  {
+    "id": "DS011",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Dosen wali belum menyetujui KRS saya.",
+    "id_permasalahan": "PM003",
+    "id_layanan": "LM001"
+  },
+  {
+    "id": "DS012",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Status persetujuan KRS masih menunggu dosen wali.",
+    "id_permasalahan": "PM003",
+    "id_layanan": "LM001"
+  },
+  {
+    "id": "DS013",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Saya sudah mengajukan KRS tetapi belum mendapatkan persetujuan.",
+    "id_permasalahan": "PM003",
+    "id_layanan": "LM001"
+  },
+  {
+    "id": "DS014",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Persetujuan KRS dari dosen wali belum masuk ke sistem.",
+    "id_permasalahan": "PM003",
+    "id_layanan": "LM001"
+  },
+  {
+    "id": "DS015",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Bagaimana cara mendapatkan persetujuan KRS dari dosen wali?",
+    "id_permasalahan": "PM003",
+    "id_layanan": "LM001"
+  },
+  {
+    "id": "DS016",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Surat aktif kuliah saya belum selesai diproses.",
+    "id_permasalahan": "PM004",
+    "id_layanan": "LM002"
+  },
+  {
+    "id": "DS017",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Saya sudah mengajukan surat aktif kuliah tetapi belum menerima hasilnya.",
+    "id_permasalahan": "PM004",
+    "id_layanan": "LM002"
+  },
+  {
+    "id": "DS018",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Status pengajuan surat aktif kuliah masih belum berubah.",
+    "id_permasalahan": "PM004",
+    "id_layanan": "LM002"
+  },
+  {
+    "id": "DS019",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Pengajuan surat aktif kuliah saya belum mendapatkan tindak lanjut.",
+    "id_permasalahan": "PM004",
+    "id_layanan": "LM002"
+  },
+  {
+    "id": "DS020",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Kapan surat aktif kuliah yang saya ajukan bisa selesai?",
+    "id_permasalahan": "PM004",
+    "id_layanan": "LM002"
+  },
+  {
+    "id": "DS021",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Data pada surat aktif kuliah saya salah.",
+    "id_permasalahan": "PM005",
+    "id_layanan": "LM002"
+  },
+  {
+    "id": "DS022",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Nama saya pada surat aktif kuliah tidak sesuai.",
+    "id_permasalahan": "PM005",
+    "id_layanan": "LM002"
+  },
+  {
+    "id": "DS023",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Nomor identitas mahasiswa pada surat aktif kuliah keliru.",
+    "id_permasalahan": "PM005",
+    "id_layanan": "LM002"
+  },
+  {
+    "id": "DS024",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Terdapat kesalahan informasi pada dokumen surat aktif kuliah.",
+    "id_permasalahan": "PM005",
+    "id_layanan": "LM002"
+  },
+  {
+    "id": "DS025",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Saya ingin memperbaiki data yang salah pada surat aktif kuliah.",
+    "id_permasalahan": "PM005",
+    "id_layanan": "LM002"
+  },
+  {
+    "id": "DS026",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Saya belum mengetahui persyaratan untuk membuat surat keterangan.",
+    "id_permasalahan": "PM006",
+    "id_layanan": "LM003"
+  },
+  {
+    "id": "DS027",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Apa saja dokumen yang harus disiapkan untuk mengajukan surat keterangan?",
+    "id_permasalahan": "PM006",
+    "id_layanan": "LM003"
+  },
+  {
+    "id": "DS028",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Saya bingung mengenai prosedur pengajuan surat keterangan.",
+    "id_permasalahan": "PM006",
+    "id_layanan": "LM003"
+  },
+  {
+    "id": "DS029",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Bagaimana tahapan untuk mendapatkan surat keterangan dari kampus?",
+    "id_permasalahan": "PM006",
+    "id_layanan": "LM003"
+  },
+  {
+    "id": "DS030",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Di mana saya bisa melihat informasi persyaratan surat keterangan?",
+    "id_permasalahan": "PM006",
+    "id_layanan": "LM003"
+  },
+  {
+    "id": "DS031",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Pengajuan surat keterangan saya belum diproses.",
+    "id_permasalahan": "PM007",
+    "id_layanan": "LM003"
+  },
+  {
+    "id": "DS032",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Saya sudah mengirim permohonan surat keterangan tetapi belum ada hasil.",
+    "id_permasalahan": "PM007",
+    "id_layanan": "LM003"
+  },
+  {
+    "id": "DS033",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Status permohonan surat keterangan masih tertunda.",
+    "id_permasalahan": "PM007",
+    "id_layanan": "LM003"
+  },
+  {
+    "id": "DS034",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Surat keterangan yang saya ajukan belum diterbitkan.",
+    "id_permasalahan": "PM007",
+    "id_layanan": "LM003"
+  },
+  {
+    "id": "DS035",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Saya ingin mengetahui perkembangan pengajuan surat keterangan.",
+    "id_permasalahan": "PM007",
+    "id_layanan": "LM003"
+  },
+  {
+    "id": "DS036",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Nama saya di sistem akademik tidak sesuai dengan data sebenarnya.",
+    "id_permasalahan": "PM008",
+    "id_layanan": "LM004"
+  },
+  {
+    "id": "DS037",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "NIM saya tercatat salah pada sistem akademik.",
+    "id_permasalahan": "PM008",
+    "id_layanan": "LM004"
+  },
+  {
+    "id": "DS038",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Terdapat kesalahan data identitas pada akun akademik saya.",
+    "id_permasalahan": "PM008",
+    "id_layanan": "LM004"
+  },
+  {
+    "id": "DS039",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Data pribadi saya di sistem kampus perlu diperbaiki.",
+    "id_permasalahan": "PM008",
+    "id_layanan": "LM004"
+  },
+  {
+    "id": "DS040",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Informasi identitas mahasiswa pada akun saya tidak benar.",
+    "id_permasalahan": "PM008",
+    "id_layanan": "LM004"
+  },
+  {
+    "id": "DS041",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Data akademik saya tidak sesuai dengan riwayat perkuliahan.",
+    "id_permasalahan": "PM009",
+    "id_layanan": "LM004"
+  },
+  {
+    "id": "DS042",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Jumlah SKS yang tercatat pada sistem tidak sesuai.",
+    "id_permasalahan": "PM009",
+    "id_layanan": "LM004"
+  },
+  {
+    "id": "DS043",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Riwayat semester saya pada sistem akademik keliru.",
+    "id_permasalahan": "PM009",
+    "id_layanan": "LM004"
+  },
+  {
+    "id": "DS044",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Ada informasi akademik yang salah pada akun saya.",
+    "id_permasalahan": "PM009",
+    "id_layanan": "LM004"
+  },
+  {
+    "id": "DS045",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Saya ingin memperbaiki catatan akademik yang tidak sesuai.",
+    "id_permasalahan": "PM009",
+    "id_layanan": "LM004"
+  },
+  {
+    "id": "DS046",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Nilai mata kuliah saya belum muncul di sistem.",
+    "id_permasalahan": "PM010",
+    "id_layanan": "LM005"
+  },
+  {
+    "id": "DS047",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Nilai semester saya masih kosong padahal perkuliahan sudah selesai.",
+    "id_permasalahan": "PM010",
+    "id_layanan": "LM005"
+  },
+  {
+    "id": "DS048",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Saya belum bisa melihat nilai mata kuliah pada portal akademik.",
+    "id_permasalahan": "PM010",
+    "id_layanan": "LM005"
+  },
+  {
+    "id": "DS049",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Hasil nilai ujian saya belum ditampilkan.",
+    "id_permasalahan": "PM010",
+    "id_layanan": "LM005"
+  },
+  {
+    "id": "DS050",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Nilai salah satu mata kuliah belum tercatat di KHS.",
+    "id_permasalahan": "PM010",
+    "id_layanan": "LM005"
+  },
+  {
+    "id": "DS051",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Nilai yang muncul di sistem berbeda dengan nilai yang diberikan dosen.",
+    "id_permasalahan": "PM011",
+    "id_layanan": "LM005"
+  },
+  {
+    "id": "DS052",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Nilai mata kuliah saya salah dimasukkan ke sistem.",
+    "id_permasalahan": "PM011",
+    "id_layanan": "LM005"
+  },
+  {
+    "id": "DS053",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Terdapat kesalahan pada nilai akhir saya.",
+    "id_permasalahan": "PM011",
+    "id_layanan": "LM005"
+  },
+  {
+    "id": "DS054",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Saya ingin mengajukan pemeriksaan ulang terhadap nilai yang tercatat.",
+    "id_permasalahan": "PM011",
+    "id_layanan": "LM005"
+  },
+  {
+    "id": "DS055",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Nilai pada KHS saya tidak sesuai dengan hasil yang seharusnya.",
+    "id_permasalahan": "PM011",
+    "id_layanan": "LM005"
+  },
+  {
+    "id": "DS056",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Saya mengalami kendala dalam mengikuti kegiatan perkuliahan.",
+    "id_permasalahan": "PM012",
+    "id_layanan": "LM006"
+  },
+  {
+    "id": "DS057",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Ada masalah dalam pelaksanaan perkuliahan di kelas saya.",
+    "id_permasalahan": "PM012",
+    "id_layanan": "LM006"
+  },
+  {
+    "id": "DS058",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Proses perkuliahan di kelas mengalami kendala.",
+    "id_permasalahan": "PM012",
+    "id_layanan": "LM006"
+  },
+  {
+    "id": "DS059",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Saya ingin melaporkan hambatan dalam kegiatan belajar mengajar.",
+    "id_permasalahan": "PM012",
+    "id_layanan": "LM006"
+  },
+  {
+    "id": "DS060",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Ada kendala akademik yang mengganggu kegiatan kuliah saya.",
+    "id_permasalahan": "PM012",
+    "id_layanan": "LM006"
+  },
+  {
+    "id": "DS061",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Fasilitas perkuliahan yang digunakan tidak berfungsi dengan baik.",
+    "id_permasalahan": "PM013",
+    "id_layanan": "LM006"
+  },
+  {
+    "id": "DS062",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Saya ingin menyampaikan keluhan mengenai pelayanan akademik.",
+    "id_permasalahan": "PM013",
+    "id_layanan": "LM006"
+  },
+  {
+    "id": "DS063",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Ruang kelas yang digunakan mengalami masalah fasilitas.",
+    "id_permasalahan": "PM013",
+    "id_layanan": "LM006"
+  },
+  {
+    "id": "DS064",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Pelayanan akademik yang saya terima mengalami kendala.",
+    "id_permasalahan": "PM013",
+    "id_layanan": "LM006"
+  },
+  {
+    "id": "DS065",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Saya ingin melaporkan fasilitas kampus yang menghambat perkuliahan.",
+    "id_permasalahan": "PM013",
+    "id_layanan": "LM006"
+  },
+  {
+    "id": "DS066",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Saya belum memahami prosedur pengajuan cuti akademik.",
+    "id_permasalahan": "PM014",
+    "id_layanan": "LM007"
+  },
+  {
+    "id": "DS067",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Bagaimana cara mengajukan cuti kuliah?",
+    "id_permasalahan": "PM014",
+    "id_layanan": "LM007"
+  },
+  {
+    "id": "DS068",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Apa saja syarat untuk mengambil cuti akademik?",
+    "id_permasalahan": "PM014",
+    "id_layanan": "LM007"
+  },
+  {
+    "id": "DS069",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Saya ingin mengetahui batas waktu pengajuan cuti kuliah.",
+    "id_permasalahan": "PM014",
+    "id_layanan": "LM007"
+  },
+  {
+    "id": "DS070",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Di mana saya bisa mendapatkan informasi mengenai cuti akademik?",
+    "id_permasalahan": "PM014",
+    "id_layanan": "LM007"
+  },
+  {
+    "id": "DS071",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Pengajuan cuti akademik saya mengalami kendala.",
+    "id_permasalahan": "PM015",
+    "id_layanan": "LM007"
+  },
+  {
+    "id": "DS072",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Permohonan cuti kuliah saya belum disetujui.",
+    "id_permasalahan": "PM015",
+    "id_layanan": "LM007"
+  },
+  {
+    "id": "DS073",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Saya tidak bisa mengirim formulir pengajuan cuti.",
+    "id_permasalahan": "PM015",
+    "id_layanan": "LM007"
+  },
+  {
+    "id": "DS074",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Status pengajuan cuti saya belum mendapatkan kepastian.",
+    "id_permasalahan": "PM015",
+    "id_layanan": "LM007"
+  },
+  {
+    "id": "DS075",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Pengajuan cuti saya ditolak padahal dokumen sudah dilengkapi.",
+    "id_permasalahan": "PM015",
+    "id_layanan": "LM007"
+  },
+  {
+    "id": "DS076",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Saya ingin berkonsultasi mengenai penyusunan tugas akhir.",
+    "id_permasalahan": "PM016",
+    "id_layanan": "LM008"
+  },
+  {
+    "id": "DS077",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Saya membutuhkan arahan mengenai proses pengerjaan skripsi.",
+    "id_permasalahan": "PM016",
+    "id_layanan": "LM008"
+  },
+  {
+    "id": "DS078",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Bagaimana tahapan administrasi untuk menyelesaikan tugas akhir?",
+    "id_permasalahan": "PM016",
+    "id_layanan": "LM008"
+  },
+  {
+    "id": "DS079",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Saya ingin menanyakan prosedur bimbingan tugas akhir.",
+    "id_permasalahan": "PM016",
+    "id_layanan": "LM008"
+  },
+  {
+    "id": "DS080",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Saya membutuhkan informasi mengenai persyaratan sidang skripsi.",
+    "id_permasalahan": "PM016",
+    "id_layanan": "LM008"
+  },
+  {
+    "id": "DS081",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Saya mengalami masalah dalam pengajuan administrasi tugas akhir.",
+    "id_permasalahan": "PM017",
+    "id_layanan": "LM008"
+  },
+  {
+    "id": "DS082",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Pengajuan surat untuk keperluan skripsi saya belum diproses.",
+    "id_permasalahan": "PM017",
+    "id_layanan": "LM008"
+  },
+  {
+    "id": "DS083",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Saya tidak bisa mendaftar sidang tugas akhir melalui sistem.",
+    "id_permasalahan": "PM017",
+    "id_layanan": "LM008"
+  },
+  {
+    "id": "DS084",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Dokumen administrasi skripsi saya belum mendapatkan persetujuan.",
+    "id_permasalahan": "PM017",
+    "id_layanan": "LM008"
+  },
+  {
+    "id": "DS085",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Saya ingin menanyakan perkembangan pengurusan administrasi tugas akhir.",
+    "id_permasalahan": "PM017",
+    "id_layanan": "LM008"
+  },
+  {
+    "id": "DS086",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Saya tidak bisa login ke sistem akademik.",
+    "id_permasalahan": "PM018",
+    "id_layanan": "LM009"
+  },
+  {
+    "id": "DS087",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Akun akademik saya selalu gagal masuk.",
+    "id_permasalahan": "PM018",
+    "id_layanan": "LM009"
+  },
+  {
+    "id": "DS088",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Saya tidak dapat mengakses portal akademik menjelang batas pengisian KRS.",
+    "id_permasalahan": "PM018",
+    "id_layanan": "LM009"
+  },
+  {
+    "id": "DS089",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Halaman login sistem akademik tidak merespons.",
+    "id_permasalahan": "PM018",
+    "id_layanan": "LM009"
+  },
+  {
+    "id": "DS090",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Saya gagal masuk ke akun mahasiswa meskipun data login benar.",
+    "id_permasalahan": "PM018",
+    "id_layanan": "LM009"
+  },
+  {
+    "id": "DS091",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Sistem akademik mengalami gangguan dan tidak bisa digunakan.",
+    "id_permasalahan": "PM019",
+    "id_layanan": "LM009"
+  },
+  {
+    "id": "DS092",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Portal akademik tidak dapat diakses oleh banyak mahasiswa.",
+    "id_permasalahan": "PM019",
+    "id_layanan": "LM009"
+  },
+  {
+    "id": "DS093",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Beberapa fitur sistem akademik tidak berfungsi.",
+    "id_permasalahan": "PM019",
+    "id_layanan": "LM009"
+  },
+  {
+    "id": "DS094",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Terjadi gangguan pada sistem akademik saat batas pengisian KRS hampir berakhir.",
+    "id_permasalahan": "PM019",
+    "id_layanan": "LM009"
+  },
+  {
+    "id": "DS095",
+    "jenis_pengguna": "mahasiswa",
+    "keluhan": "Sistem akademik mengalami error sehingga aktivitas perkuliahan terganggu.",
+    "id_permasalahan": "PM019",
+    "id_layanan": "LM009"
+  },
+  {
+    "id": "DS096",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Saya ingin mengajukan surat tugas untuk kegiatan akademik.",
+    "id_permasalahan": "PD001",
+    "id_layanan": "LD001"
+  },
+  {
+    "id": "DS097",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Bagaimana prosedur pengajuan surat tugas dosen?",
+    "id_permasalahan": "PD001",
+    "id_layanan": "LD001"
+  },
+  {
+    "id": "DS098",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Saya membutuhkan surat tugas untuk menghadiri seminar.",
+    "id_permasalahan": "PD001",
+    "id_layanan": "LD001"
+  },
+  {
+    "id": "DS099",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Apa saja persyaratan untuk mendapatkan surat tugas?",
+    "id_permasalahan": "PD001",
+    "id_layanan": "LD001"
+  },
+  {
+    "id": "DS100",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Saya ingin mengetahui cara mengajukan surat tugas kegiatan resmi.",
+    "id_permasalahan": "PD001",
+    "id_layanan": "LD001"
+  },
+  {
+    "id": "DS101",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Informasi pada surat tugas saya tidak sesuai.",
+    "id_permasalahan": "PD002",
+    "id_layanan": "LD001"
+  },
+  {
+    "id": "DS102",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Nama kegiatan yang tercantum pada surat tugas salah.",
+    "id_permasalahan": "PD002",
+    "id_layanan": "LD001"
+  },
+  {
+    "id": "DS103",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Tanggal pelaksanaan pada surat tugas tidak benar.",
+    "id_permasalahan": "PD002",
+    "id_layanan": "LD001"
+  },
+  {
+    "id": "DS104",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Saya ingin memperbaiki informasi yang keliru pada surat tugas.",
+    "id_permasalahan": "PD002",
+    "id_layanan": "LD001"
+  },
+  {
+    "id": "DS105",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Terdapat kesalahan data pada dokumen surat tugas yang diterbitkan.",
+    "id_permasalahan": "PD002",
+    "id_layanan": "LD001"
+  },
+  {
+    "id": "DS106",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Data identitas dosen pada sistem kepegawaian tidak sesuai.",
+    "id_permasalahan": "PD003",
+    "id_layanan": "LD002"
+  },
+  {
+    "id": "DS107",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Nama saya tercatat salah pada data dosen.",
+    "id_permasalahan": "PD003",
+    "id_layanan": "LD002"
+  },
+  {
+    "id": "DS108",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Nomor identitas kepegawaian saya tidak sesuai di sistem.",
+    "id_permasalahan": "PD003",
+    "id_layanan": "LD002"
+  },
+  {
+    "id": "DS109",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Informasi pribadi pada profil dosen perlu diperbaiki.",
+    "id_permasalahan": "PD003",
+    "id_layanan": "LD002"
+  },
+  {
+    "id": "DS110",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Terdapat kesalahan informasi identitas pada akun dosen saya.",
+    "id_permasalahan": "PD003",
+    "id_layanan": "LD002"
+  },
+  {
+    "id": "DS111",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Data kepegawaian saya tidak sesuai dengan dokumen resmi.",
+    "id_permasalahan": "PD004",
+    "id_layanan": "LD002"
+  },
+  {
+    "id": "DS112",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Status kepegawaian yang tercatat di sistem keliru.",
+    "id_permasalahan": "PD004",
+    "id_layanan": "LD002"
+  },
+  {
+    "id": "DS113",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Riwayat jabatan saya pada sistem dosen belum diperbarui.",
+    "id_permasalahan": "PD004",
+    "id_layanan": "LD002"
+  },
+  {
+    "id": "DS114",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Ada informasi kepegawaian yang salah pada profil saya.",
+    "id_permasalahan": "PD004",
+    "id_layanan": "LD002"
+  },
+  {
+    "id": "DS115",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Saya ingin mengajukan perbaikan data kepegawaian.",
+    "id_permasalahan": "PD004",
+    "id_layanan": "LD002"
+  },
+  {
+    "id": "DS116",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Jumlah beban mengajar saya di sistem tidak sesuai.",
+    "id_permasalahan": "PD005",
+    "id_layanan": "LD003"
+  },
+  {
+    "id": "DS117",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Mata kuliah yang tercatat sebagai beban mengajar saya keliru.",
+    "id_permasalahan": "PD005",
+    "id_layanan": "LD003"
+  },
+  {
+    "id": "DS118",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Total SKS mengajar saya berbeda dengan jadwal yang diberikan.",
+    "id_permasalahan": "PD005",
+    "id_layanan": "LD003"
+  },
+  {
+    "id": "DS119",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Saya ingin memeriksa kesalahan pada data beban mengajar.",
+    "id_permasalahan": "PD005",
+    "id_layanan": "LD003"
+  },
+  {
+    "id": "DS120",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Data jumlah kelas yang saya ampu tidak sesuai.",
+    "id_permasalahan": "PD005",
+    "id_layanan": "LD003"
+  },
+  {
+    "id": "DS121",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Saya ingin mengetahui ketentuan beban mengajar dosen.",
+    "id_permasalahan": "PD006",
+    "id_layanan": "LD003"
+  },
+  {
+    "id": "DS122",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Berapa jumlah SKS mengajar yang harus dipenuhi dosen?",
+    "id_permasalahan": "PD006",
+    "id_layanan": "LD003"
+  },
+  {
+    "id": "DS123",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Bagaimana cara melihat informasi beban mengajar?",
+    "id_permasalahan": "PD006",
+    "id_layanan": "LD003"
+  },
+  {
+    "id": "DS124",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Saya membutuhkan penjelasan mengenai pembagian tugas mengajar.",
+    "id_permasalahan": "PD006",
+    "id_layanan": "LD003"
+  },
+  {
+    "id": "DS125",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Di mana saya bisa mendapatkan informasi aturan beban mengajar?",
+    "id_permasalahan": "PD006",
+    "id_layanan": "LD003"
+  },
+  {
+    "id": "DS126",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Saya ingin mengajukan perubahan jadwal perkuliahan.",
+    "id_permasalahan": "PD007",
+    "id_layanan": "LD004"
+  },
+  {
+    "id": "DS127",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Jadwal mengajar saya perlu diubah karena ada benturan waktu.",
+    "id_permasalahan": "PD007",
+    "id_layanan": "LD004"
+  },
+  {
+    "id": "DS128",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Bagaimana prosedur pengajuan perubahan jadwal kuliah?",
+    "id_permasalahan": "PD007",
+    "id_layanan": "LD004"
+  },
+  {
+    "id": "DS129",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Saya membutuhkan penyesuaian waktu mengajar.",
+    "id_permasalahan": "PD007",
+    "id_layanan": "LD004"
+  },
+  {
+    "id": "DS130",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Saya ingin meminta pergantian jadwal perkuliahan.",
+    "id_permasalahan": "PD007",
+    "id_layanan": "LD004"
+  },
+  {
+    "id": "DS131",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Jadwal kuliah yang tercatat di sistem berbeda dengan jadwal sebenarnya.",
+    "id_permasalahan": "PD008",
+    "id_layanan": "LD004"
+  },
+  {
+    "id": "DS132",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Waktu mengajar pada jadwal akademik saya salah.",
+    "id_permasalahan": "PD008",
+    "id_layanan": "LD004"
+  },
+  {
+    "id": "DS133",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Ruang kelas yang tercantum pada jadwal tidak sesuai.",
+    "id_permasalahan": "PD008",
+    "id_layanan": "LD004"
+  },
+  {
+    "id": "DS134",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Terdapat perbedaan antara jadwal mengajar dan data di sistem.",
+    "id_permasalahan": "PD008",
+    "id_layanan": "LD004"
+  },
+  {
+    "id": "DS135",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Saya ingin melaporkan ketidaksesuaian jadwal perkuliahan.",
+    "id_permasalahan": "PD008",
+    "id_layanan": "LD004"
+  },
+  {
+    "id": "DS136",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Saya tidak bisa mengakses sistem akademik dosen.",
+    "id_permasalahan": "PD009",
+    "id_layanan": "LD005"
+  },
+  {
+    "id": "DS137",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Akun dosen saya gagal masuk ke portal akademik.",
+    "id_permasalahan": "PD009",
+    "id_layanan": "LD005"
+  },
+  {
+    "id": "DS138",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Saya tidak dapat membuka sistem pengelolaan nilai menjelang batas penginputan.",
+    "id_permasalahan": "PD009",
+    "id_layanan": "LD005"
+  },
+  {
+    "id": "DS139",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Halaman login dosen mengalami error.",
+    "id_permasalahan": "PD009",
+    "id_layanan": "LD005"
+  },
+  {
+    "id": "DS140",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Saya gagal masuk ke akun dosen meskipun kata sandi benar.",
+    "id_permasalahan": "PD009",
+    "id_layanan": "LD005"
+  },
+  {
+    "id": "DS141",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Sistem akademik dosen mengalami gangguan.",
+    "id_permasalahan": "PD010",
+    "id_layanan": "LD005"
+  },
+  {
+    "id": "DS142",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Fitur pada portal dosen tidak dapat digunakan.",
+    "id_permasalahan": "PD010",
+    "id_layanan": "LD005"
+  },
+  {
+    "id": "DS143",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Sistem penginputan nilai mengalami error menjelang batas waktu.",
+    "id_permasalahan": "PD010",
+    "id_layanan": "LD005"
+  },
+  {
+    "id": "DS144",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Portal akademik tidak bisa diakses oleh beberapa dosen.",
+    "id_permasalahan": "PD010",
+    "id_layanan": "LD005"
+  },
+  {
+    "id": "DS145",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Gangguan sistem menghambat pekerjaan administrasi akademik dosen.",
+    "id_permasalahan": "PD010",
+    "id_layanan": "LD005"
+  },
+  {
+    "id": "DS146",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Saya mengalami kendala ketika menginput nilai mahasiswa.",
+    "id_permasalahan": "PD011",
+    "id_layanan": "LD006"
+  },
+  {
+    "id": "DS147",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Nilai mahasiswa tidak berhasil tersimpan setelah diinput.",
+    "id_permasalahan": "PD011",
+    "id_layanan": "LD006"
+  },
+  {
+    "id": "DS148",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Saya tidak bisa membuka halaman pengelolaan nilai.",
+    "id_permasalahan": "PD011",
+    "id_layanan": "LD006"
+  },
+  {
+    "id": "DS149",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Data nilai mahasiswa tidak muncul saat proses penginputan.",
+    "id_permasalahan": "PD011",
+    "id_layanan": "LD006"
+  },
+  {
+    "id": "DS150",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Proses pengiriman nilai akhir mengalami kesalahan.",
+    "id_permasalahan": "PD011",
+    "id_layanan": "LD006"
+  },
+  {
+    "id": "DS151",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Saya ingin mengetahui prosedur perubahan nilai mahasiswa.",
+    "id_permasalahan": "PD012",
+    "id_layanan": "LD006"
+  },
+  {
+    "id": "DS152",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Bagaimana cara melakukan koreksi nilai yang sudah dikirim?",
+    "id_permasalahan": "PD012",
+    "id_layanan": "LD006"
+  },
+  {
+    "id": "DS153",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Saya membutuhkan informasi mengenai batas waktu penginputan nilai.",
+    "id_permasalahan": "PD012",
+    "id_layanan": "LD006"
+  },
+  {
+    "id": "DS154",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Apa prosedur administrasi untuk memperbaiki nilai mahasiswa?",
+    "id_permasalahan": "PD012",
+    "id_layanan": "LD006"
+  },
+  {
+    "id": "DS155",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Saya ingin berkonsultasi mengenai administrasi pengelolaan nilai.",
+    "id_permasalahan": "PD012",
+    "id_layanan": "LD006"
+  },
+  {
+    "id": "DS156",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Saya ingin mengajukan dokumen akademik sebagai dosen.",
+    "id_permasalahan": "PD013",
+    "id_layanan": "LD007"
+  },
+  {
+    "id": "DS157",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Bagaimana cara meminta dokumen akademik dari kampus?",
+    "id_permasalahan": "PD013",
+    "id_layanan": "LD007"
+  },
+  {
+    "id": "DS158",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Saya membutuhkan surat keterangan untuk keperluan akademik.",
+    "id_permasalahan": "PD013",
+    "id_layanan": "LD007"
+  },
+  {
+    "id": "DS159",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Apa saja persyaratan pengajuan dokumen akademik dosen?",
+    "id_permasalahan": "PD013",
+    "id_layanan": "LD007"
+  },
+  {
+    "id": "DS160",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Saya ingin mengetahui prosedur permintaan dokumen akademik.",
+    "id_permasalahan": "PD013",
+    "id_layanan": "LD007"
+  },
+  {
+    "id": "DS161",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Dokumen akademik yang saya ajukan belum diterbitkan.",
+    "id_permasalahan": "PD014",
+    "id_layanan": "LD007"
+  },
+  {
+    "id": "DS162",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Pengajuan dokumen akademik saya masih belum selesai.",
+    "id_permasalahan": "PD014",
+    "id_layanan": "LD007"
+  },
+  {
+    "id": "DS163",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Saya sudah mengajukan dokumen tetapi belum menerima hasilnya.",
+    "id_permasalahan": "PD014",
+    "id_layanan": "LD007"
+  },
+  {
+    "id": "DS164",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Status permohonan dokumen akademik saya belum berubah.",
+    "id_permasalahan": "PD014",
+    "id_layanan": "LD007"
+  },
+  {
+    "id": "DS165",
+    "jenis_pengguna": "dosen",
+    "keluhan": "Saya ingin menanyakan perkembangan penerbitan dokumen akademik.",
+    "id_permasalahan": "PD014",
+    "id_layanan": "LD007"
+  }
+]

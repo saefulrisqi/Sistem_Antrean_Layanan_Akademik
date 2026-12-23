@@ -1,0 +1,75 @@
+
+[
+  {
+    "id": "LM001",
+    "nama_layanan": "Konsultasi Kartu Rencana Studi",
+    "kategori": "Administrasi Akademik",
+    "deskripsi": "Konsultasi mengenai pengisian, perubahan, dan persetujuan KRS.",
+    "prioritas_default": "sedang",
+    "status": "aktif"
+  },
+  {
+    "id": "LM002",
+    "nama_layanan": "Pengajuan Surat Aktif Kuliah",
+    "kategori": "Surat Akademik",
+    "deskripsi": "Pengajuan surat keterangan bahwa mahasiswa masih aktif kuliah.",
+    "prioritas_default": "rendah",
+    "status": "aktif"
+  },
+  {
+    "id": "LM003",
+    "nama_layanan": "Pengajuan Surat Keterangan",
+    "kategori": "Surat Akademik",
+    "deskripsi": "Pengajuan surat keterangan untuk keperluan administrasi akademik.",
+    "prioritas_default": "rendah",
+    "status": "aktif"
+  },
+  {
+    "id": "LM004",
+    "nama_layanan": "Perbaikan Data Akademik",
+    "kategori": "Data Akademik",
+    "deskripsi": "Permintaan perbaikan data mahasiswa yang berkaitan dengan administrasi akademik.",
+    "prioritas_default": "sedang",
+    "status": "aktif"
+  },
+  {
+    "id": "LM005",
+    "nama_layanan": "Konsultasi Nilai Akademik",
+    "kategori": "Akademik",
+    "deskripsi": "Konsultasi mengenai nilai mata kuliah dan hasil studi.",
+    "prioritas_default": "sedang",
+    "status": "aktif"
+  },
+  {
+    "id": "LM006",
+    "nama_layanan": "Pengaduan Kendala Perkuliahan",
+    "kategori": "Pengaduan Akademik",
+    "deskripsi": "Pelaporan kendala yang mengganggu kegiatan perkuliahan mahasiswa.",
+    "prioritas_default": "sedang",
+    "status": "aktif"
+  },
+  {
+    "id": "LM007",
+    "nama_layanan": "Pengajuan Cuti Akademik",
+    "kategori": "Administrasi Akademik",
+    "deskripsi": "Pengajuan permohonan cuti akademik sesuai ketentuan program studi.",
+    "prioritas_default": "sedang",
+    "status": "aktif"
+  },
+  {
+    "id": "LM008",
+    "nama_layanan": "Konsultasi Tugas Akhir",
+    "kategori": "Akademik",
+    "deskripsi": "Konsultasi administrasi dan proses penyelesaian tugas akhir.",
+    "prioritas_default": "sedang",
+    "status": "aktif"
+  },
+  {
+    "id": "LM009",
+    "nama_layanan": "Pengaduan Kesalahan Sistem Akademik",
+    "kategori": "Pengaduan Akademik",
+    "deskripsi": "Pelaporan kesalahan atau gangguan pada sistem informasi akademik.",
+    "prioritas_default": "sedang",
+    "status": "aktif"
+  }
+]

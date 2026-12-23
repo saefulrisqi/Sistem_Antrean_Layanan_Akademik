@@ -1,0 +1,440 @@
+
+[
+  {
+    "id_permasalahan": "PM001",
+    "id_layanan": "LM001",
+    "nama_permasalahan": "Tidak dapat mengisi KRS",
+    "contoh_keluhan": [
+      "Saya tidak bisa mengisi KRS.",
+      "Halaman KRS tidak bisa dibuka.",
+      "Saya mengalami kendala ketika memilih mata kuliah.",
+      "Saya tidak bisa mengisi KRS padahal batas pengisian sudah dekat."
+    ],
+    "prioritas_rekomendasi": "sedang",
+    "alasan_prioritas": "Menghambat proses pengisian KRS mahasiswa, terutama apabila terjadi menjelang batas waktu pengisian.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PM002",
+    "id_layanan": "LM001",
+    "nama_permasalahan": "Mata kuliah tidak muncul",
+    "contoh_keluhan": [
+      "Mata kuliah yang ingin saya ambil tidak muncul.",
+      "Daftar mata kuliah di KRS saya kosong.",
+      "Ada mata kuliah yang seharusnya tersedia tetapi tidak muncul."
+    ],
+    "prioritas_rekomendasi": "sedang",
+    "alasan_prioritas": "Menghambat mahasiswa dalam memilih mata kuliah dan menyelesaikan pengisian KRS.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PM003",
+    "id_layanan": "LM001",
+    "nama_permasalahan": "Kendala persetujuan dosen wali",
+    "contoh_keluhan": [
+      "KRS saya belum disetujui dosen wali.",
+      "Status persetujuan KRS belum berubah.",
+      "Saya belum mendapatkan persetujuan KRS.",
+      "KRS saya belum disetujui padahal batas pengisian hampir berakhir."
+    ],
+    "prioritas_rekomendasi": "sedang",
+    "alasan_prioritas": "Proses pengisian KRS belum dapat diselesaikan dan dapat berdampak pada kegiatan akademik mahasiswa.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PM004",
+    "id_layanan": "LM002",
+    "nama_permasalahan": "Surat aktif kuliah belum diproses",
+    "contoh_keluhan": [
+      "Saya sudah mengajukan surat aktif kuliah tetapi belum selesai.",
+      "Surat aktif kuliah saya belum diterbitkan.",
+      "Bagaimana status pengajuan surat aktif kuliah saya?"
+    ],
+    "prioritas_rekomendasi": "rendah",
+    "alasan_prioritas": "Memerlukan pemeriksaan status dan proses administrasi surat.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PM005",
+    "id_layanan": "LM002",
+    "nama_permasalahan": "Kesalahan data surat aktif kuliah",
+    "contoh_keluhan": [
+      "Nama saya salah pada surat aktif kuliah.",
+      "NIM pada surat yang diterbitkan tidak sesuai.",
+      "Terdapat kesalahan informasi pada surat saya."
+    ],
+    "prioritas_rekomendasi": "sedang",
+    "alasan_prioritas": "Kesalahan dokumen perlu diperbaiki agar dapat digunakan sesuai kebutuhan administrasi mahasiswa.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PM006",
+    "id_layanan": "LM003",
+    "nama_permasalahan": "Persyaratan pengajuan surat tidak jelas",
+    "contoh_keluhan": [
+      "Apa saja persyaratan untuk mengajukan surat keterangan?",
+      "Saya tidak mengetahui dokumen yang harus disiapkan.",
+      "Bagaimana prosedur pengajuan surat keterangan?"
+    ],
+    "prioritas_rekomendasi": "rendah",
+    "alasan_prioritas": "Permasalahan berupa permintaan informasi administrasi.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PM007",
+    "id_layanan": "LM003",
+    "nama_permasalahan": "Pengajuan surat keterangan belum selesai",
+    "contoh_keluhan": [
+      "Surat keterangan yang saya ajukan belum selesai.",
+      "Pengajuan surat saya belum mendapatkan tanggapan.",
+      "Saya ingin mengetahui perkembangan pengajuan surat."
+    ],
+    "prioritas_rekomendasi": "rendah",
+    "alasan_prioritas": "Memerlukan pemeriksaan proses administrasi pengajuan.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PM008",
+    "id_layanan": "LM004",
+    "nama_permasalahan": "Kesalahan identitas mahasiswa",
+    "contoh_keluhan": [
+      "Nama saya salah di sistem akademik.",
+      "NIM saya tidak sesuai dengan data yang tertera.",
+      "Tempat tanggal lahir saya salah pada data akademik."
+    ],
+    "prioritas_rekomendasi": "sedang",
+    "alasan_prioritas": "Data identitas yang tidak sesuai perlu diperbaiki agar tidak mengganggu proses administrasi akademik.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PM009",
+    "id_layanan": "LM004",
+    "nama_permasalahan": "Data akademik tidak sesuai",
+    "contoh_keluhan": [
+      "Data semester saya tidak sesuai.",
+      "Informasi program studi saya salah.",
+      "Terdapat data akademik yang berbeda dengan dokumen saya."
+    ],
+    "prioritas_rekomendasi": "sedang",
+    "alasan_prioritas": "Ketidaksesuaian data dapat mengganggu administrasi akademik mahasiswa.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PM010",
+    "id_layanan": "LM005",
+    "nama_permasalahan": "Nilai belum muncul",
+    "contoh_keluhan": [
+      "Nilai mata kuliah saya belum muncul.",
+      "Nilai di sistem masih kosong.",
+      "Saya belum bisa melihat hasil nilai semester.",
+      "Nilai belum muncul padahal batas pengajuan klarifikasi sudah dekat."
+    ],
+    "prioritas_rekomendasi": "sedang",
+    "alasan_prioritas": "Mahasiswa belum dapat memastikan hasil akademiknya dan kondisi dapat menjadi lebih mendesak apabila berkaitan dengan batas waktu administrasi.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PM011",
+    "id_layanan": "LM005",
+    "nama_permasalahan": "Nilai tidak sesuai",
+    "contoh_keluhan": [
+      "Nilai yang muncul berbeda dengan hasil yang saya ketahui.",
+      "Nilai mata kuliah saya sepertinya salah.",
+      "Saya ingin melakukan klarifikasi terhadap nilai."
+    ],
+    "prioritas_rekomendasi": "sedang",
+    "alasan_prioritas": "Memerlukan klarifikasi dan pemeriksaan hasil penilaian.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PM012",
+    "id_layanan": "LM006",
+    "nama_permasalahan": "Kendala proses perkuliahan",
+    "contoh_keluhan": [
+      "Saya mengalami kendala dalam mengikuti perkuliahan.",
+      "Materi perkuliahan belum tersedia.",
+      "Ada masalah dalam pelaksanaan kegiatan perkuliahan."
+    ],
+    "prioritas_rekomendasi": "sedang",
+    "alasan_prioritas": "Permasalahan dapat mengganggu kegiatan pembelajaran mahasiswa.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PM013",
+    "id_layanan": "LM006",
+    "nama_permasalahan": "Pengaduan fasilitas atau layanan perkuliahan",
+    "contoh_keluhan": [
+      "Fasilitas yang digunakan untuk kuliah mengalami kendala.",
+      "Saya ingin melaporkan masalah dalam layanan perkuliahan.",
+      "Ada kendala yang mengganggu kegiatan belajar."
+    ],
+    "prioritas_rekomendasi": "sedang",
+    "alasan_prioritas": "Memerlukan pemeriksaan dan tindak lanjut dari pihak terkait.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PM014",
+    "id_layanan": "LM007",
+    "nama_permasalahan": "Informasi prosedur cuti akademik",
+    "contoh_keluhan": [
+      "Bagaimana cara mengajukan cuti kuliah?",
+      "Apa saja syarat untuk cuti akademik?",
+      "Saya ingin mengetahui prosedur pengajuan cuti."
+    ],
+    "prioritas_rekomendasi": "rendah",
+    "alasan_prioritas": "Permasalahan berupa permintaan informasi prosedur.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PM015",
+    "id_layanan": "LM007",
+    "nama_permasalahan": "Pengajuan cuti akademik terkendala",
+    "contoh_keluhan": [
+      "Pengajuan cuti saya belum diproses.",
+      "Saya tidak bisa mengajukan cuti melalui sistem.",
+      "Status pengajuan cuti saya belum berubah.",
+      "Pengajuan cuti saya terkendala padahal batas pengajuan hampir berakhir."
+    ],
+    "prioritas_rekomendasi": "sedang",
+    "alasan_prioritas": "Memerlukan pemeriksaan proses administrasi cuti, terutama apabila berkaitan dengan batas waktu pengajuan.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PM016",
+    "id_layanan": "LM008",
+    "nama_permasalahan": "Konsultasi proses tugas akhir",
+    "contoh_keluhan": [
+      "Saya ingin berkonsultasi mengenai proses tugas akhir.",
+      "Saya belum memahami tahapan penyelesaian tugas akhir.",
+      "Saya ingin mengetahui prosedur pengajuan tugas akhir."
+    ],
+    "prioritas_rekomendasi": "sedang",
+    "alasan_prioritas": "Membutuhkan arahan terkait proses akademik tugas akhir.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PM017",
+    "id_layanan": "LM008",
+    "nama_permasalahan": "Kendala administrasi tugas akhir",
+    "contoh_keluhan": [
+      "Saya mengalami kendala dalam pendaftaran tugas akhir.",
+      "Persyaratan administrasi tugas akhir saya belum terpenuhi.",
+      "Saya mengalami masalah dalam proses pengajuan tugas akhir."
+    ],
+    "prioritas_rekomendasi": "sedang",
+    "alasan_prioritas": "Menghambat proses administrasi penyelesaian studi mahasiswa.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PM018",
+    "id_layanan": "LM009",
+    "nama_permasalahan": "Tidak dapat login ke sistem akademik",
+    "contoh_keluhan": [
+      "Saya tidak bisa login ke sistem akademik.",
+      "Akun saya tidak dapat digunakan.",
+      "Sistem selalu menolak ketika saya mencoba masuk.",
+      "Saya tidak bisa login ketika harus mengurus administrasi yang batas waktunya hampir berakhir."
+    ],
+    "prioritas_rekomendasi": "tinggi",
+    "alasan_prioritas": "Gangguan akses dapat menghambat penggunaan berbagai layanan akademik dan berpotensi berdampak lebih besar apabila terjadi menjelang batas waktu administrasi.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PM019",
+    "id_layanan": "LM009",
+    "nama_permasalahan": "Sistem akademik mengalami gangguan",
+    "contoh_keluhan": [
+      "Website akademik tidak bisa dibuka.",
+      "Halaman sistem mengalami error.",
+      "Saya tidak bisa menyimpan perubahan pada sistem.",
+      "Sistem akademik tidak dapat digunakan oleh beberapa mahasiswa."
+    ],
+    "prioritas_rekomendasi": "tinggi",
+    "alasan_prioritas": "Gangguan sistem dapat berdampak pada banyak pengguna dan menghambat berbagai layanan akademik.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PD001",
+    "id_layanan": "LD001",
+    "nama_permasalahan": "Kendala pengajuan surat tugas",
+    "contoh_keluhan": [
+      "Saya ingin mengajukan surat tugas tetapi tidak bisa.",
+      "Pengajuan surat tugas saya belum diproses.",
+      "Saya belum menerima surat tugas yang diajukan."
+    ],
+    "prioritas_rekomendasi": "rendah",
+    "alasan_prioritas": "Memerlukan pemeriksaan proses administrasi surat tugas.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PD002",
+    "id_layanan": "LD001",
+    "nama_permasalahan": "Kesalahan informasi surat tugas",
+    "contoh_keluhan": [
+      "Nama saya salah pada surat tugas.",
+      "Tanggal kegiatan pada surat tugas tidak sesuai.",
+      "Terdapat informasi yang keliru pada surat tugas."
+    ],
+    "prioritas_rekomendasi": "sedang",
+    "alasan_prioritas": "Dokumen perlu diperbaiki agar informasi yang tercantum sesuai dengan kebutuhan kegiatan.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PD003",
+    "id_layanan": "LD002",
+    "nama_permasalahan": "Kesalahan data identitas dosen",
+    "contoh_keluhan": [
+      "Nama saya salah pada data dosen.",
+      "NIP atau NIDN saya tidak sesuai.",
+      "Data identitas saya di sistem perlu diperbaiki."
+    ],
+    "prioritas_rekomendasi": "sedang",
+    "alasan_prioritas": "Data identitas perlu diperiksa dan diperbaiki agar sesuai dengan dokumen resmi.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PD004",
+    "id_layanan": "LD002",
+    "nama_permasalahan": "Data kepegawaian tidak sesuai",
+    "contoh_keluhan": [
+      "Informasi jabatan saya tidak sesuai.",
+      "Data kepegawaian saya belum diperbarui.",
+      "Terdapat kesalahan pada informasi kepegawaian."
+    ],
+    "prioritas_rekomendasi": "sedang",
+    "alasan_prioritas": "Ketidaksesuaian data dapat memengaruhi administrasi dosen.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PD005",
+    "id_layanan": "LD003",
+    "nama_permasalahan": "Ketidaksesuaian beban mengajar",
+    "contoh_keluhan": [
+      "Jumlah SKS mengajar saya tidak sesuai.",
+      "Mata kuliah yang menjadi tanggung jawab saya belum tercantum.",
+      "Data beban mengajar saya perlu diperiksa."
+    ],
+    "prioritas_rekomendasi": "sedang",
+    "alasan_prioritas": "Memerlukan pemeriksaan data beban mengajar agar sesuai dengan tugas akademik dosen.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PD006",
+    "id_layanan": "LD003",
+    "nama_permasalahan": "Permintaan informasi beban mengajar",
+    "contoh_keluhan": [
+      "Saya ingin mengetahui ketentuan beban mengajar.",
+      "Bagaimana perhitungan beban SKS dosen?",
+      "Saya ingin berkonsultasi mengenai pembagian beban mengajar."
+    ],
+    "prioritas_rekomendasi": "rendah",
+    "alasan_prioritas": "Permasalahan berupa permintaan informasi dan konsultasi.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PD007",
+    "id_layanan": "LD004",
+    "nama_permasalahan": "Permohonan perubahan jadwal kuliah",
+    "contoh_keluhan": [
+      "Saya ingin mengubah jadwal perkuliahan.",
+      "Jadwal mengajar saya berbenturan dengan kegiatan lain.",
+      "Saya perlu mengajukan perubahan jadwal kuliah."
+    ],
+    "prioritas_rekomendasi": "sedang",
+    "alasan_prioritas": "Perubahan jadwal perlu dikoordinasikan agar kegiatan perkuliahan tetap berjalan.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PD008",
+    "id_layanan": "LD004",
+    "nama_permasalahan": "Jadwal kuliah tidak sesuai",
+    "contoh_keluhan": [
+      "Jadwal mengajar saya berbeda dengan jadwal yang ditetapkan.",
+      "Terdapat kesalahan waktu pada jadwal kuliah.",
+      "Jadwal mata kuliah saya belum diperbarui."
+    ],
+    "prioritas_rekomendasi": "sedang",
+    "alasan_prioritas": "Ketidaksesuaian jadwal dapat mengganggu pelaksanaan perkuliahan.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PD009",
+    "id_layanan": "LD005",
+    "nama_permasalahan": "Tidak dapat mengakses sistem akademik",
+    "contoh_keluhan": [
+      "Saya tidak bisa login ke sistem akademik.",
+      "Akun dosen saya tidak dapat digunakan.",
+      "Sistem menolak akses ketika saya mencoba masuk.",
+      "Saya tidak dapat mengakses sistem ketika harus menyelesaikan penginputan nilai."
+    ],
+    "prioritas_rekomendasi": "tinggi",
+    "alasan_prioritas": "Gangguan akses dapat menghambat penggunaan layanan akademik dan pelaksanaan tugas dosen.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PD010",
+    "id_layanan": "LD005",
+    "nama_permasalahan": "Gangguan fitur sistem akademik",
+    "contoh_keluhan": [
+      "Saya tidak bisa memasukkan nilai mahasiswa.",
+      "Halaman sistem akademik mengalami error.",
+      "Data yang saya masukkan tidak tersimpan.",
+      "Fitur sistem akademik yang saya gunakan tidak dapat diakses."
+    ],
+    "prioritas_rekomendasi": "tinggi",
+    "alasan_prioritas": "Gangguan sistem dapat menghambat pekerjaan akademik dosen.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PD011",
+    "id_layanan": "LD006",
+    "nama_permasalahan": "Kendala penginputan nilai",
+    "contoh_keluhan": [
+      "Saya mengalami kesulitan saat memasukkan nilai.",
+      "Nilai mahasiswa tidak berhasil tersimpan.",
+      "Data nilai pada sistem tidak sesuai."
+    ],
+    "prioritas_rekomendasi": "sedang",
+    "alasan_prioritas": "Memerlukan pemeriksaan proses administrasi penilaian agar data nilai tercatat dengan benar.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PD012",
+    "id_layanan": "LD006",
+    "nama_permasalahan": "Klarifikasi administrasi nilai",
+    "contoh_keluhan": [
+      "Saya ingin berkonsultasi mengenai administrasi nilai.",
+      "Bagaimana prosedur perubahan nilai mahasiswa?",
+      "Saya ingin mengetahui ketentuan pengumpulan nilai."
+    ],
+    "prioritas_rekomendasi": "rendah",
+    "alasan_prioritas": "Permasalahan berupa konsultasi dan permintaan informasi.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PD013",
+    "id_layanan": "LD007",
+    "nama_permasalahan": "Permintaan dokumen akademik",
+    "contoh_keluhan": [
+      "Saya ingin mengajukan dokumen akademik.",
+      "Bagaimana prosedur permintaan dokumen akademik?",
+      "Apa saja persyaratan pengajuan dokumen?"
+    ],
+    "prioritas_rekomendasi": "rendah",
+    "alasan_prioritas": "Memerlukan pelayanan administrasi dokumen.",
+    "status": "aktif"
+  },
+  {
+    "id_permasalahan": "PD014",
+    "id_layanan": "LD007",
+    "nama_permasalahan": "Dokumen akademik belum diterbitkan",
+    "contoh_keluhan": [
+      "Dokumen yang saya ajukan belum diterbitkan.",
+      "Pengajuan dokumen saya belum mendapatkan tanggapan.",
+      "Saya ingin mengetahui status pengajuan dokumen."
+    ],
+    "prioritas_rekomendasi": "rendah",
+    "alasan_prioritas": "Memerlukan pemeriksaan status pengajuan dokumen.",
+    "status": "aktif"
+  }
+]
