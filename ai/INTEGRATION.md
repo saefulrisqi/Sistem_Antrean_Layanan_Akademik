@@ -8,12 +8,12 @@ Backend cari modul bernama `ai.integration` lalu panggil `answer(payload)`.
 Payload sudah disaring backend (tanpa nama, nomor tiket, lampiran).
 
 Field payload:
-- `assignment_id` — int
-- `requires_officer` — bool
-- `question` — pertanyaan user yang sudah dibersihkan
+- `assignment_id` - int
+- `requires_officer` - bool
+- `question` - pertanyaan user yang sudah dibersihkan
 - `service_id`, `service_name`
-- `safe_form_data` — pilihan formulir (select/radio) yang aman
-- `knowledge_base` — list rujukan aktif untuk layanan itu:
+- `safe_form_data` - pilihan formulir (select/radio) yang aman
+- `knowledge_base` - list rujukan aktif untuk layanan itu:
   `kb_id`, `title`, `source_ref`, `content`, `answer_template`, `revision`
 
 ## Hasil yang harus dikembalikan
