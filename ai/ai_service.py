@@ -14,6 +14,7 @@ try:
     from .config import (
         AI_PROVIDER, AI_API_KEY, AI_TIMEOUT_SECONDS,
         ROUTER_API_KEY, ROUTER_API_URL, ROUTER_MODEL,
+        GEMINI_API_KEY, GEMINI_API_URL, GEMINI_MODEL,
         AI_MODE, PRIVATE_FIELDS, MIN_RESPONSE_LENGTH, MAX_RESPONSE_LENGTH,
         LOG_LEVEL
     )
@@ -21,6 +22,7 @@ except ImportError:
     from config import (
         AI_PROVIDER, AI_API_KEY, AI_TIMEOUT_SECONDS,
         ROUTER_API_KEY, ROUTER_API_URL, ROUTER_MODEL,
+        GEMINI_API_KEY, GEMINI_API_URL, GEMINI_MODEL,
         AI_MODE, PRIVATE_FIELDS, MIN_RESPONSE_LENGTH, MAX_RESPONSE_LENGTH,
         LOG_LEVEL
     )
@@ -36,7 +38,7 @@ class AIService:
         self.dataset = self._load_dataset()
     
     def _load_dataset(self) -> list:
-        path = os.path.join(os.path.dirname(__file__), "..", "knowledge-base", "dataset_permasalahan_akademik.json")
+        path = os.path.join(os.path.dirname(__file__), "..", "knowledge_base", "dataset_permasalahan_akademik.json")
         try:
             if os.path.exists(path):
                 with open(path, "r", encoding="utf-8") as f:
@@ -114,6 +116,24 @@ class AIService:
     
     def _call_ai(self, data: Dict) -> Optional[str]:
         if self.mode == "demo": return f"[DEMO] Respons: {data.get('description', '')[:50]}"
+        if self.provider == "gemini":
+            try:
+                url = f"{GEMINI_API_URL}/{GEMINI_MODEL}:generateContent"
+                payload = {
+                    "contents": [{"parts": [{"text": data.get("description", "")}]}],
+                    "generationConfig": {
+                        "maxOutputTokens": 500,
+                        "thinkingConfig": {"thinkingBudget": 0},
+                    },
+                }
+                res = requests.post(url, params={"key": GEMINI_API_KEY}, json=payload, timeout=self.timeout)
+                if res.status_code == 400:
+                    payload["generationConfig"].pop("thinkingConfig")
+                    res = requests.post(url, params={"key": GEMINI_API_KEY}, json=payload, timeout=self.timeout)
+                if res.status_code != 200: return None
+                parts = res.json().get("candidates", [{}])[0].get("content", {}).get("parts", [])
+                return "".join(p.get("text", "") for p in parts if isinstance(p, dict)).strip() or None
+            except Exception: return None
         if self.provider != "9router": return None
         
         try:
