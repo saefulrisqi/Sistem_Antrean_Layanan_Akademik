@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { pindah } from "../../App";
 
-export default function Navbar({ judul }) {
+export default function Navbar({ judul, peran = "MAHASISWA" }) {
   const [buka, setBuka] = useState(false);
   const [keluar, setKeluar] = useState(false);
 
@@ -9,7 +9,9 @@ export default function Navbar({ judul }) {
     <header className="navbar">
       <strong>{judul}</strong>
       <div className="user">
-        <button aria-label="Notifikasi" onClick={() => pindah("notifikasi")}>🔔</button>
+        {peran === "MAHASISWA" && (
+          <button aria-label="Notifikasi" onClick={() => pindah("notifikasi")}>🔔</button>
+        )}
         <button aria-expanded={buka} onClick={() => setBuka(!buka)}>
           <span className="avatar">👤</span> USER
         </button>
@@ -17,7 +19,7 @@ export default function Navbar({ judul }) {
           <div className="menu-profil">
             <div>
               <b>NAMA USER</b>
-              <small>MAHASISWA</small>
+              <small>{peran}</small>
             </div>
             <button onClick={() => { setBuka(false); setKeluar(true); }}>Log out →</button>
           </div>

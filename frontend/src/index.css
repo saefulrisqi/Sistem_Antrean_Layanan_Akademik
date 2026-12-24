@@ -104,3 +104,14 @@ form input:not([type="checkbox"]) { width: 100%; padding: 12px; border: 1px soli
 .menu-profil small { display: block; color: #667085; }
 .menu-profil button { border: 0; border-top: 1px solid var(--line); background: none; color: inherit; }
 .pilihan { display: flex; justify-content: space-between; padding: 0 24px; }
+
+/* Admin */
+.gulir { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--line); }
+.tautan { border: 0; background: none; color: var(--blue); padding: 0 8px 0 0; }
+.cari, .popup input { padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font-family: inherit; }
+.popup input { width: 100%; margin-bottom: 8px; }
+.biru { background: var(--soft); color: var(--blue); }
+.grafik { display: grid; grid-template-columns: 100px 1fr; align-items: center; }
+.grafik meter { width: 100%; }

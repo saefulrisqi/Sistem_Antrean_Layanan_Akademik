@@ -6,7 +6,7 @@ export default function Auth({ login }) {
 
   function masuk(e) {
     e.preventDefault();
-    pindah("dashboard");
+    pindah(e.target.email.value.startsWith("admin") ? "admin" : "dashboard");
   }
 
   return (
@@ -32,7 +32,7 @@ export default function Auth({ login }) {
           <h2>Halo, Selamat Datang!</h2>
           <h3>Masuk ke akun akademik Anda</h3>
           <label htmlFor="email">Email / NIM</label>
-          <input id="email" placeholder="nama@student.uinsgd.ac.id" />
+          <input id="email" name="email" placeholder="nama@student.uinsgd.ac.id" />
           <label htmlFor="sandi">Kata sandi</label>
           <div className="sandi">
             <input id="sandi" type={lihat ? "text" : "password"} placeholder="••••••••" />

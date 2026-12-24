@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import Admin from "./pages/admin/Admin";
 import Auth from "./pages/Auth";
 import BuatPengajuan from "./pages/BuatPengajuan";
 import Riwayat from "./pages/Riwayat";
@@ -20,6 +21,9 @@ export default function App() {
     return () => window.removeEventListener("hashchange", ubah);
   }, []);
 
+  if (halaman.startsWith("admin")) {
+    return <Admin bagian={halaman.slice(6)} />;
+  }
   if (halaman === "" || halaman === "login") {
     return <Auth login={halaman === "login"} />;
   }
