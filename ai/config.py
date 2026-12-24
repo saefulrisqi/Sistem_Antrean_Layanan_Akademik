@@ -32,6 +32,10 @@ ROUTER_API_KEY = os.getenv("ROUTER_API_KEY", "")
 ROUTER_API_URL = os.getenv("ROUTER_API_URL", "https://api.9router.com/v1/chat/completions")
 ROUTER_MODEL = os.getenv("ROUTER_MODEL", "9router/My-Jarvis")
 
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", AI_API_KEY)
+GEMINI_API_URL = os.getenv("GEMINI_API_URL", "https://generativelanguage.googleapis.com/v1beta/models")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", os.getenv("AI_MODEL", "gemini-2.0-flash"))
+
 AI_MODE = os.getenv("AI_MODE", "demo")
 LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO")
 
