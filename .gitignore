@@ -30,3 +30,9 @@
 /bendase/.venv/
 /bendase/.env
 /bendase/.pytest_cache/
+
+/ai/.env
+/ai/.env.*
+!/ai/.env.example
+__pycache__/
+*.pyc

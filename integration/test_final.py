@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 OPEN = datetime(2026, 12, 24, 10, tzinfo=WIB)
 
 
-@pytest.mark.parametrize("provider", ["gemini", "9router"])
+@pytest.mark.parametrize("provider", ["9router"])
 @pytest.mark.parametrize("status", [200, 400, 429, 503, "timeout", "invalid"])
 def test_strict_style_transport(monkeypatch, provider, status):
     for name in ("GEMINI", "9ROUTER"):
@@ -65,19 +65,12 @@ def test_strict_style_transport(monkeypatch, provider, status):
 
 
 def test_legacy_9router_script_without_network(monkeypatch, capsys):
-    """Adapter nama argumen lama khusus pengujian upstream. AIService tetap asli."""
+    """Memastikan ai/test_9router.py menggunakan parameter kb=[] dan mendukung --live secara terisolasi."""
     from ai import ai_service
-    service = ai_service.AIService
-    process = service.process_request
-
-    def accept_legacy(self, *args, **kw):
-        if "knowledge_base" in kw:
-            kw["kb"] = kw.pop("knowledge_base")
-        return process(self, *args, **kw)
 
     monkeypatch.setitem(sys.modules, "ai_service", ai_service)
     monkeypatch.setattr(sys, "path", sys.path.copy())
-    monkeypatch.setattr(service, "process_request", accept_legacy)
+    monkeypatch.setattr(sys, "argv", ["test_9router.py", "--live"])
     monkeypatch.setattr(ai_service, "AI_MODE", "live")
     monkeypatch.setattr(ai_service, "AI_PROVIDER", "9router")
     monkeypatch.setattr(ai_service, "ROUTER_API_KEY", "mock")

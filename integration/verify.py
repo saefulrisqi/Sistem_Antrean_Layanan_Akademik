@@ -28,7 +28,7 @@ def verify():
         path = ROOT / name
         if not path.is_file() or digest(path) != expected:
             changed.append(name)
-    print(f"{len(manifest) - len(changed)}/{len(manifest)} berkas sesuai baseline commit eb5add5 + frontend final.")
+    print(f"{len(manifest) - len(changed)}/{len(manifest)} berkas sesuai baseline commit 5ab9d06.")
     for name in changed:
         print("Berbeda atau tidak tersedia:", name)
     return not changed and not extras
