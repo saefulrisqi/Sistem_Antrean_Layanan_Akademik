@@ -1,10 +1,3 @@
-"""Implementasi manual Queue (FIFO) berbasis singly linked list.
-
-Struktur ini disediakan sebagai antrean FIFO murni untuk pembandingan
-terhadap Priority Queue berbasis Binary Min-Heap tanpa menggunakan
-``collections.deque``, ``queue.Queue``, atau ``list`` sebagai penyangga.
-"""
-
 from __future__ import annotations
 
 from collections.abc import Iterable, Iterator

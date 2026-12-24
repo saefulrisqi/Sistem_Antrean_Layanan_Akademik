@@ -1,12 +1,3 @@
-"""Estimator waktu tunggu berbasis simulasi penjadwalan event-driven QDEMIC.
-
-Estimasi dihitung dengan menyalin antrean dan ketersediaan agen AI lalu
-mensimulasikan aturan penjadwalan dua putaran, Aging, Moving Average per
-layanan, dan kalender operasional menggunakan ``BinaryMinHeap`` internal
-(tanpa ``heapq``). Selisih waktu hingga tiket mulai diproses dibulatkan ke
-atas dalam menit kalender.
-"""
-
 from __future__ import annotations
 
 from dataclasses import dataclass

@@ -1,10 +1,3 @@
-"""Definisi enum kontrak QDEMIC dan aturan domain prioritas serta status.
-
-Modul ini menggunakan ``class ...(str, Enum)`` agar kompatibel penuh dengan
-Python 3.10+ (``enum.StrEnum`` baru tersedia mulai Python 3.11) sekaligus
-tetap ter-serialisasi sebagai string JSON biasa.
-"""
-
 from __future__ import annotations
 
 from enum import Enum

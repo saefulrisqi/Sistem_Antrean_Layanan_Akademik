@@ -1,11 +1,3 @@
-"""Mesin simulasi event-driven perbandingan FIFO vs Priority Queue QDEMIC.
-
-Menjalankan kedua disiplin antrean pada masukan tiket, kalender operasional,
-konfigurasi agen AI, dan batas konkurensi yang identik menggunakan
-``BinaryMinHeap`` internal sebagai antrean peristiwa (tanpa ``heapq``).
-Keluaran metrik kompatibel langsung dengan ``algorithms.visualization``.
-"""
-
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping

@@ -1,13 +1,3 @@
-"""Suite benchmark kinerja dan penskalaan algoritma QDEMIC.
-
-Mengukur waktu eksekusi, puncak alokasi memori opsional, dan rasio penskalaan
-seluruh struktur data internal (``LinkedQueue``, ``BinaryMinHeap``,
-``PriorityQueue``, ``AgingManager``, ``MovingAverageTracker``,
-``WaitTimeEstimator``, ``OfficerAssigner``) serta membandingkan performa dan
-waktu tunggu simulasi FIFO vs Priority Queue pada beban kerja sintetis yang
-deterministik. Seluruh modul memakai Python Standard Library saja.
-"""
-
 from __future__ import annotations
 
 import argparse

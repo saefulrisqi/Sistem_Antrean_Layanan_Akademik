@@ -1,12 +1,3 @@
-"""Priority Queue manual dengan tiga Binary Min-Heap terpisah (HIGH/MEDIUM/LOW).
-
-Setiap heap memakai kunci ``(queue_entered_at, entry_seq)`` agar urutan FIFO
-di dalam tingkat prioritas yang sama tetap terjaga. Peta ``_ticket_priorities``
-yang dipasangkan dengan peta posisi internal tiap ``BinaryMinHeap`` memastikan
-pencarian lokasi tiket ``ticket_id -> (tingkat, indeks)`` berjalan $O(1)$
-rata-rata tanpa memindai seluruh antrean.
-"""
-
 from __future__ import annotations
 
 from collections.abc import Iterable, Iterator

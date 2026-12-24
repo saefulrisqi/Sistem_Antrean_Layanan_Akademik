@@ -1,11 +1,3 @@
-"""Mekanisme Aging berbasis event dengan Binary Min-Heap internal untuk QDEMIC.
-
-Setiap ambang menit operasional (default 180 menit), tiket ``WAITING`` di bawah
-``HIGH`` dinaikkan satu tingkat prioritas dan dimasukkan ke belakang antrean
-tingkat barunya tanpa mengubah ``ticket_number``. Modul ini tidak menggunakan
-``heapq`` dan memverifikasi versi serta state tiket agar bersifat idempoten.
-"""
-
 from __future__ import annotations
 
 from dataclasses import dataclass

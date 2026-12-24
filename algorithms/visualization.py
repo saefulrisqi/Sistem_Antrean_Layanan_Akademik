@@ -1,11 +1,3 @@
-"""Serializer visualisasi struktur data dan perbandingan algoritma QDEMIC.
-
-Seluruh fungsi pada modul ini bersifat non-destruktif (tidak memutasi antrean,
-heap, penjadwal, maupun riwayat Aging) dan hanya mengandalkan API publik
-masing-masing modul. Keluaran berupa struktur dict/list yang langsung dapat
-dikonversi ke JSON untuk dashboard frontend dan demo algoritma.
-"""
-
 from __future__ import annotations
 
 from collections.abc import Callable, Iterable, Mapping

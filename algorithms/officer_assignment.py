@@ -1,11 +1,3 @@
-"""Mekanisme pembagian tugas petugas akademik manusia untuk QDEMIC.
-
-Modul ini mengelola siklus penugasan eskalasi: penawaran ke petugas aktif
-dengan beban terbuka terendah, penerimaan tugas, transfer antarpetugas dengan
-pencabutan akses lama, penyelesaian tugas, serta penonaktifan petugas dengan
-pengembalian ke ``ESCALATED`` dan alokasi ulang atomik.
-"""
-
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping

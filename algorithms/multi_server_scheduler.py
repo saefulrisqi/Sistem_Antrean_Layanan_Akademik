@@ -1,11 +1,3 @@
-"""Penjadwal Multi-Server Priority Queue untuk tujuh agen AI QDEMIC.
-
-Modul ini memisahkan tahap pemilihan kandidat murni (``select_next``) dari
-tahap klaim atomik (``claim``) dan penyelesaian hasil AI (``finish_ai``)
-sesuai kontrak internal API QDEMIC. Seluruh penugasan bersifat non-preemptive
-dan mencegah klaim ganda maupun hasil penugasan terlambat.
-"""
-
 from __future__ import annotations
 
 from collections.abc import Iterable

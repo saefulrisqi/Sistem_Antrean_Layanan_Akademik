@@ -1,11 +1,3 @@
-"""Kalender jam operasional timezone-aware (WIB UTC+07:00) untuk QDEMIC.
-
-Modul ini memodelkan jadwal mingguan, multi-interval (jeda istirahat),
-override tanggal khusus, dan hari libur menggunakan interval setengah terbuka
-``[opens_at, closes_at)``. Seluruh perhitungan internal memakai ``timedelta``
-eksak agar tidak terjadi galat pembulatan floating point pada batas ambang.
-"""
-
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping

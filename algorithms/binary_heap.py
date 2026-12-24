@@ -1,10 +1,3 @@
-"""Implementasi manual Binary Min-Heap generik dengan indeks hash map posisi.
-
-Modul ini sengaja tidak menggunakan ``heapq`` atau ``queue.PriorityQueue``.
-Seluruh operasi ``sift_up`` dan ``sift_down`` dijalankan secara iteratif
-dengan indeks larik berbasis nol dan pembaruan peta posisi pada setiap swap.
-"""
-
 from __future__ import annotations
 
 from collections.abc import Callable, Hashable, Iterable

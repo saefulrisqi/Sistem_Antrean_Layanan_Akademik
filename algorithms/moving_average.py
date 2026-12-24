@@ -1,11 +1,3 @@
-"""Moving Average berbasis circular buffer manual per layanan untuk QDEMIC.
-
-Setiap layanan menyimpan maksimal ``window_size`` (default 10) durasi aktual
-tahap AI terakhir di dalam larik melingkar berukuran tetap tanpa menggunakan
-``collections.deque``. Penjumlahan berjalan memakai ``Decimal`` agar terhindar
-dari galat pembulatan floating point saat sampel tertua dikurangi berulang kali.
-"""
-
 from __future__ import annotations
 
 from collections.abc import Iterable

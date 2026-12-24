@@ -1,10 +1,3 @@
-"""Model data kontrak QDEMIC, sentinel antrean kosong, dan validator bersama.
-
-Semua timestamp dinormalisasi menjadi timezone-aware WIB (UTC+07:00)
-menggunakan ``datetime.timezone`` bawaan Python Standard Library sehingga
-tidak membutuhkan paket eksternal seperti ``tzdata``.
-"""
-
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
