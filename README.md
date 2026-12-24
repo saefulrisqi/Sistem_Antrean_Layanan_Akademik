@@ -1,274 +1,248 @@
-# QDEMIC: Modul Algoritma Antrean Layanan Akademik
+# QDEMIC: Sistem Antrean Layanan Akademik
 
-Inti logika Sistem Antrean Layanan Akademik: mengatur urutan tiket, membagi tiket ke agen AI, mengalihkan ke petugas manusia, memperkirakan waktu tunggu, dan membandingkan kinerja dengan antrean FIFO.
+**Queue and Digital Management for Education and Campus**
 
-Modul ini ditulis dengan Python murni tanpa dependensi pihak ketiga. Antrean dan heap dibuat sendiri, tanpa `heapq` maupun `queue.PriorityQueue`.
+QDEMIC adalah aplikasi web layanan akademik. Mahasiswa dan dosen mengajukan keperluan dalam bentuk tiket. Sistem mengurutkan tiket menurut prioritas, menjawab otomatis bila ada panduan yang sesuai, dan meneruskan sisanya kepada petugas.
+
+> **Penting sebelum menjalankan.** Di branch `main` saat ini (diperiksa pada `4ed99a6`), tampilan di `frontend/` belum tersambung ke backend, dan `python integration/run.py` gagal saat membangun ulang UI. Untuk menjalankan web lengkap, gunakan commit `e100992`. Lihat [Cara Menjalankan](#cara-menjalankan).
 
 ## Daftar Isi
 
-1. [Ringkasan fitur](#ringkasan-fitur)
-2. [Struktur berkas](#struktur-berkas)
-3. [Alur sistem](#alur-sistem)
-4. [Penjelasan algoritma](#penjelasan-algoritma)
-5. [Cara menjalankan](#cara-menjalankan)
-6. [Kompleksitas](#kompleksitas)
-7. [Hasil simulasi](#hasil-simulasi)
-8. [Batasan yang perlu diketahui](#batasan-yang-perlu-diketahui)
+- [Latar Belakang dan Tujuan](#latar-belakang-dan-tujuan)
+- [Fitur per Peran](#fitur-per-peran)
+- [Arsitektur](#arsitektur)
+- [Alur Layanan](#alur-layanan)
+- [Logika Sistem](#logika-sistem)
+- [Cara Menjalankan](#cara-menjalankan)
+- [Basis Data dan API](#basis-data-dan-api)
+- [Keamanan](#keamanan)
+- [Struktur Repositori](#struktur-repositori)
+- [Pengujian](#pengujian)
+- [Status dan Batasan](#status-dan-batasan)
+- [Desain dan Lisensi](#desain-dan-lisensi)
 
-## Ringkasan Fitur
+## Latar Belakang dan Tujuan
 
-| Fitur | Aturan |
+Layanan akademik yang antreannya hanya berdasarkan urutan datang membuat keperluan mendesak menunggu sama lama dengan keperluan biasa, dan pemohon tidak tahu kapan akan dilayani. QDEMIC menjawabnya dengan:
+
+- antrean tiga tingkat prioritas yang tetap adil bagi prioritas rendah,
+- jawaban otomatis untuk pertanyaan panduan yang sudah ada rujukannya,
+- pengalihan ke petugas untuk hal yang butuh tindakan resmi,
+- posisi antrean dan perkiraan waktu tunggu yang terlihat oleh pemohon.
+
+## Fitur per Peran
+
+| Peran | Yang dapat dilakukan |
 | --- | --- |
-| Tingkat prioritas | `HIGH`, `MEDIUM`, `LOW` |
-| Urutan dalam satu tingkat | Yang masuk lebih dulu dilayani lebih dulu |
-| Aging | Naik satu tingkat setiap 180 menit kerja |
-| Agen AI bawaan | 7 agen: `T-1..T-3` (HIGH), `S-1..S-2` (MEDIUM), `R-1..R-2` (LOW) |
-| Jam layanan bawaan | Senin–Jumat, 08.00–16.00 WIB |
-| Rata-rata durasi | 10 sampel terakhir per layanan |
+| **Mahasiswa** | Mengajukan tiket dan lampiran, mengubah atau membatalkan tiket yang masih menunggu, melihat posisi dan estimasi, menerima jawaban, meminta bantuan petugas, memberi nilai, membuka kembali kasus |
+| **Dosen** | Sama seperti mahasiswa, dengan katalog layanan khusus dosen |
+| **Petugas** | Mengambil tiket eskalasi, membalas pemohon, mengalihkan ke rekan satu program, menyelesaikan dengan ringkasan |
+| **Administrator** | Mengelola pengguna, agen, kategori, layanan, basis pengetahuan, jam operasional, dan pengaturan; melihat antrean, visualisasi algoritma, log, serta laporan (termasuk Excel dan PDF) |
 
-## Struktur Berkas
+Katalog awal berisi 16 layanan aktif: 9 untuk mahasiswa (misalnya konsultasi KRS, surat aktif kuliah, konsultasi tugas akhir) dan 7 untuk dosen (misalnya surat tugas, konsultasi beban mengajar).
 
-| Berkas | Fungsi | Komponen utama |
+## Arsitektur
+
+```mermaid
+flowchart LR
+    U[Browser<br/>React] -->|HTTP /api/v1| P[Portal lokal<br/>integration/]
+    P --> B[Backend Flask<br/>bendase/]
+    B --> DB[(SQLite)]
+    P --> W[Worker penjadwal]
+    W --> A[Algoritma<br/>algorithms/]
+    W --> AI[Penjawab<br/>integration/catalog.py + ai/]
+    AI --> K[(knowledge_base/<br/>service_templates/)]
+    W --> DB
+```
+
+| Lapisan | Teknologi | Tanggung jawab |
 | --- | --- | --- |
-| `enums.py` | Nilai baku status, prioritas, peran, dan transisi status | `TicketStatus`, `Priority`, `AIStatus` |
-| `models.py` | Model data dan validasi | `Ticket`, `AIAgent`, `Officer`, `Assignment` |
-| `linked_queue.py` | Antrean FIFO berbasis linked list | `LinkedQueue` |
-| `binary_heap.py` | Min-heap dengan peta posisi | `BinaryMinHeap` |
-| `priority_queue.py` | Tiga heap, satu per prioritas | `PriorityQueue` |
-| `aging.py` | Kenaikan prioritas otomatis | `AgingManager` |
-| `operating_calendar.py` | Jam kerja, libur, dan hitungan menit kerja | `OperatingCalendar` |
-| `multi_server_scheduler.py` | Pembagian tiket ke agen AI | `MultiServerScheduler` |
-| `officer_assignment.py` | Pembagian tiket eskalasi ke petugas | `OfficerAssigner` |
-| `moving_average.py` | Rata-rata durasi layanan | `CircularDurationBuffer`, `MovingAverageTracker` |
-| `wait_time_estimator.py` | Perkiraan waktu tunggu | `WaitTimeEstimator` |
-| `simulation.py` | Simulasi FIFO dan Priority Queue | `compare_fifo_and_priority` |
-| `visualization.py` | Ubah struktur data menjadi JSON | `serialize_priority_queue`, `capture_operation_diff` |
-| `benchmark.py` | Pengukuran kinerja | `run_full_benchmark_suite` |
+| Antarmuka | React 19, Vite | Halaman untuk empat peran |
+| Portal | Python, Werkzeug | Menyatukan UI, API, dan worker dalam satu server lokal |
+| Backend | Flask | Login, otorisasi, tiket, unggahan, laporan |
+| Data | SQLite | Penyimpanan dan aturan integritas |
+| Algoritma | Python murni | Antrean, aging, penjadwalan, estimasi |
+| AI | Pencocokan lokal; Gemini atau 9Router opsional | Menjawab pertanyaan panduan |
 
-## Alur Sistem
+## Alur Layanan
 
 ```mermaid
 flowchart TD
-    A[Tiket masuk: WAITING] --> B[PriorityQueue<br/>HIGH / MEDIUM / LOW]
-    B -->|180 menit kerja| C[Aging: naik satu tingkat]
-    C --> B
-    B --> D{Layanan buka dan<br/>agen serta slot tersedia?}
-    D -->|Tidak| B
-    D -->|Ya| E[MultiServerScheduler: AI_PROCESSING]
-    E -->|AI atau TEMPLATE| F[AI_RESPONDED]
-    E -->|ESCALATE| G[ESCALATED]
-    F -->|Selesai| H[COMPLETED]
-    F -->|Belum puas| G
-    G --> I[OfficerAssigner memilih petugas]
-    I -->|Petugas menerima| J[HUMAN_PROCESSING]
-    J --> H
+    A[Login] --> B[Isi formulir layanan]
+    B --> C{Kuota dan duplikasi<br/>lolos?}
+    C -->|Tidak| X[Ditolak]
+    C -->|Ya| D[WAITING: masuk antrean]
+    D --> E[AI_PROCESSING saat jam buka]
+    E --> F{Bisa dijawab<br/>dari panduan?}
+    F -->|Ya| G[AI_RESPONDED]
+    F -->|Tidak| H[ESCALATED]
+    G -->|Masalah selesai| I[COMPLETED]
+    G -->|Minta petugas| H
+    H -->|Petugas mengambil| J[HUMAN_PROCESSING]
+    J --> I
+    D -->|Dibatalkan| Y[CANCELLED]
+    I -->|Dibuka kembali| H
 ```
 
-### Siklus status tiket
+Worker berjalan otomatis bersama server. Pada setiap putaran ia memperbarui antrean, mengambil tiket sesuai kapasitas agen, menyimpan jawaban, lalu menawarkan tiket eskalasi kepada petugas. Saat tidak ada pekerjaan, ia menunggu 4 detik.
 
-| Dari | Boleh menjadi |
-| --- | --- |
-| `WAITING` | `WAITING`, `AI_PROCESSING`, `CANCELLED` |
-| `AI_PROCESSING` | `AI_RESPONDED`, `ESCALATED` |
-| `AI_RESPONDED` | `COMPLETED`, `ESCALATED` |
-| `ESCALATED` | `HUMAN_PROCESSING` |
-| `HUMAN_PROCESSING` | `HUMAN_PROCESSING`, `ESCALATED`, `COMPLETED` |
-| `COMPLETED` | `ESCALATED` |
-| `CANCELLED` | (akhir) |
+## Logika Sistem
 
-## Penjelasan Algoritma
+### 1. Pengajuan
 
-### 1. Linked Queue (FIFO)
+- Pemohon memiliki paling banyak **3 tiket aktif**. Status `WAITING`, `AI_PROCESSING`, `AI_RESPONDED`, `ESCALATED`, dan `HUMAN_PROCESSING` dihitung aktif.
+- Satu layanan tidak boleh memiliki dua tiket aktif dari pengguna yang sama.
+- Nomor tiket mengikuti prioritas awal: `A` (HIGH), `B` (MEDIUM), `C` (LOW). Nomor tidak berubah walaupun prioritas naik.
+- Lampiran: PDF, PNG, JPG, TXT, atau DOCX, maksimal 5 MB per berkas. Isi berkas diperiksa, lalu disimpan dengan nama acak.
 
-Linked list satu arah dengan penunjuk `head` dan `tail`. `enqueue` menambah di ekor, `dequeue` mengambil dari kepala, keduanya O(1). Antrean kosong mengembalikan penanda `EMPTY`.
+### 2. Antrean Prioritas
 
-Dipakai sebagai **pembanding** di simulasi, untuk menunjukkan hasil jika tiket dilayani murni menurut urutan datang.
+Ada tiga **Binary Min-Heap**, satu untuk tiap tingkat. `HIGH` dilayani sebelum `MEDIUM`, lalu `LOW`. Di tingkat yang sama, yang masuk lebih dulu didahulukan.
 
-### 2. Binary Min-Heap
+Layanan pada katalog awal hanya berprioritas `LOW` atau `MEDIUM`. Tiket menjadi `HIGH` melalui aging, perubahan oleh administrator, atau pengaturan layanan.
 
-Pohon biner yang disimpan dalam array. Elemen dengan kunci terkecil selalu di akar (indeks 0).
+### 3. Aging
 
-- Induk indeks `i`: `(i - 1) // 2`
-- Anak: `2i + 1` dan `2i + 2`
-- `insert`: taruh di akhir, lalu **sift up** selama lebih kecil dari induknya.
-- `extract_min` / `remove`: tukar dengan elemen terakhir, buang, lalu **sift up** atau **sift down**.
-- `heapify`: bangun heap dari banyak data sekaligus dalam O(n).
+Setiap **180 menit kerja** menunggu, tiket naik satu tingkat (`LOW → MEDIUM → HIGH`). Tiket yang naik berada di belakang tiket yang sudah lebih dulu ada di tingkat tujuan. Ini mencegah tiket prioritas rendah terabaikan terus-menerus.
 
-Peta `id → indeks` diperbarui pada setiap pertukaran. Karena itu tiket tertentu dapat ditemukan dalam O(1) dan dihapus dalam O(log n) tanpa menelusuri seluruh array.
+### 4. Jam Operasional
 
-### 3. Priority Queue
+Bawaan: Senin–Jumat, 08.00–16.00 WIB. Tiket dapat diajukan kapan saja, tetapi baru diproses saat layanan buka. Administrator dapat menambahkan hari libur atau jadwal khusus.
 
-Terdiri dari tiga min-heap terpisah. Kunci setiap tiket adalah `(queue_entered_at, entry_seq)`: waktu masuk, lalu nomor urut sebagai pemecah seri.
+### 5. Penjadwalan Agen
 
-Pengambilan tiket memeriksa `HIGH`, lalu `MEDIUM`, lalu `LOW`.
+| Agen | Prioritas utama | Membantu jika antreannya kosong |
+| --- | --- | --- |
+| `T-1`, `T-2`, `T-3` | HIGH | MEDIUM, lalu LOW |
+| `S-1`, `S-2` | MEDIUM | HIGH, lalu LOW |
+| `R-1`, `R-2` | LOW | HIGH, lalu MEDIUM |
 
-| Operasi | Kegunaan |
-| --- | --- |
-| `insert` | Memasukkan tiket `WAITING` |
-| `extract_min` | Mengambil tiket paling berhak |
-| `remove` | Mengeluarkan tiket, misalnya dibatalkan |
-| `update_priority` | Memindahkan tiket ke heap lain |
-| `requeue_back` | Memindahkan ke belakang pada tingkat yang sama |
-| `to_ordered_list` | Melihat urutan tanpa mengubah antrean |
+Data awal mengatur hingga 7 tiket diproses bersamaan (`ai_max_concurrency`).
 
-Tiket yang keluar dari antrean lewat operasi baca adalah salinan, sehingga perubahan dari luar tidak merusak heap.
+### 6. Jawaban Otomatis
 
-### 4. Aging (anti-starvation)
+Penjawab sengaja dibuat hati-hati. Tiket **diteruskan ke petugas** jika:
 
-Tanpa aging, tiket `LOW` bisa tidak pernah dilayani jika tiket prioritas tinggi terus datang.
+- layanannya wajib ditangani petugas,
+- pertanyaan meminta tindakan resmi (misalnya mengubah atau memperbaiki data), menyebut petugas, atau mendesak,
+- pertanyaan menyangkut jadwal, batas waktu, biaya, atau galat yang tidak didukung panduan,
+- tidak ada rujukan yang cocok.
 
-1. Hanya tiket `LOW` dan `MEDIUM` yang diperiksa.
-2. Jadwal naik = `aging_started_at` + 180 menit **kerja**.
-3. Semua kenaikan yang jatuh tempo dimasukkan ke heap peristiwa dan diproses urut waktu.
-4. Tiket naik satu tingkat. Waktu masuk antreannya diubah menjadi waktu promosi, sehingga ia berada di belakang tiket yang lebih dulu ada di tingkat itu.
-5. Hitungan diulang dari nol untuk kenaikan berikutnya. Versi tiket bertambah.
+Jawaban otomatis hanya diberikan untuk permintaan syarat atau prosedur pada topik KRS, kendala perkuliahan, tugas akhir, sistem akademik, dan beban mengajar.
 
-Contoh: tiket `LOW` masuk Senin 15.00.
-
-| Waktu | Kejadian |
-| --- | --- |
-| Senin 15.00–16.00 | Terhitung 60 menit |
-| Selasa 08.00–10.00 | Genap 180 menit, naik ke `MEDIUM` |
-| Selasa 13.00 | 180 menit berikutnya, naik ke `HIGH` |
-
-### 5. Kalender Operasional
-
-Menghitung apakah layanan buka, berapa menit kerja di antara dua waktu, kapan suatu durasi kerja terpenuhi, dan kapan buka berikutnya. Mendukung jadwal mingguan, beberapa sesi per hari, hari libur, dan jadwal khusus per tanggal. Jadwal khusus per tanggal mengalahkan jadwal mingguan.
-
-### 6. Multi-Server Scheduler
-
-Setiap agen punya **prioritas utama** dan urutan **bantuan lintas tingkat**.
-
-| Agen utama | Jika antreannya kosong, membantu |
-| --- | --- |
-| HIGH | MEDIUM, lalu LOW |
-| MEDIUM | HIGH, lalu LOW |
-| LOW | HIGH, lalu MEDIUM |
-
-Alur `select_next` (hanya mengusulkan, tidak mengubah antrean):
-
-1. Berhenti jika layanan tutup atau slot habis.
-2. Ambil agen yang tersedia, urut menurut kode.
-3. Putaran pertama: tiap agen mengambil tiket dari tingkatnya sendiri.
-4. Putaran kedua: agen yang belum mendapat tiket membantu tingkat lain.
-5. Usulan diurutkan menurut prioritas dan waktu masuk, lalu dipotong sesuai `max_concurrency`.
-
-`claim` mengunci usulan: memeriksa jam layanan, ketersediaan agen, batas konkurensi, penugasan ganda, dan versi tiket. Jika lolos, tiket keluar dari antrean, berstatus `AI_PROCESSING`, dan agen menjadi `BUSY`.
-
-`finish_ai` menutup penugasan dengan hasil `AI`, `TEMPLATE`, atau `ESCALATE`, lalu membebaskan agen.
+Secara bawaan tidak ada data yang dikirim ke layanan luar. Jika Gemini atau 9Router diaktifkan pada portal, yang dikirim hanya instruksi tetap untuk memilih urutan bagian jawaban, bukan isi tiket.
 
 ### 7. Penugasan Petugas
 
-Untuk tiket `ESCALATED`, petugas dipilih dari yang aktif dan program studinya sesuai, dengan urutan:
+Petugas dipilih dari yang aktif dan satu program dengan tiket, lalu yang bebannya paling sedikit, kemudian yang paling lama tidak mendapat tugas. Petugas harus **mengambil** tiket sebelum dapat membalas. Jika akun petugas dinonaktifkan, tugasnya dilepas dan dialihkan.
 
-1. Beban tugas terbuka paling sedikit.
-2. Yang belum pernah ditugaskan.
-3. Yang paling lama tidak mendapat tugas.
-4. ID terkecil.
+### 8. Estimasi Waktu Tunggu
 
-Jika tidak ada yang cocok, tiket tetap menunggu. Alurnya: `assign_officer` → `accept_assignment` → `complete_assignment`. Tersedia juga `transfer_officer` dan `deactivate_officer`, yang menutup penugasan lama dan mengalihkannya otomatis.
+Sistem mensimulasikan antrean ke depan menggunakan rata-rata 10 durasi AI terakhir tiap layanan, atau standar durasi bila belum ada data. Hasilnya dalam menit kalender, sehingga jam tutup ikut terhitung.
 
-### 8. Moving Average
-
-Setiap layanan punya **circular buffer** berisi 10 durasi terakhir beserta jumlah berjalannya. Sampel baru menggantikan yang tertua, sehingga rata-rata dihitung dalam O(1). `Decimal` dipakai agar tidak ada galat pembulatan yang menumpuk.
-
-Jika belum ada sampel, dipakai SPM (standar durasi layanan). Proses AI yang gagal tidak dicatat jika ditandai `is_failure=True`.
-
-### 9. Estimasi Waktu Tunggu
-
-Bukan sekadar "jumlah antrean × rata-rata". `WaitTimeEstimator` menjalankan **simulasi peristiwa** pada salinan antrean:
-
-1. Catat kapan setiap agen sibuk akan selesai.
-2. Jadwalkan peristiwa promosi aging dan jam buka.
-3. Lompat dari satu peristiwa ke peristiwa berikutnya, sambil membagikan tiket dengan aturan yang sama seperti scheduler.
-4. Waktu saat tiket mendapat agen dikurangi waktu sekarang adalah estimasinya, dibulatkan ke atas dalam menit.
-
-Hasil `None` berarti tidak dapat diperkirakan, misalnya kapasitas tidak diketahui atau durasi layanan tidak ada.
-
-### 10. Simulasi dan Visualisasi
-
-`compare_fifo_and_priority` menjalankan data tiket yang sama pada dua mode, lalu melaporkan waktu tunggu rata-rata, maksimum, per prioritas, throughput, dan utilisasi agen. `visualization.py` mengubah heap dan antrean menjadi JSON (node, sisi pohon, posisi sebelum dan sesudah) untuk ditampilkan di antarmuka.
+Penjelasan struktur data dan kompleksitas ada di folder [`algorithms/`](algorithms/).
 
 ## Cara Menjalankan
 
-Jalankan dari **akar repositori**, bukan dari dalam folder `algorithms/`. Disarankan Python 3.11 ke atas.
-
-```python
-from algorithms.simulation import compare_fifo_and_priority, create_default_scenario_tickets
-
-hasil = compare_fifo_and_priority(create_default_scenario_tickets(), max_concurrency=1)
-print(hasil.fifo.service_order)
-print(hasil.priority_queue.service_order)
-```
-
-Contoh memakai antrean secara langsung:
-
-```python
-from datetime import datetime
-from algorithms.models import Ticket, WIB
-from algorithms.priority_queue import PriorityQueue
-from algorithms.multi_server_scheduler import MultiServerScheduler
-from algorithms.simulation import create_default_calendar
-
-now = datetime(2026, 12, 21, 9, 0, tzinfo=WIB)
-tiket = Ticket(
-    ticket_id=1, ticket_number="A001", user_id="mhs-1", category_id=1, service_id=11,
-    description="Perbaikan KRS", initial_priority="HIGH", current_priority="HIGH",
-    status="WAITING", created_at=now, queue_entered_at=now, aging_started_at=now,
-)
-
-antrean = PriorityQueue()
-antrean.insert(tiket)
-
-penjadwal = MultiServerScheduler(create_default_calendar())
-for tiket_diproses, penugasan in penjadwal.dispatch_available(antrean, now):
-    print(tiket_diproses.ticket_number, "->", penugasan.agent_code)  # A001 -> T-1
-```
-
-Benchmark:
+**Kebutuhan:** Git, Python 3.12 atau lebih baru, dan internet untuk pemasangan pertama.
 
 ```bash
-python -m algorithms.benchmark --quick
-python -m algorithms.benchmark --format json --memory
+git clone https://github.com/saefulrisqi/Sistem_Antrean_Layanan_Akademik.git
+cd Sistem_Antrean_Layanan_Akademik
+git checkout e100992
+python integration/run.py
 ```
 
-## Kompleksitas
+Di Windows, setelah `git checkout`, `integration/START.bat` juga dapat diklik dua kali.
 
-| Operasi | Waktu |
+Saat pertama kali dijalankan, buat kata sandi latihan (minimal 8 karakter). Buka `http://127.0.0.1:8000/#login`. Gunakan `--port 8010` bila port terpakai, dan `Ctrl+C` untuk berhenti.
+
+| Peran | ID login |
 | --- | --- |
-| Linked Queue `enqueue` / `dequeue` | O(1) |
-| Heap `insert` / `extract_min` / `remove` | O(log n) |
-| Heap `heapify` | O(n) |
-| Cari tiket berdasarkan ID | O(1) |
-| `update_priority` | O(log n) |
-| `to_ordered_list` | O(n log n) |
-| Aging `refresh` (k promosi) | O(n + k log n) |
-| Moving average catat / baca | O(1) |
-| Pilih petugas (h petugas) | O(h) |
-| Estimasi seluruh antrean (a agen) | O((n + a)(a + log(n + a + 1))) |
+| Mahasiswa | `MHS001`, `MHS002` |
+| Dosen | `DSN001` |
+| Petugas | `PTG001` – `PTG006` |
+| Administrator | `ADM001` |
 
-## Hasil Simulasi
+Data tersimpan di `~/.qdemic/integration`, di luar repositori.
 
-Skenario bawaan: 8 tiket datang berselang 1 menit.
+**Contoh demo:** masuk sebagai `MHS001`, ajukan **Konsultasi Tugas Akhir** dengan deskripsi "Apa syarat konsultasi tugas akhir?". Pada jam buka, jawaban akan muncul otomatis. Pilih **Minta bantuan petugas**, lalu masuk sebagai petugas penerima tawaran di jendela privat.
 
-Dengan `max_concurrency=1` (satu tiket diproses pada satu waktu):
+### Melihat tampilan terbaru saja
 
-| Waktu tunggu (menit) | FIFO | Priority Queue |
-| --- | ---: | ---: |
-| Rata-rata | 28,6 | 24,9 |
-| Rata-rata HIGH | 40,5 | 10,0 |
-| Rata-rata MEDIUM | 30,0 | 23,5 |
-| Rata-rata LOW | 22,0 | 33,0 |
-| Maksimum | 50,0 | 50,0 |
+Tampilan di `main` dapat dilihat sebagai prototipe tanpa backend (memerlukan Node.js):
 
-Tiket mendesak jauh lebih cepat dilayani, dengan konsekuensi tiket `LOW` menunggu lebih lama. Tanpa batas konkurensi (7 agen), rata-rata keduanya sama (0,375 menit) karena antrean hampir tidak terbentuk.
+```bash
+git checkout main
+cd frontend
+npm ci
+npm run dev
+```
 
-## Batasan yang Perlu Diketahui
+Login pada prototipe ini hanya simulasi: kata sandi apa pun diterima. Gunakan `admin@uinsgd.ac.id`, `petugas@uinsgd.ac.id`, `dosen@uinsgd.ac.id`, atau NIM berupa angka minimal 8 digit.
 
-- **Estimasi memakai menit kalender, bukan menit kerja.** Tiket yang diestimasi Jumat 17.00 menghasilkan 3.780 menit (menunggu sampai Senin 08.00). Antarmuka sebaiknya menampilkannya sebagai perkiraan waktu dilayani.
-- **Data disimpan di memori.** Persistensi dan penguncian antarproses adalah tanggung jawab backend.
-- **Konkurensi di integrasi web.** `integration/queue_bridge.py` memakai nilai cadangan 1 jika `ai_max_concurrency` tidak diatur, walaupun tersedia 7 agen.
-- **Agen mendahulukan tingkatnya sendiri.** Agen `LOW` tetap mengambil tiket `LOW` walau masih ada tiket `HIGH` yang belum tertampung oleh agen `HIGH`.
+## Basis Data dan API
+
+SQLite dengan 16 tabel:
+
+| Area | Tabel |
+| --- | --- |
+| Akun dan katalog | `roles`, `users`, `categories`, `services`, `knowledge_base` |
+| Proses | `tickets`, `queues`, `ai_agents`, `assignments`, `operational_hours`, `settings` |
+| Bukti dan audit | `messages`, `attachments`, `notifications`, `ratings`, `activity_logs` |
+
+API berada di `/api/v1`, mencakup sesi, tiket, antrean, notifikasi, dan administrasi. Daftar lengkapnya ada di [`bendase/docs/backend/RUTE.md`](bendase/docs/backend/RUTE.md).
+
+## Keamanan
+
+- Kata sandi disimpan dalam bentuk hash.
+- Sesi berlaku maksimal 8 jam; permintaan yang mengubah data wajib membawa token CSRF.
+- Akses dibatasi menurut peran dan kepemilikan tiket.
+- Nomor versi tiket mencegah perubahan yang saling menimpa.
+- Portal mengirim header Content Security Policy.
+
+Jangan menyimpan API key di repositori. `ai/.env` **belum** tercantum di `.gitignore`; tambahkan `/ai/.env` sebelum memakainya.
+
+## Struktur Repositori
+
+| Folder | Isi |
+| --- | --- |
+| `frontend/` | Antarmuka React |
+| `integration/` | Server portal, penghubung modul, build UI, dan tes integrasi |
+| `bendase/` | Backend Flask, skema database, dan tes backend |
+| `algorithms/` | Struktur data, penjadwalan, simulasi, benchmark |
+| `ai/`, `docs/AI.md` | Modul AI dan dokumentasinya |
+| `knowledge_base/` | Kategori, layanan, prosedur, standar durasi |
+| `service_templates/` | Formulir, persyaratan, dan templat jawaban |
+| `testing/` | Skenario dan pemeriksaan data |
+| `desain(png)/` | Rancangan tampilan |
+
+## Pengujian
+
+Pada commit `e100992`:
+
+```bash
+python integration/run.py --test
+```
+
+Hasil pemeriksaan pada 24 Desember 2026 (Linux, Python 3.13): 51 tes backend dan 61 tes integrasi lulus.
+
+## Status dan Batasan
+
+| Hal | Keterangan |
+| --- | --- |
+| Integrasi `main` | Berkas UI berubah setelah build portal, sehingga pengikatan gagal (contoh: `offline-font` di `src/index.css`) |
+| Lingkup | Untuk demonstrasi lokal, belum untuk internet publik atau produksi |
+| Server | Satu proses; sesi login hilang saat server dimulai ulang |
+| Isi akademik | Data contoh, perlu verifikasi resmi kampus |
+| AI eksternal | Belum diuji dengan API asli |
+| Lupa kata sandi | Belum ada reset mandiri; hubungi administrator |
+
+## Desain dan Lisensi
+
+- Prototipe Figma: [QDEMIC UI/UX Design](https://www.figma.com/design/WWwQ80DCmtN50tyYpiYCr5/QDEMIC---UI-UX-Design?node-id=9-68&t=stNFbZuYYRYLIYGo-1)
+- Lisensi: [GNU GPL v3](LICENSE)
+
 
 \# QDEMIC - UI/UX Design
 
