@@ -426,10 +426,10 @@ class MultiServerScheduler:
         """Mengembalikan daftar salinan agen AI dalam urutan kode tetap."""
         validate_bool(only_enabled, "only_enabled")
         return [
-            agent.copy()
-            for code in sorted(self._agents)
-            if not only_enabled or (agent := self._agents[code]).enabled
-            for agent in (self._agents[code],)
+        agent.copy()
+        for code in sorted(self._agents)
+        for agent in (self._agents [code],)
+        if not only_enabled or agent.enabled
         ]
 
     def busy_agent_count(self) -> int:
