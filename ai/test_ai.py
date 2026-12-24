@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from ai_service import AIService
 
-KB_PATH = "../knowledge-base/template_permasalahan.json"
+KB_PATH = "../knowledge_base/template_permasalahan.json"
 
 def load_kb():
     if os.path.exists(KB_PATH):
