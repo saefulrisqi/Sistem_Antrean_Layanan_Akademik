@@ -12,6 +12,9 @@ try:
         AI_MODE,
         AI_PROVIDER,
         AI_TIMEOUT_SECONDS,
+        GEMINI_API_KEY,
+        GEMINI_API_URL,
+        GEMINI_MODEL,
         ROUTER_API_KEY,
         ROUTER_API_URL,
         ROUTER_MODEL,
@@ -21,6 +24,9 @@ except ImportError:
         AI_MODE,
         AI_PROVIDER,
         AI_TIMEOUT_SECONDS,
+        GEMINI_API_KEY,
+        GEMINI_API_URL,
+        GEMINI_MODEL,
         ROUTER_API_KEY,
         ROUTER_API_URL,
         ROUTER_MODEL,
@@ -75,6 +81,21 @@ def _escalate(assignment_id, reason):
     return {"assignment_id": assignment_id, "kind": "ESCALATE", "reason": reason}
 
 
+def _reference_text(row):
+    return "\n".join(
+        str(part).strip()
+        for part in (row.get("title"), row.get("content"), row.get("answer_template"))
+        if part and str(part).strip()
+    )
+
+
+def _clean_result(content):
+    content = (content or "").strip()
+    if not content or content.upper() == "ESCALATE":
+        return None
+    return content
+
+
 def _router_enabled():
     return (
         requests is not None
@@ -83,17 +104,20 @@ def _router_enabled():
     )
 
 
-def _call_router(question, row):
-    reference = "\n".join(
-        str(part).strip()
-        for part in (row.get("title"), row.get("content"), row.get("answer_template"))
-        if part and str(part).strip()
+def _gemini_enabled():
+    return (
+        requests is not None
+        and bool(GEMINI_API_KEY)
+        and (AI_MODE in ("gemini", "external") or AI_PROVIDER == "gemini")
     )
+
+
+def _call_router(question, row):
     payload = {
         "model": ROUTER_MODEL,
         "messages": [
             {"role": "system", "content": _INSTRUCTION},
-            {"role": "user", "content": f"RUJUKAN:\n{reference}\n\nPERTANYAAN:\n{question}"},
+            {"role": "user", "content": f"RUJUKAN:\n{_reference_text(row)}\n\nPERTANYAAN:\n{question}"},
         ],
         "temperature": 0.2,
         "max_tokens": 500,
@@ -125,15 +149,70 @@ def _call_router(question, row):
                 try:
                     chunk = json.loads(line)
                     choice = chunk.get("choices", [{}])[0]
-                    content += choice.get("message", {}).get("content", "") or choice.get("delta", {}).get("content", "") or ""
+                    content += (
+                        choice.get("message", {}).get("content", "")
+                        or choice.get("delta", {}).get("content", "")
+                        or ""
+                    )
                 except (ValueError, IndexError):
                     continue
-        content = content.strip()
-        if not content or content.upper() == "ESCALATE":
-            return None
-        return content
+        return _clean_result(content)
     except Exception:
         return None
+
+
+def _call_gemini(question, row):
+    url = f"{GEMINI_API_URL}/{GEMINI_MODEL}:generateContent"
+    payload = {
+        "systemInstruction": {"parts": [{"text": _INSTRUCTION}]},
+        "contents": [
+            {
+                "role": "user",
+                "parts": [{"text": f"RUJUKAN:\n{_reference_text(row)}\n\nPERTANYAAN:\n{question}"}],
+            }
+        ],
+        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 500},
+    }
+    configs = (
+        {"temperature": 0.2, "maxOutputTokens": 500, "thinkingConfig": {"thinkingBudget": 0}},
+        {"temperature": 0.2, "maxOutputTokens": 500},
+    )
+    try:
+        for config in configs:
+            payload["generationConfig"] = config
+            for attempt in range(2):
+                res = requests.post(
+                    url,
+                    params={"key": GEMINI_API_KEY},
+                    json=payload,
+                    timeout=AI_TIMEOUT_SECONDS,
+                )
+                if res.status_code in (429, 503) and attempt == 0:
+                    continue
+                break
+            if res.status_code == 400 and "thinkingConfig" in config:
+                continue
+            if res.status_code != 200:
+                return None
+            data = res.json()
+            parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+            content = "".join(part.get("text", "") for part in parts if isinstance(part, dict))
+            return _clean_result(content)
+        return None
+    except Exception:
+        return None
+
+
+def _call_llm(question, row):
+    if _gemini_enabled():
+        result = _call_gemini(question, row)
+        if result:
+            return result, "GEMINI"
+    if _router_enabled():
+        result = _call_router(question, row)
+        if result:
+            return result, "ROUTER"
+    return None, None
 
 
 def _log(assignment_id, kind, started, reason=None):
@@ -173,16 +252,15 @@ def answer(payload):
         _log(assignment_id, "ESCALATE", started, "NO_MATCHING_REFERENCE")
         return _escalate(assignment_id, "NO_MATCHING_REFERENCE")
 
-    if _router_enabled():
-        generated = _call_router(question, row)
-        if generated:
-            _log(assignment_id, "AI", started, "ROUTER")
-            return {
-                "assignment_id": assignment_id,
-                "kind": "AI",
-                "kb_id": row["kb_id"],
-                "body": generated[:10000],
-            }
+    generated, source = _call_llm(question, row)
+    if generated:
+        _log(assignment_id, "AI", started, source)
+        return {
+            "assignment_id": assignment_id,
+            "kind": "AI",
+            "kb_id": row["kb_id"],
+            "body": generated[:10000],
+        }
 
     template = (row.get("answer_template") or "").strip()
     content = (row.get("content") or "").strip()
