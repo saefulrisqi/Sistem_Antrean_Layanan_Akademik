@@ -1,3 +1,5 @@
+> **Arsip versi sebelumnya.** Untuk build empat peran, gunakan [panduan saat ini](../README.md) dan [hasil pengujian terbaru](VERIFIKASI.md).
+
 # Dokumentasi Binding Fungsional (`FRONTEND_BINDINGS.md`)
 
 Seluruh antarmuka visual aplikasi diambil langsung dari folder `frontend/` asli milik Anggota 2. Folder `integration/` hanya menambahkan lapisan fungsional di direktori staging sementara tanpa mengubah satu baris pun file di dalam `frontend/`.

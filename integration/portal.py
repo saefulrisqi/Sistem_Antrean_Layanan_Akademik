@@ -1,6 +1,6 @@
 """Satu server lokal untuk React, Flask, katalog dan penjadwal konkuren."""
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime
+from datetime import datetime, timedelta
 import getpass
 import json
 import os
@@ -17,7 +17,11 @@ ROOT = HERE.parent
 sys.dont_write_bytecode = True
 sys.path[:0] = [str(ROOT / "bendase"), str(ROOT), str(HERE)]
 
-from flask import g, request, send_from_directory
+# ai.config dapat membaca ai/.env. Izin jaringan hanya berasal dari proses launcher.
+for flag in ("QDEMIC_GEMINI", "QDEMIC_9ROUTER"):
+    os.environ.setdefault(flag, "0")
+
+from flask import g, request, session, send_from_directory
 from werkzeug.serving import make_server
 from backend import create_app
 from backend.core.auth import require_roles, sessions as auth_sessions
@@ -36,6 +40,7 @@ from database.seed import seed_demo
 import catalog
 import queue_bridge
 import responder
+import read_models
 
 _TICKET_ITEM_RE = re.compile(r"^/api/v1/tickets/(\d+)$")
 
@@ -52,6 +57,17 @@ def _extract_ticket_submission_payload():
         return parsed if isinstance(parsed, dict) else None
     parsed = request.get_json(silent=True)
     return parsed if isinstance(parsed, dict) else None
+
+
+def _safe_pattern(value):
+    # Batasi pola admin pada satu kelas karakter dengan kuantifier sederhana.
+    if (not isinstance(value, str) or len(value) > 100 or
+            not re.fullmatch(r"\^?(?:\[[a-zA-Z0-9_ .@+\-]+\]|\\d)(?:[+*?]|\{\d{1,4}(?:,\d{0,4})?\})?\$?", value)):
+        raise ApiError(422, "VALIDATION_ERROR", "Gunakan pola sederhana seperti [0-9]+.")
+    try:
+        return re.compile(value)
+    except re.error:
+        raise ApiError(422, "VALIDATION_ERROR", "Pola formulir tidak valid.") from None
 
 
 def _validate_schema_patterns(raw_schema, form_data):
@@ -74,7 +90,7 @@ def _validate_schema_patterns(raw_schema, form_data):
             continue
         val = form_data.get(key)
         if isinstance(val, str) and val.strip():
-            if not re.fullmatch(pattern, val.strip()):
+            if not _safe_pattern(pattern).fullmatch(val.strip()):
                 label = field.get("label", key)
                 raise ApiError(
                     422,
@@ -88,6 +104,8 @@ def make_app(home, password=None):
     app = create_app(dict(DATABASE=str(home / "portal.sqlite3"),
                           UPLOAD_FOLDER=str(home / "uploads"),
                           ALGORITHM=queue_bridge, RESPONDER=responder))
+    app.config.update(PERMANENT_SESSION_LIFETIME=timedelta(hours=8), SESSION_REFRESH_EACH_REQUEST=False)
+    read_models.register(app)
     app.extensions["qdemic_tick_lock"] = threading.Lock()
     with app.app_context():
         db = get_db()
@@ -124,9 +142,25 @@ def make_app(home, password=None):
             return
         is_create = request.method == "POST" and request.path == "/api/v1/tickets"
         match_edit = _TICKET_ITEM_RE.match(request.path) if request.method == "PATCH" else None
+        if re.fullmatch(r"/api/v1/admin/(?:users|services)(?:/\d+)?", request.path):
+            uid = auth_sessions().user_id()
+            if uid and get_db().execute(
+                "SELECT 1 FROM users WHERE user_id=? AND is_active=1 AND role_code='ADMIN'", (uid,)
+            ).fetchone():
+                data = request.get_json(silent=True)
+                if isinstance(data, dict):
+                    if "password" in data and (not isinstance(data["password"], str)
+                                               or len(data["password"].strip()) < 8):
+                        raise ApiError(422, "VALIDATION_ERROR", "Sandi minimal 8 karakter.")
+                    fields = data.get("form_schema")
+                    for field in fields if isinstance(fields, list) else ():
+                        if isinstance(field, dict) and "pattern" in field:
+                            _safe_pattern(field["pattern"])
+            return
         if not is_create and not match_edit:
             return
-        if not auth_sessions().user_id():
+        uid = auth_sessions().user_id()
+        if not uid:
             return
         payload = _extract_ticket_submission_payload()
         if not payload or not isinstance(payload.get("form_data"), dict):
@@ -134,14 +168,16 @@ def make_app(home, password=None):
         db = get_db()
         if is_create:
             sid = payload.get("service_id")
-            if type(sid) is not int or sid < 1:
+            if type(sid) is not int or not 0 < sid < 2**63:
                 return
-            row = db.execute("SELECT form_schema FROM services WHERE service_id=?", (sid,)).fetchone()
+            row = db.execute("SELECT form_schema FROM services WHERE service_id=? AND is_active=1 "
+                             "AND role_code=(SELECT role_code FROM users WHERE user_id=? AND is_active=1)", (sid, uid)).fetchone()
         else:
             tid = int(match_edit.group(1))
             row = db.execute(
-                "SELECT s.form_schema FROM tickets t JOIN services s USING(service_id) WHERE t.ticket_id=?",
-                (tid,),
+                "SELECT s.form_schema FROM tickets t JOIN services s USING(service_id) WHERE t.ticket_id=? "
+                "AND t.user_id=? AND t.status='WAITING'",
+                (tid, uid),
             ).fetchone()
         if row is not None:
             _validate_schema_patterns(row[0], payload["form_data"])
@@ -149,6 +185,14 @@ def make_app(home, password=None):
     @app.get("/api/v1/student/summary")
     @require_roles("STUDENT")
     def student_summary():
+        return applicant_summary()
+
+    @app.get("/api/v1/lecturer/summary")
+    @require_roles("LECTURER")
+    def lecturer_summary():
+        return applicant_summary()
+
+    def applicant_summary():
         completed = get_db().execute(
             "SELECT COUNT(*) FROM tickets WHERE user_id=? AND status='COMPLETED'",
             (g.user["user_id"],),
@@ -188,6 +232,14 @@ def make_app(home, password=None):
 
     @app.after_request
     def protect(response):
+        if (request.path == "/api/v1/session" and request.method == "POST"
+                and response.status_code == 200 and request.headers.get("X-Remember") == "1"):
+            session.permanent = True
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+            "img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; "
+            "object-src 'none'; base-uri 'none'; form-action 'self'"
+        )
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["Referrer-Policy"] = "no-referrer"
         return response
@@ -323,7 +375,7 @@ def serve(no_browser=False, port=8000):
             f"Coba jalankan: python integration/run.py --port 8010"
         ) from exc
     url = f"http://127.0.0.1:{server.server_port}/#login"
-    print(f"QDEMIC | {url}\nMahasiswa demo: MHS001 atau MHS002. Data: {home}")
+    print(f"QDEMIC | {url}\nDemo: MHS001, DSN001, PTG001, ADM001. Data: {home}")
     print("Tekan Ctrl+C untuk keluar. Kalender awal Senin-Jumat 08.00-16.00 WIB.", flush=True)
     stop = threading.Event()
     thread = threading.Thread(target=worker, args=(app, stop), daemon=True)

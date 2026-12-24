@@ -1,3 +1,5 @@
+> **Arsip versi sebelumnya.** Untuk build empat peran, gunakan [panduan saat ini](../README.md) dan [hasil pengujian terbaru](VERIFIKASI.md).
+
 # Alur Bisnis & Siklus Tiket QDEMIC
 
 Mengacu pada `PRD.md`, `ERD.md`, `ALGORITMA.md`, `AI.md`, dan `ANTARMUKA.md`.

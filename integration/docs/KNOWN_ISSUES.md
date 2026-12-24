@@ -1,3 +1,5 @@
+> **Arsip versi sebelumnya.** Untuk build empat peran, gunakan [panduan saat ini](../README.md) dan [hasil pengujian terbaru](VERIFIKASI.md).
+
 # Kendala di File Asli & Hal yang Menunggu Tim
 
 Seluruh file di luar `integration/` dipertahankan 100% tanpa perubahan.

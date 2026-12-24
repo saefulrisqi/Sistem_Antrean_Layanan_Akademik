@@ -1,3 +1,5 @@
+> **Arsip versi sebelumnya.** Untuk build empat peran, gunakan [panduan saat ini](../README.md) dan [hasil pengujian terbaru](VERIFIKASI.md).
+
 # Laporan Pengujian Aktual (Audit Independen) · 24 Desember 2026
 
 Seluruh pengujian dijalankan secara aktual pada Windows 11 (Python `3.12.10`, Node `v24.24.0`, npm `11.21.3`, Google Chrome headless via Playwright) menggunakan SQLite sementara dan data fiktif.

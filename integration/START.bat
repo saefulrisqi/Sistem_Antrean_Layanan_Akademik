@@ -21,4 +21,6 @@ if errorlevel 1 (
 )
 python -B "run.py" %*
 :finish
-if errorlevel 1 pause
+set "rc=%errorlevel%"
+if not "%rc%"=="0" if "%~1"=="" pause
+exit /b %rc%

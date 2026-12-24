@@ -1,3 +1,5 @@
+> **Arsip versi sebelumnya.** Untuk build empat peran, gunakan [panduan saat ini](../README.md) dan [hasil pengujian terbaru](VERIFIKASI.md).
+
 # Perbandingan Visual (`VISUAL_COMPARISON.md`)
 
 Pengujian membandingkan build **`frontend/` mentah tanpa modifikasi** (`http://127.0.0.1:18081`) melawan hasil build **integrasi fungsional `integration/site/`** (`http://127.0.0.1:18082` terhubung ke Flask + SQLite WAL + worker pool 7 agen AI) menggunakan Chromium/Playwright pada 5 ukuran layar.

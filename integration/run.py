@@ -13,10 +13,13 @@ sys.dont_write_bytecode = True
 
 
 def bootstrap():
-    cache = Path.home() / ".qdemic" / ("runtime-" + sys.platform + "-" + sys.implementation.cache_tag)
+    base = Path(os.environ.get("QDEMIC_RUNTIME_HOME") or Path.home() / ".qdemic")
+    cache = base / ("runtime-" + sys.platform + "-" + sys.implementation.cache_tag)
     binary = cache / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     spec = HERE / "requirements.txt"
-    digest = hashlib.sha256(spec.read_bytes() + (ROOT / "bendase/backend/requirements.txt").read_bytes()).hexdigest()
+    specs = [spec, ROOT / "bendase/backend/requirements.txt"]
+    # Checkout Git dan ekstraksi ZIP Windows dapat berbeda hanya pada CRLF.
+    digest = hashlib.sha256(b"".join(p.read_bytes().replace(b"\r\n", b"\n") for p in specs)).hexdigest()
     flag = cache / "installed.txt"
     if not binary.exists():
         print("Membuat lingkungan Python lokal...", flush=True)
@@ -48,6 +51,8 @@ def main():
             return 0
     if args.test:
         env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONPATH=str(ROOT))
+        env.update(AI_MODE="demo", AI_PROVIDER="demo", AI_API_KEY="", GEMINI_API_KEY="",
+                   ROUTER_API_KEY="", QDEMIC_9ROUTER="0", QDEMIC_GEMINI="0")
         for directory, tests in [(ROOT/"bendase", "tests"), (ROOT, "integration")]:
             subprocess.run([sys.executable,"-B","-m","pytest","-p","no:cacheprovider","-q",tests],
                            cwd=directory, env=env, check=True)
@@ -66,10 +71,9 @@ def main():
                     f"Rebuild frontend gagal; build lama tidak dihapus. Perbaiki binding lalu jalankan python integration/build_ui.py.\n{exc}"
                 )
         else:
-            print(
-                "PERINGATAN: frontend/ berubah sejak build terakhir, namun Node.js/npm tidak ditemukan. "
-                "Menjalankan aplikasi memakai build sebelumnya yang mungkin belum memuat perubahan terbaru.",
-                flush=True,
+            raise SystemExit(
+                "Build belum lengkap atau berbeda dari sumber. Pulihkan pasangan frontend/ dan "
+                "integration/ dari paket yang sama, atau bangun ulang dengan npm pada mesin pengembang."
             )
     from portal import serve
     try:

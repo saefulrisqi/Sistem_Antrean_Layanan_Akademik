@@ -2,15 +2,12 @@
 
 import json
 import re
-import threading
 from pathlib import Path
 
 from ai import integration
 from backend.admin.resource_rules import form_schema
 from backend.core.db import write_tx
 from database.seed import SERVICES
-
-_LOCAL_MATCH_LOCK = threading.Lock()
 
 ROOT = Path(__file__).resolve().parents[1]
 KB = ROOT / "knowledge_base"
@@ -133,21 +130,27 @@ _UNSUPPORTED = re.compile(
 
 def answer(payload):
     """Jalankan pencocokan lokal, lalu tolak hasil yang tidak didukung panduan."""
-    # Cegah panggilan 9Router ganda & pengiriman pertanyaan mentah di dalam ai.integration (bba86ea).
-    with _LOCAL_MATCH_LOCK:
-        orig_router_enabled = getattr(integration, "_router_enabled", None)
-        if orig_router_enabled is not None:
-            integration._router_enabled = lambda: False
-        try:
-            result = integration.answer(payload)
-        finally:
-            if orig_router_enabled is not None:
-                integration._router_enabled = orig_router_enabled
-    if result["kind"] == "ESCALATE":
-        return result
+    # Pakai pemilih referensi asli yang murni. Jangan masuk ke answer() milik
+    # provider karena _call_llm dapat membaca pertanyaan dan isi KB mentah.
+    if not isinstance(payload, dict) or type(payload.get("assignment_id")) is not int:
+        return {"kind": "ESCALATE", "reason": "INVALID_PAYLOAD"}
 
     def escalate(reason):
-        return {"assignment_id": payload["assignment_id"], "kind": "ESCALATE", "reason": reason}
+        return integration._escalate(payload["assignment_id"], reason)
+
+    if payload.get("requires_officer"):
+        return escalate("OFFICIAL_ACTION_REQUIRED")
+    rows = payload.get("knowledge_base")
+    if not rows:
+        return escalate("NO_ACTIVE_REFERENCE")
+    if not isinstance(payload.get("question"), str) or not payload["question"].strip():
+        return escalate("UNSAFE_INPUT")
+    row = integration._pick_reference(payload["question"], rows)
+    if row is None:
+        return escalate("NO_MATCHING_REFERENCE")
+    template = (row.get("answer_template") or "").strip()
+    if not template:
+        return escalate("NO_ACTIVE_REFERENCE")
 
     question = " ".join(payload["question"].lower().split())
     if _HUMAN.search(question):
@@ -156,21 +159,15 @@ def answer(payload):
     topic = _TOPICS.get(sid)
     if not topic or not re.search(r"\b(?:" + topic + r")\b", question):
         return escalate("NO_MATCHING_REFERENCE")
-    if (result["kind"] != "TEMPLATE" or not _GUIDANCE.search(question)
+    if (not _GUIDANCE.search(question)
             or _UNSUPPORTED.search(question)):
         return escalate("NO_MATCHING_REFERENCE")
     # Modul dasar menerima satu kata yang kebetulan sama. Pastikan topik juga
     # ditemukan di rujukan terpilih agar pertanyaan tidak dijawab lintas layanan.
-    row = next(
-        (r for r in payload["knowledge_base"] if isinstance(r, dict)
-         and r.get("kb_id") == result.get("kb_id")),
-        None,
-    )
-    if row is None:
-        return escalate("NO_MATCHING_REFERENCE")
     reference = f"{row.get('title', '')} {row.get('content', '')}"
     if not re.search(r"\b(?:" + topic + r")\b", reference, re.I):
         return escalate("NO_MATCHING_REFERENCE")
     if sid == 101 and re.search(r"\b(kendala|masalah|bentrok|ditolak|terhambat)\b", question):
         return escalate("OFFICIAL_ACTION_REQUIRED")
-    return result
+    return {"assignment_id": payload["assignment_id"], "kind": "TEMPLATE",
+            "kb_id": row["kb_id"], "body": template[:10000]}

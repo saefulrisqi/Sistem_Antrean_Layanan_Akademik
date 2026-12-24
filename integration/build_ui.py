@@ -2,6 +2,9 @@
 import argparse
 import hashlib
 import json
+import os
+import stat
+import uuid
 from pathlib import Path
 import shutil
 import subprocess
@@ -49,6 +52,7 @@ def compute_manifest(source=DEFAULT_SOURCE):
     files = _collect_tree(source, "frontend")
     for name in TRACKED_INTEGRATION_DIRS:
         files.update(_collect_tree(HERE / name, f"integration/{name}"))
+    files["integration/build_ui.py"] = _hash_file(HERE / "build_ui.py")
     digest_input = json.dumps(files, sort_keys=True).encode("utf-8")
     return {
         "schema_version": 1,
@@ -76,6 +80,11 @@ def check_status(source=DEFAULT_SOURCE, out=DEFAULT_OUT):
     changed = sorted(
         k for k in set(old_files) | set(new_files) if old_files.get(k) != new_files.get(k)
     )
+    assets = {k: v for k, v in _collect_tree(out, "site").items() if k != "site/" + MANIFEST_NAME}
+    old_assets = built.get("outputs", {})
+    changed += sorted(k for k in set(assets) | set(old_assets) if assets.get(k) != old_assets.get(k))
+    if built.get("combined_sha256") != current["combined_sha256"] and not changed:
+        changed.append(MANIFEST_NAME)
     return {
         "needs_rebuild": bool(changed),
         "reason": "Sumber frontend atau binding berubah." if changed else "Build sudah terbaru.",
@@ -96,10 +105,20 @@ def _copy_frontend(source, work):
             shutil.copytree(src_dir, work / name)
 
 
+def _clear_generated(folder, parent):
+    if folder.resolve().parent != parent.resolve() or folder.is_symlink():
+        raise ValueError("Lokasi build tidak aman.")
+    def retry(func, name, exc):
+        if not isinstance(exc, PermissionError):
+            raise exc
+        # OneDrive dapat menandai direktori hasil rename sebagai read-only.
+        os.chmod(name, stat.S_IWRITE | stat.S_IREAD)
+        func(name)
+    shutil.rmtree(folder, onexc=retry)
+
+
 def _atomic_replace_dir(new_dir, out):
-    backup = out.parent / f".{out.name}.bak"
-    if backup.exists():
-        shutil.rmtree(backup)
+    backup = out.parent / f".{out.name}.{uuid.uuid4().hex}.bak"
     if out.exists():
         out.rename(backup)
     try:
@@ -110,7 +129,10 @@ def _atomic_replace_dir(new_dir, out):
         raise
     else:
         if backup.exists():
-            shutil.rmtree(backup)
+            try:
+                _clear_generated(backup, out.parent)
+            except OSError as exc:
+                print(f"Build terpasang. Cadangan belum dibersihkan: {exc}", file=sys.stderr)
 
 
 def _run_npm(npm, args, cwd):
@@ -129,14 +151,14 @@ def build(source=DEFAULT_SOURCE, out=DEFAULT_OUT, lint=False, spec_path=None):
 
     manifest = compute_manifest(source)
     out.parent.mkdir(parents=True, exist_ok=True)
-    staged_out = out.parent / f".{out.name}.new"
-    if staged_out.exists():
-        shutil.rmtree(staged_out)
+    staged_out = out.parent / f".{out.name}.{uuid.uuid4().hex}.new"
 
     try:
         with tempfile.TemporaryDirectory(prefix="qdemic-ui-") as temp:
             work = Path(temp)
             _copy_frontend(source, work)
+            index = work / "index.html"
+            index.write_text(index.read_text("utf8"), encoding="utf8", newline="\n")
             qdemic_dir = work / "src" / "_qdemic"
             for layer in LAYER_DIRS:
                 shutil.copytree(HERE / layer, qdemic_dir / layer, dirs_exist_ok=True)
@@ -153,12 +175,11 @@ def build(source=DEFAULT_SOURCE, out=DEFAULT_OUT, lint=False, spec_path=None):
                 _run_npm(npm, ["install", "--ignore-scripts", "--no-audit", "--no-fund"], work)
 
             if lint:
-                npx = shutil.which("npx.cmd") or shutil.which("npx")
-                if npx:
-                    subprocess.run([npx, "oxlint", "src"], cwd=work, check=True)
+                _run_npm(npm, ["run", "lint"], work)
 
             _run_npm(npm, ["run", "build"], work)
             shutil.copytree(work / "dist", staged_out)
+            manifest["outputs"] = _collect_tree(staged_out, "site")
             (staged_out / MANIFEST_NAME).write_text(
                 json.dumps(manifest, indent=2, sort_keys=True),
                 encoding="utf-8",
@@ -166,7 +187,7 @@ def build(source=DEFAULT_SOURCE, out=DEFAULT_OUT, lint=False, spec_path=None):
         _atomic_replace_dir(staged_out, out)
     except Exception:
         if staged_out.exists():
-            shutil.rmtree(staged_out)
+            _clear_generated(staged_out, out.parent)
         raise
 
     print(f"Build berhasil disimpan di: {out}", flush=True)

@@ -1,3 +1,5 @@
+> **Arsip versi sebelumnya.** Untuk build empat peran, gunakan [panduan saat ini](../README.md) dan [hasil pengujian terbaru](VERIFIKASI.md).
+
 # Daftar Fitur Menunggu UI Asli (`UI_PENDING.md`)
 
 Sesuai keputusan arsitektur **Functional Integration Only**, `integration/` tidak membuat halaman, modal, sidebar, maupun desain pengganti untuk fitur PRD yang belum memiliki komponen UI asli di `frontend/` (commit `c23994b`). Endpoint backend dan adapter di `integration/` tetap dipertahankan dan siap disambungkan begitu Anggota 2 menambah komponen resminya.

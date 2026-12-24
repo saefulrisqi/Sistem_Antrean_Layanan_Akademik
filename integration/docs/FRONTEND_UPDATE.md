@@ -1,3 +1,5 @@
+> **Arsip versi sebelumnya.** Untuk build empat peran, gunakan [panduan saat ini](../README.md) dan [hasil pengujian terbaru](VERIFIKASI.md).
+
 # Panduan Pembaruan Frontend (`FRONTEND_UPDATE.md`)
 
 Panduan ini digunakan setiap kali Anggota 2 mendorong commit terbaru ke folder `frontend/` pada repositori utama.

@@ -18,14 +18,20 @@ def digest(path):
 def verify():
     manifest = json.loads((HERE/"originals.json").read_text(encoding="utf-8"))
     changed = []
+    frontend = ROOT / "frontend"
+    extras = sorted(p.relative_to(ROOT).as_posix() for p in frontend.rglob("*")
+                    if p.is_file() and not {"node_modules", "dist", ".git"}.intersection(p.relative_to(frontend).parts)
+                    and p.relative_to(ROOT).as_posix() not in manifest)
+    for name in extras:
+        print("Tambahan di luar handoff:", name)
     for name, expected in manifest.items():
         path = ROOT / name
         if not path.is_file() or digest(path) != expected:
             changed.append(name)
-    print(f"{len(manifest) - len(changed)}/{len(manifest)} berkas sesuai baseline commit 192e263 (struktur desain(png)/).")
+    print(f"{len(manifest) - len(changed)}/{len(manifest)} berkas sesuai baseline commit eb5add5 + frontend final.")
     for name in changed:
         print("Berbeda atau tidak tersedia:", name)
-    return not changed
+    return not changed and not extras
 
 
 if __name__ == "__main__":

@@ -104,6 +104,34 @@ def describe_queue(snapshot, now):
     return result
 
 
+def preview(snapshot, now):
+    """Proyeksi apabila seluruh tiket tetap menunggu. Tidak memanggil hook tulis."""
+    if not snapshot["waiting_tickets"]:
+        return []
+    queue = PriorityQueue(_ticket(t) for t in snapshot["waiting_tickets"])
+    calendar = _calendar(snapshot["operational_hours"])
+    aging = _Aging(calendar, threshold_minutes=180)
+    stages = []
+    for minutes in (0, 180, 360):
+        try:
+            at = calendar.add_working_minutes(now, minutes) if minutes else now
+        except ValueError:
+            break  # Kalender tidak memiliki cukup menit kerja di masa depan.
+        aging.refresh(queue, at)
+        ordered = queue.to_ordered_list()
+        root = ordered[0].current_priority
+        stages.append({
+            "minutes": minutes,
+            "at": at.isoformat(),
+            "heap_priority": root.value,
+            "heap": [t.ticket_number for t in queue.heap_array(root)],
+            "ordered": [{"id": t.ticket_number, "entered": t.queue_entered_at.isoformat(),
+                         "init": t.initial_priority.value, "curr": t.current_priority.value}
+                        for t in ordered],
+        })
+    return stages
+
+
 def queue_updates(snapshot, now):
     keys = ("current_priority", "queue_entered_at", "aging_started_at", "estimated_wait")
     original = {row["ticket_id"]: row for row in snapshot["waiting_tickets"]}
@@ -149,6 +177,8 @@ def simulate(payload):
         limit = payload.get("max_concurrency", 1)
         if type(limit) is not int or not 1 <= limit <= 7:
             raise ValueError("max_concurrency harus 1–7.")
+        if type(payload.get("enable_aging", True)) is not bool:
+            raise ValueError("enable_aging harus berupa boolean.")
         if "tickets" in payload:
             rows = payload["tickets"]
             if not isinstance(rows, list) or not 1 <= len(rows) <= 500:

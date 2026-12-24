@@ -1,3 +1,5 @@
+> **Arsip versi sebelumnya.** Untuk build empat peran, gunakan [panduan saat ini](../README.md) dan [hasil pengujian terbaru](VERIFIKASI.md).
+
 # Laporan Uji Regresi (`REGRESSION_TEST.md`)
 
 Seluruh angka di bawah berasal dari eksekusi aktual pada commit baseline `c23994b20dd106169065e578670acf5030be1ef29a5965384ce0e406f1b33d38` dengan database sementara dan tanpa mengubah satu baris pun file asli anggota.

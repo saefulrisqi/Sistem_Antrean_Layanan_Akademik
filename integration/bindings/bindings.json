@@ -1,195 +1,668 @@
 {
-  "schema_version": 1,
-  "description": "Binding fungsional deklaratif berbasis anchor eksak untuk frontend/ asli QDEMIC tanpa mengubah desain visual.",
   "bindings": [
     {
-      "id": "main-session-provider",
-      "file": "src/main.jsx",
-      "component": "main",
-      "description": "Membungkus App dengan SessionProvider agar sesi backend tersedia di seluruh halaman.",
-      "target": "import App from './App.jsx'\n\ncreateRoot(document.getElementById('root')).render(\n  <StrictMode>\n    <App />\n  </StrictMode>,\n)",
-      "replacement": "import App from './App.jsx'\nimport { SessionProvider } from './_qdemic/hooks/useSession'\n\ncreateRoot(document.getElementById('root')).render(\n  <StrictMode>\n    <SessionProvider>\n      <App />\n    </SessionProvider>\n  </StrictMode>,\n)",
-      "recommendation": "Periksa pembungkusan <App /> di src/main.jsx dan sesuaikan anchor pada bindings.json."
+      "id": "api-guard",
+      "file": "src/contracts/apiAdapter.js",
+      "component": "apiAdapter",
+      "target": "let csrfToken = null;",
+      "replacement": "import { sessionError } from \"../_qdemic/services/portal\";\nlet csrfToken = null;\nlet pendingToken;\nfunction getToken() {\n  if (!pendingToken) pendingToken = request(\"/csrf\").finally(() => { pendingToken = null; });\n  return pendingToken;\n}",
+      "recommendation": "Cocokkan kembali kontrak apiAdapter dengan frontend dan uji build staging."
     },
     {
-      "id": "app-imports",
-      "file": "src/App.jsx",
-      "component": "App",
-      "description": "Mengimpor hook sesi dan parser rute hash tiket.",
-      "target": "import MainLayout from \"./components/navigation/MainLayout\";",
-      "replacement": "import MainLayout from \"./components/navigation/MainLayout\";\nimport { useSession } from \"./_qdemic/hooks/useSession\";\nimport { parseHashRoute } from \"./_qdemic/adapters/format\";",
-      "recommendation": "Periksa impor MainLayout di src/App.jsx."
+      "id": "api-auth",
+      "file": "src/contracts/apiAdapter.js",
+      "component": "apiAdapter",
+      "target": "async function request(path, method = \"GET\", data)",
+      "replacement": "async function request(path, method = \"GET\", data, remember = false)",
+      "recommendation": "Cocokkan kembali kontrak apiAdapter dengan frontend dan uji build staging."
     },
     {
-      "id": "app-routing",
-      "file": "src/App.jsx",
-      "component": "App",
-      "description": "Menghubungkan penjagaan sesi, otorisasi peran, dan rute #tiket/<id>.",
-      "target": "  if (halaman.startsWith(\"admin\")) {\n    return <Admin bagian={halaman.slice(6)} />;\n  }\n  if (halaman === \"\" || halaman === \"login\") {\n    return <Auth login={halaman === \"login\"} />;\n  }\n  if (halaman === \"pengajuan\") {\n    return <MainLayout judul=\"Buat Pengajuan\" aktif=\"pengajuan\"><BuatPengajuan /></MainLayout>;\n  }\n  if (halaman === \"riwayat\") {\n    return <MainLayout judul=\"Riwayat Tiket Saya\" aktif=\"riwayat\"><Riwayat /></MainLayout>;\n  }\n  if (halaman === \"notifikasi\") {\n    return <MainLayout judul=\"Notifikasi\" aktif=\"notifikasi\"><Notifikasi /></MainLayout>;\n  }\n  if (halaman === \"tiket\") {\n    return <MainLayout judul=\"Tiket Saya\" aktif=\"tiket\"><DetailTiket /></MainLayout>;\n  }\n  if (halaman === \"dashboard\") {\n    return <MainLayout judul=\"Dashboard\" aktif=\"dashboard\"><Dashboard /></MainLayout>;\n  }\n  return <MainLayout judul=\"QDEMIC\"><p>Halaman ini belum dibuat.</p></MainLayout>;",
-      "replacement": "  const { user, loading } = useSession();\n  const { page, ticketId } = parseHashRoute(halaman);\n\n  if (loading) {\n    return <Auth login={page === \"login\"} />;\n  }\n  if (!user) {\n    return <Auth login={page !== \"\"} />;\n  }\n  if (user.role_code === \"ADMIN\") {\n    const bagian = page.startsWith(\"admin-\") ? page.slice(6) : \"dashboard\";\n    return <Admin bagian={bagian} />;\n  }\n  if (user.role_code !== \"STUDENT\") {\n    return (\n      <MainLayout judul=\"QDEMIC\">\n        <p>Antarmuka untuk peran {user.role_code} menunggu komponen frontend asli anggota.</p>\n      </MainLayout>\n    );\n  }\n  if (page === \"pengajuan\") {\n    return <MainLayout judul=\"Buat Pengajuan\" aktif=\"pengajuan\"><BuatPengajuan /></MainLayout>;\n  }\n  if (page === \"riwayat\") {\n    return <MainLayout judul=\"Riwayat Tiket Saya\" aktif=\"riwayat\"><Riwayat /></MainLayout>;\n  }\n  if (page === \"notifikasi\") {\n    return <MainLayout judul=\"Notifikasi\" aktif=\"notifikasi\"><Notifikasi /></MainLayout>;\n  }\n  if (page === \"tiket\") {\n    return <MainLayout judul=\"Tiket Saya\" aktif=\"tiket\"><DetailTiket ticketId={ticketId} /></MainLayout>;\n  }\n  return <MainLayout judul=\"Dashboard\" aktif=\"dashboard\"><Dashboard /></MainLayout>;",
-      "recommendation": "Periksa percabangan rute di src/App.jsx jika halaman baru ditambahkan anggota frontend."
+      "id": "shared-csrf",
+      "file": "src/contracts/apiAdapter.js",
+      "component": "apiAdapter",
+      "target": "const tokenRes = await request(\"/csrf\");",
+      "replacement": "const tokenRes = await getToken();",
+      "recommendation": "Cocokkan kembali kontrak apiAdapter dengan frontend dan uji build staging."
     },
     {
-      "id": "auth-import",
-      "file": "src/pages/Auth.jsx",
-      "component": "Auth",
-      "description": "Mengimpor hook sesi backend untuk login asli.",
-      "target": "import { pindah } from \"../App\";",
-      "replacement": "import { pindah } from \"../App\";\nimport { useSession } from \"../_qdemic/hooks/useSession\";",
-      "recommendation": "Periksa impor pindah di src/pages/Auth.jsx."
+      "id": "remember-header",
+      "file": "src/contracts/apiAdapter.js",
+      "component": "apiAdapter",
+      "target": "options.headers[\"X-CSRF-Token\"] = csrfToken;",
+      "replacement": "options.headers[\"X-CSRF-Token\"] = csrfToken;\n    if (remember) options.headers[\"X-Remember\"] = \"1\";",
+      "recommendation": "Cocokkan kembali kontrak apiAdapter dengan frontend dan uji build staging."
+    },
+    {
+      "id": "remember-cookie",
+      "file": "src/contracts/apiAdapter.js",
+      "component": "apiAdapter",
+      "target": "login: (login_id, password) => request(\"/session\", \"POST\", { login_id, password })",
+      "replacement": "login: (login_id, password, remember) => request(\"/session\", \"POST\", { login_id, password }, remember)",
+      "recommendation": "Cocokkan kembali kontrak apiAdapter dengan frontend dan uji build staging."
+    },
+    {
+      "id": "session-expiry",
+      "file": "src/contracts/apiAdapter.js",
+      "component": "apiAdapter",
+      "target": "const code = body?.error?.code;",
+      "replacement": "const code = body?.error?.code;\n    sessionError(code);",
+      "recommendation": "Cocokkan kembali kontrak apiAdapter dengan frontend dan uji build staging."
+    },
+    {
+      "id": "rekey",
+      "file": "src/contracts/apiAdapter.js",
+      "component": "apiAdapter",
+      "target": "if (path === \"/session\") csrfToken = null;",
+      "replacement": "if (path === \"/session\" || path === \"/me/password\") csrfToken = null;",
+      "recommendation": "Cocokkan kembali kontrak apiAdapter dengan frontend dan uji build staging."
+    },
+    {
+      "id": "peers",
+      "file": "src/contracts/apiAdapter.js",
+      "component": "apiAdapter",
+      "target": "studentSummary: () => request(\"/student/summary\").catch(() => null),",
+      "replacement": "studentSummary: () => request(\"/student/summary\"),\n  lecturerSummary: () => request(\"/lecturer/summary\"),\n  peers: async () => (await request(\"/officer/peers\")).items,",
+      "recommendation": "Cocokkan kembali kontrak apiAdapter dengan frontend dan uji build staging."
+    },
+    {
+      "id": "session-clear",
+      "file": "src/contracts/PortalContext.jsx",
+      "component": "PortalContext",
+      "target": "  const refreshUnread =",
+      "replacement": "  useEffect(() => {\n    const expired = () => {\n      setUser(null);\n      setToasts([]);\n      setUnreadCount(0);\n      if (user) navigate(\"login\");\n    };\n    window.addEventListener(\"qdemic-expired\", expired);\n    const timer = user && setInterval(() => {\n      if (!document.hidden) adapter.me().catch(() => {});\n    }, 30000);\n    return () => {\n      window.removeEventListener(\"qdemic-expired\", expired);\n      clearInterval(timer);\n    };\n  }, [user, adapter, navigate]);\n\n  const refreshUnread =",
+      "recommendation": "Cocokkan kembali kontrak PortalContext dengan frontend dan uji build staging."
+    },
+    {
+      "id": "session-login",
+      "file": "src/contracts/PortalContext.jsx",
+      "component": "PortalContext",
+      "target": "async (loginId, password) =>",
+      "replacement": "async (loginId, password, remember) =>",
+      "recommendation": "Cocokkan kembali kontrak PortalContext dengan frontend dan uji build staging."
+    },
+    {
+      "id": "session-remember",
+      "file": "src/contracts/PortalContext.jsx",
+      "component": "PortalContext",
+      "target": "trim(), password);",
+      "replacement": "trim(), password, remember);",
+      "recommendation": "Cocokkan kembali kontrak PortalContext dengan frontend dan uji build staging."
+    },
+    {
+      "id": "session-check",
+      "file": "src/contracts/PortalContext.jsx",
+      "component": "PortalContext",
+      "target": "const me = await adapter.me().catch(() => logged);",
+      "replacement": "const me = await adapter.me();\n      if (me.user_id !== logged.user_id) throw new Error(\"Sesi berubah. Muat ulang halaman.\");",
+      "recommendation": "Cocokkan kembali kontrak PortalContext dengan frontend dan uji build staging."
+    },
+    {
+      "id": "session-logout",
+      "file": "src/contracts/PortalContext.jsx",
+      "component": "PortalContext",
+      "target": "    try {\n      await adapter.logout();\n    } finally {\n      setUser(null);\n      setUnreadCount(0);\n      navigate(\"login\");\n    }\n",
+      "replacement": "    try {\n      await adapter.logout();\n      setToasts([]);\n      setUser(null);\n      setUnreadCount(0);\n      navigate(\"login\");\n    } catch (err) {\n      if (err.code !== \"AUTH_REQUIRED\") notify(err.message, \"error\");\n    }\n",
+      "recommendation": "Cocokkan kembali kontrak PortalContext dengan frontend dan uji build staging."
+    },
+    {
+      "id": "logout-notify",
+      "file": "src/contracts/PortalContext.jsx",
+      "component": "PortalContext",
+      "target": "  }, [adapter, navigate]);",
+      "replacement": "  }, [adapter, navigate, notify]);",
+      "recommendation": "Cocokkan kembali kontrak PortalContext dengan frontend dan uji build staging."
     },
     {
       "id": "auth-submit-handler",
-      "file": "src/pages/Auth.jsx",
-      "component": "Auth",
-      "description": "Mengganti pengecekan awalan 'admin' menjadi autentikasi POST /api/v1/session.",
-      "target": "  const [lihat, setLihat] = useState(false);\n\n  function masuk(e) {\n    e.preventDefault();\n    pindah(e.target.email.value.startsWith(\"admin\") ? \"admin\" : \"dashboard\");\n  }",
-      "replacement": "  const [lihat, setLihat] = useState(false);\n  const [busy, setBusy] = useState(false);\n  const [error, setError] = useState(\"\");\n  const { login: loginBackend, authError } = useSession();\n\n  async function masuk(e) {\n    e.preventDefault();\n    setBusy(true);\n    setError(\"\");\n    try {\n      const logged = await loginBackend(e.target.email.value, e.target.sandi.value);\n      pindah(logged.role_code === \"ADMIN\" ? \"admin-dashboard\" : \"dashboard\");\n    } catch (err) {\n      setError(err.message || \"Gagal masuk. Periksa ID login dan kata sandi.\");\n    } finally {\n      setBusy(false);\n    }\n  }",
-      "recommendation": "Periksa fungsi masuk(e) dan id input email/sandi di src/pages/Auth.jsx."
+      "file": "src/pages/auth/AuthPage.jsx",
+      "component": "AuthPage",
+      "target": "async function handleSubmit(e) {",
+      "replacement": "async function handleSubmit(e) {\n    if (busy) { e.preventDefault(); return; }",
+      "recommendation": "Cocokkan kembali kontrak AuthPage dengan frontend dan uji build staging."
     },
     {
-      "id": "auth-error-and-submit-button",
-      "file": "src/pages/Auth.jsx",
-      "component": "Auth",
-      "description": "Menampilkan pesan error backend dan menonaktifkan tombol saat request login berjalan.",
-      "target": "          <button className=\"btn primary\">Masuk</button>",
-      "replacement": "          {(error || authError) && <p role=\"alert\" style={{ color: \"#b42318\", margin: \"8px 0\" }}>{error || authError}</p>}\n          <button className=\"btn primary\" disabled={busy}>{busy ? \"Memproses...\" : \"Masuk\"}</button>",
-      "recommendation": "Periksa tombol submit pada form login di src/pages/Auth.jsx."
+      "id": "auth-remember",
+      "file": "src/pages/auth/AuthPage.jsx",
+      "component": "AuthPage",
+      "target": "await login(cleanId, password);",
+      "replacement": "await login(cleanId, password, remember);",
+      "recommendation": "Cocokkan kembali kontrak AuthPage dengan frontend dan uji build staging."
     },
     {
-      "id": "navbar-import",
-      "file": "src/components/navigation/Navbar.jsx",
-      "component": "Navbar",
-      "description": "Mengimpor hook sesi backend untuk nama pengguna, peran, dan logout.",
-      "target": "import { pindah } from \"../../App\";",
-      "replacement": "import { pindah } from \"../../App\";\nimport { useSession } from \"../../_qdemic/hooks/useSession\";",
-      "recommendation": "Periksa impor pindah di src/components/navigation/Navbar.jsx."
+      "id": "shell-import",
+      "file": "src/components/navigation/AppShell.jsx",
+      "component": "AppShell",
+      "target": "import { Icons } from \"../ui/Icons\";",
+      "replacement": "import { Icons } from \"../ui/Icons\";\nimport { useLive } from \"../../_qdemic/hooks/useLive\";",
+      "recommendation": "Cocokkan kembali kontrak AppShell dengan frontend dan uji build staging."
     },
     {
-      "id": "navbar-session-state",
-      "file": "src/components/navigation/Navbar.jsx",
-      "component": "Navbar",
-      "description": "Membaca identitas pengguna aktif dan fungsi logout dari sesi backend.",
-      "target": "  const [buka, setBuka] = useState(false);\n  const [keluar, setKeluar] = useState(false);",
-      "replacement": "  const [buka, setBuka] = useState(false);\n  const [keluar, setKeluar] = useState(false);\n  const { user, logout } = useSession();\n  const namaAktif = user?.display_name || \"USER\";\n  const peranAktif = user?.role_code || peran;",
-      "recommendation": "Periksa state buka/keluar di src/components/navigation/Navbar.jsx."
+      "id": "shell-notifications",
+      "file": "src/components/navigation/AppShell.jsx",
+      "component": "AppShell",
+      "target": "const { user, unreadCount, logout } = usePortal();",
+      "replacement": "const { user, unreadCount, logout, refreshUnread } = usePortal();\n  useLive(refreshUnread, hideBell, 12000);",
+      "recommendation": "Cocokkan kembali kontrak AppShell dengan frontend dan uji build staging."
     },
     {
-      "id": "navbar-bell-role",
-      "file": "src/components/navigation/Navbar.jsx",
-      "component": "Navbar",
-      "description": "Menampilkan ikon notifikasi sesuai peran aktual backend.",
-      "target": "        {peran === \"MAHASISWA\" && (",
-      "replacement": "        {(peranAktif === \"STUDENT\" || peranAktif === \"MAHASISWA\") && (",
-      "recommendation": "Periksa kondisi ikon notifikasi di src/components/navigation/Navbar.jsx."
+      "id": "ApplicantPortal-live",
+      "file": "src/pages/applicant/ApplicantPortal.jsx",
+      "component": "ApplicantPortal",
+      "target": "import { useCallback, useEffect,",
+      "replacement": "import { useLive } from \"../../_qdemic/hooks/useLive\";\nimport { useCallback, useEffect,",
+      "recommendation": "Cocokkan kembali kontrak ApplicantPortal dengan frontend dan uji build staging."
     },
     {
-      "id": "navbar-display-name",
-      "file": "src/components/navigation/Navbar.jsx",
-      "component": "Navbar",
-      "description": "Mengganti teks statis USER/NAMA USER dengan data pengguna dari sesi backend.",
-      "target": "          <span className=\"avatar\">👤</span> USER\n        </button>\n        {buka && (\n          <div className=\"menu-profil\">\n            <div>\n              <b>NAMA USER</b>\n              <small>{peran}</small>",
-      "replacement": "          <span className=\"avatar\">👤</span> {namaAktif}\n        </button>\n        {buka && (\n          <div className=\"menu-profil\">\n            <div>\n              <b>{namaAktif}</b>\n              <small>{peranAktif}</small>",
-      "recommendation": "Periksa markup menu profil di src/components/navigation/Navbar.jsx."
+      "id": "lecturer-summary",
+      "file": "src/pages/applicant/ApplicantPortal.jsx",
+      "component": "ApplicantPortal",
+      "target": "isLecturer ? Promise.resolve(null) : adapter.studentSummary()",
+      "replacement": "isLecturer ? adapter.lecturerSummary() : adapter.studentSummary()",
+      "recommendation": "Cocokkan kembali kontrak ApplicantPortal dengan frontend dan uji build staging."
     },
     {
-      "id": "navbar-logout-action",
-      "file": "src/components/navigation/Navbar.jsx",
-      "component": "Navbar",
-      "description": "Menghubungkan konfirmasi logout ke DELETE /api/v1/session.",
-      "target": "              <button className=\"btn outline\" onClick={() => pindah(\"\")}>Ya</button>",
-      "replacement": "              <button className=\"btn outline\" onClick={() => { setKeluar(false); logout(); }}>Ya</button>",
-      "recommendation": "Periksa tombol konfirmasi logout di src/components/navigation/Navbar.jsx."
+      "id": "applicant-poll",
+      "file": "src/pages/applicant/ApplicantPortal.jsx",
+      "component": "ApplicantPortal",
+      "target": "  const svcMap =",
+      "replacement": "  useLive(loadAll, route === \"pengajuan\" || route === \"profil\");\n  const svcMap =",
+      "recommendation": "Cocokkan kembali kontrak ApplicantPortal dengan frontend dan uji build staging."
     },
     {
-      "id": "dashboard-bind",
-      "file": "src/pages/Dashboard.jsx",
-      "component": "Dashboard",
-      "description": "Menghubungkan Dashboard mahasiswa ke /api/v1/me, /student/summary, /tickets, dan /notifications.",
-      "target": "import { pindah } from \"../App\";\n\nexport default function Dashboard() {\n  return (\n    <>\n      <div className=\"judul-baris\">\n        <div>\n          <h1>Selamat datang, User !</h1>\n          <span className=\"redup\">Data contoh untuk demonstrasi</span>\n        </div>\n        <button className=\"btn primary\" onClick={() => pindah(\"pengajuan\")}>+ Buat Pengajuan</button>\n      </div>\n      <div className=\"statistik\">\n        <StatCard label=\"Tiket aktif\" angka={2} />\n        <StatCard label=\"Menunggu\" angka={1} />\n        <StatCard label=\"Diproses\" angka={1} />\n        <StatCard label=\"Selesai\" angka={14} />\n      </div>\n      <section className=\"card\">\n        <h2>Antrean saat ini</h2>\n        <div className=\"baris\">\n          <b className=\"nomor\">T-024</b>\n          <span className=\"badge merah\">Prioritas Tinggi</span>\n          <span className=\"badge kuning\">Menunggu</span>\n        </div>\n        <p>Posisi ke-2 • Estimasi tunggu ± 12 menit • Pengajuan KRS terkunci</p>\n        <button className=\"btn secondary\" onClick={() => pindah(\"tiket\")}>Lihat detail tiket</button>\n      </section>\n      <section className=\"card\">\n        <h3>Aktivitas terbaru</h3>\n        <p>S-011 • Surat keterangan aktif • Diproses AI</p>\n        <p>R-108 • Informasi jadwal wisuda • Selesai</p>\n      </section>\n    </>\n  );\n}",
-      "replacement": "import { pindah } from \"../App\";\nimport { useDashboardData } from \"../_qdemic/hooks/useStudentData\";\n\nexport default function Dashboard() {\n  const { loading, error, me, summary, active, notes } = useDashboardData();\n  const top = active[0];\n  const menunggu = active.filter((t) => t.status === \"WAITING\" || t.status === \"ESCALATED\").length;\n  const diproses = active.filter((t) => t.status === \"AI_PROCESSING\" || t.status === \"AI_RESPONDED\" || t.status === \"HUMAN_PROCESSING\").length;\n  const subtitle = summary\n    ? (summary.open ? \"Layanan sedang buka (Asia/Jakarta)\" : \"Layanan sedang tutup (Asia/Jakarta)\")\n    : \"Memuat data aktual...\";\n\n  return (\n    <>\n      <div className=\"judul-baris\">\n        <div>\n          <h1>Selamat datang, {me?.display_name || \"User\"} !</h1>\n          <span className=\"redup\">{subtitle}</span>\n        </div>\n        <button className=\"btn primary\" onClick={() => pindah(\"pengajuan\")}>+ Buat Pengajuan</button>\n      </div>\n      {error && <p role=\"alert\" style={{ color: \"#b42318\" }}>{error}</p>}\n      <div className=\"statistik\">\n        <StatCard label=\"Tiket aktif\" angka={me?.active_count ?? active.length} />\n        <StatCard label=\"Menunggu\" angka={menunggu} />\n        <StatCard label=\"Diproses\" angka={diproses} />\n        <StatCard label=\"Selesai\" angka={summary?.completed ?? 0} />\n      </div>\n      <section className=\"card\">\n        <h2>Antrean saat ini</h2>\n        {loading ? (\n          <p>Memuat antrean...</p>\n        ) : top ? (\n          <>\n            <div className=\"baris\">\n              <b className=\"nomor\">{top.ticket_number}</b>\n              <span className={\"badge \" + top.priorityTone}>{top.priorityLabel}</span>\n              <span className={\"badge \" + top.statusTone}>{top.statusLabel}</span>\n            </div>\n            <p>\n              {top.position != null ? `Posisi ke-${top.position} • ` : \"\"}\n              {top.estimatedWait != null ? `Estimasi tunggu ± ${top.estimatedWait} menit • ` : \"\"}\n              {top.serviceName}\n            </p>\n            <button className=\"btn secondary\" onClick={() => pindah(\"tiket/\" + top.ticket_id)}>Lihat detail tiket</button>\n          </>\n        ) : (\n          <p>Belum ada tiket aktif saat ini.</p>\n        )}\n      </section>\n      <section className=\"card\">\n        <h3>Aktivitas terbaru</h3>\n        {notes.length ? notes.map((n) => (\n          <p key={n.notification_id}>{n.isi} • {n.judul} • {n.waktu}</p>\n        )) : (\n          <p>Belum ada aktivitas terbaru.</p>\n        )}\n      </section>\n    </>\n  );\n}",
-      "recommendation": "Periksa struktur StatCard dan section pada src/pages/Dashboard.jsx."
+      "id": "latest-estimate",
+      "file": "src/pages/applicant/ApplicantPortal.jsx",
+      "component": "ApplicantPortal",
+      "target": "t.estimated_wait ?? summary?.estimates?.[key]",
+      "replacement": "summary?.estimates?.[key] ?? t.estimated_wait",
+      "recommendation": "Cocokkan kembali kontrak ApplicantPortal dengan frontend dan uji build staging."
     },
     {
-      "id": "submission-bind",
-      "file": "src/pages/BuatPengajuan.jsx",
-      "component": "BuatPengajuan",
-      "description": "Menghubungkan formulir pengajuan dengan katalog layanan backend, form_schema dinamis, lampiran multipart, dan popup nomor tiket aktual.",
-      "target": "const layanan = {\n  Akademik: [\"Surat Aktif Kuliah\", \"Transkrip Nilai\", \"Kartu Hasil Studi\", \"Konsultasi Akademik\"],\n  Administrasi: [\"Surat Aktif Mahasiswa\", \"Legalisasi Dokumen\", \"Surat Pengantar\", \"Perubahan Data Mahasiswa\"],\n  Keuangan: [\"Informasi Pembayaran UKT\", \"Konfirmasi Pembayaran\", \"Pengajuan Keringanan UKT\", \"Informasi Tunggakan\"],\n  Kemahasiswaan: [\"Pengajuan Surat Rekomendasi\", \"Informasi Organisasi Mahasiswa\"],\n  Lainnya: [\"Lainnya\"],\n};\n\nexport default function BuatPengajuan() {\n  const [kategori, setKategori] = useState(\"\");\n  const [jenis, setJenis] = useState(\"\");\n  const [file, setFile] = useState(\"\");\n  const [terkirim, setTerkirim] = useState(false);\n\n  function pilihKategori(e) {\n    setKategori(e.target.value);\n    setJenis(e.target.value === \"Lainnya\" ? \"Lainnya\" : \"\");\n  }\n\n  function kirim(e) {\n    e.preventDefault();\n    setTerkirim(true);\n  }\n\n  return (\n    <>\n      <button className=\"btn outline\" onClick={() => pindah(\"dashboard\")}>← Kembali</button>\n      <p className=\"redup\">Ajukan kebutuhan layanan akademik dengan mudah</p>\n\n      <form className=\"card pengajuan\" onSubmit={kirim}>\n        <h2>Informasi Pengajuan</h2>\n        <label>Kategori Pelayanan *\n          <select required value={kategori} onChange={pilihKategori}>\n            <option value=\"\">Pilih Kategori Pelayanan</option>\n            {Object.keys(layanan).map((k) => <option key={k}>{k}</option>)}\n          </select>\n        </label>\n        <label>Jenis Pelayanan *\n          {kategori === \"Lainnya\" ? (\n            <input value=\"Lainnya\" readOnly />\n          ) : (\n            <select required value={jenis} onChange={(e) => setJenis(e.target.value)}>\n              <option value=\"\">Pilih Jenis Pelayanan</option>\n              {(layanan[kategori] || []).map((j) => <option key={j}>{j}</option>)}\n            </select>\n          )}\n        </label>\n        <label>Judul Pengajuan *\n          <input required placeholder=\"Masukkan Judul Pengajuan\" />\n        </label>\n        <label>Deskripsikan Permasalahan*\n          <input required placeholder=\"Masukkan Judul Pengajuan\" />\n        </label>\n        <label>Lampiran (Optional)\n          <span className=\"unggah\">\n            <b>↑</b> {file || \"Unggah Dokumen\"}\n            <small>PDF, JPG, atau PNG</small>\n            <input type=\"file\" accept=\".pdf,.jpg,.jpeg,.png\"\n              onChange={(e) => setFile(e.target.files[0]?.name || \"\")} />\n          </span>\n        </label>\n        <button className=\"btn primary\">Kirim Pengajuan</button>\n      </form>\n\n      {terkirim && (\n        <div className=\"latar\">\n          <div className=\"popup\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Pengajuan Berhasil\">\n            <span className=\"centang\">✓</span>\n            <h2>Pengajuan Berhasil!</h2>\n            <p>Pengajuanmu berhasil dikirim, berikut detail pengajuanmu:</p>\n            <span className=\"redup\">Nomor Tiket</span>\n            <b className=\"nomor\">T-024</b>\n            <dl>\n              <dt>Jenis Layanan</dt><dd>{jenis}</dd>\n              <dt>Status</dt><dd><span className=\"badge kuning\">Menunggu</span></dd>\n              <dt>Prioritas</dt><dd><span className=\"badge kuning\">Prioritas Sedang</span></dd>\n            </dl>\n            <button className=\"btn primary\" onClick={() => pindah(\"dashboard\")}>Kembali Ke Dashboard</button>\n          </div>\n        </div>\n      )}\n    </>\n  );\n}",
-      "replacement": "import { useSubmissionData } from \"../_qdemic/hooks/useStudentData\";\n\nexport default function BuatPengajuan() {\n  const { services, groups, error, setError, busy, created, submit } = useSubmissionData();\n  const [kategori, setKategori] = useState(\"\");\n  const [serviceId, setServiceId] = useState(\"\");\n  const [file, setFile] = useState(\"\");\n  const selected = services.find((s) => String(s.service_id) === serviceId) || null;\n\n  function pilihKategori(e) {\n    setKategori(e.target.value);\n    setServiceId(\"\");\n    setError(\"\");\n  }\n\n  async function kirim(e) {\n    e.preventDefault();\n    if (!selected) {\n      setError(\"Pilih jenis pelayanan terlebih dahulu.\");\n      return;\n    }\n    await submit(selected, e.currentTarget);\n  }\n\n  return (\n    <>\n      <button className=\"btn outline\" onClick={() => pindah(\"dashboard\")}>← Kembali</button>\n      <p className=\"redup\">Ajukan kebutuhan layanan akademik dengan mudah</p>\n\n      <form className=\"card pengajuan\" onSubmit={kirim}>\n        <h2>Informasi Pengajuan</h2>\n        {error && <p role=\"alert\" style={{ color: \"#b42318\" }}>{error}</p>}\n        <label>Kategori Pelayanan *\n          <select required value={kategori} onChange={pilihKategori}>\n            <option value=\"\">Pilih Kategori Pelayanan</option>\n            {Object.keys(groups).map((k) => <option key={k} value={k}>{k}</option>)}\n          </select>\n        </label>\n        <label>Jenis Pelayanan *\n          <select required value={serviceId} onChange={(e) => { setServiceId(e.target.value); setError(\"\"); }}>\n            <option value=\"\">Pilih Jenis Pelayanan</option>\n            {(groups[kategori] || []).map((j) => (\n              <option key={j.service_id} value={String(j.service_id)}>{j.name}</option>\n            ))}\n          </select>\n        </label>\n        {(selected?.form_schema || []).filter((f) => f.type !== \"file\").map((f) => (\n          <label key={`${selected.service_id}-${f.key}`}>\n            {f.label}{f.required ? \" *\" : \"\"}\n            {f.type === \"select\" ? (\n              <select name={f.key} required={!!f.required}>\n                <option value=\"\">Pilih {f.label}</option>\n                {(f.options || []).map((opt) => <option key={opt} value={opt}>{opt}</option>)}\n              </select>\n            ) : (\n              <input\n                name={f.key}\n                type={f.type === \"integer\" || f.type === \"number\" ? \"number\" : \"text\"}\n                required={!!f.required}\n                pattern={f.pattern || undefined}\n                placeholder={`Masukkan ${f.label}`}\n              />\n            )}\n          </label>\n        ))}\n        <label>Judul Pengajuan\n          <input name=\"judul\" placeholder=\"Masukkan Judul Pengajuan\" />\n        </label>\n        <label>Deskripsikan Permasalahan*\n          <input name=\"description\" required placeholder=\"Masukkan Judul Pengajuan\" />\n        </label>\n        <label>Lampiran (Optional)\n          <span className=\"unggah\">\n            <b>↑</b> {file || \"Unggah Dokumen\"}\n            <small>PDF, JPG, atau PNG</small>\n            <input name=\"file\" type=\"file\" accept=\".pdf,.jpg,.jpeg,.png\"\n              onChange={(e) => setFile(e.target.files[0]?.name || \"\")} />\n          </span>\n        </label>\n        <button className=\"btn primary\" disabled={busy}>{busy ? \"Mengirim...\" : \"Kirim Pengajuan\"}</button>\n      </form>\n\n      {created && (\n        <div className=\"latar\">\n          <div className=\"popup\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Pengajuan Berhasil\">\n            <span className=\"centang\">✓</span>\n            <h2>Pengajuan Berhasil!</h2>\n            <p>Pengajuanmu berhasil dikirim, berikut detail pengajuanmu:</p>\n            <span className=\"redup\">Nomor Tiket</span>\n            <b className=\"nomor\">{created.ticket_number}</b>\n            <dl>\n              <dt>Jenis Layanan</dt><dd>{created.serviceName}</dd>\n              <dt>Status</dt><dd><span className={\"badge \" + created.statusTone}>{created.statusLabel}</span></dd>\n              <dt>Prioritas</dt><dd><span className={\"badge \" + created.priorityTone}>{created.priorityLabel}</span></dd>\n            </dl>\n            <button className=\"btn primary\" onClick={() => pindah(\"dashboard\")}>Kembali Ke Dashboard</button>\n          </div>\n        </div>\n      )}\n    </>\n  );\n}",
-      "recommendation": "Periksa struktur form pengajuan dan popup sukses pada src/pages/BuatPengajuan.jsx."
+      "id": "applicant-reset",
+      "file": "src/pages/applicant/ApplicantPortal.jsx",
+      "component": "ApplicantPortal",
+      "target": "<ApplicantTicketDetail",
+      "replacement": "<ApplicantTicketDetail key={ticketId}",
+      "recommendation": "Cocokkan kembali kontrak ApplicantPortal dengan frontend dan uji build staging."
     },
     {
-      "id": "ticket-detail-bind",
-      "file": "src/pages/DetailTiket.jsx",
-      "component": "DetailTiket",
-      "description": "Menghubungkan detail tiket, posisi antrean, estimasi tunggu, lampiran, dan pembatalan tiket ke API backend.",
-      "target": "export default function DetailTiket() {\n  const [tanya, setTanya] = useState(false);\n  const [batal, setBatal] = useState(false);\n\n  return (\n    <>\n      <button className=\"btn outline\" onClick={() => pindah(\"dashboard\")}>← Kembali</button>\n      <div className=\"baris\">\n        <h1>Tiket T-024</h1>\n        <span className=\"badge merah\">Prioritas Tinggi</span>\n        <span className={batal ? \"badge merah\" : \"badge kuning\"}>{batal ? \"Dibatalkan\" : \"Menunggu\"}</span>\n      </div>\n      <div className=\"detail\">\n        <section className=\"card\">\n          <h2>KRS terkunci menjelang batas pengisian</h2>\n          <p>Kategori: Akademik / KRS</p>\n          <p>Diajukan: 23 Des 2026, 09.14 WIB</p>\n          <p>Ditangani: menunggu agen AI</p>\n          <p>Lampiran: tangkapan-layar-krs.png</p>\n          <button className=\"btn danger\" disabled={batal} onClick={() => setTanya(true)}>\n            {batal ? \"Tiket dibatalkan\" : \"Batalkan tiket\"}\n          </button>\n        </section>\n        <section className=\"card\">\n          <span className=\"redup\">Posisi antrean</span>\n          <b className=\"nomor\">2</b>\n          <h3>Estimasi tunggu ± 12 menit</h3>\n          <p>✓ Pengajuan diterima</p>\n          <p>✓ Prioritas ditentukan</p>\n          <p>● Menunggu agen AI</p>\n          <p>○ Diproses AI</p>\n          <p>○ Selesai</p>\n        </section>\n      </div>\n      {tanya && (\n        <div className=\"latar\">\n          <div className=\"popup\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Konfirmasi batalkan tiket\">\n            <h2>Batalkan tiket T-024?</h2>\n            <p>Tiket akan keluar dari antrean.</p>\n            <button className=\"btn outline\" onClick={() => setTanya(false)}>Tidak jadi</button>{\" \"}\n            <button className=\"btn danger\" onClick={() => { setBatal(true); setTanya(false); }}>Ya, batalkan</button>\n          </div>\n        </div>\n      )}\n    </>\n  );\n}",
-      "replacement": "import { useTicketDetail } from \"../_qdemic/hooks/useStudentData\";\n\nexport default function DetailTiket({ ticketId }) {\n  const [tanya, setTanya] = useState(false);\n  const { loading, error, ticket, busy, cancel } = useTicketDetail(ticketId);\n\n  if (loading) {\n    return (\n      <>\n        <button className=\"btn outline\" onClick={() => pindah(\"dashboard\")}>← Kembali</button>\n        <section className=\"card\"><p>Memuat detail tiket...</p></section>\n      </>\n    );\n  }\n  if (!ticket) {\n    return (\n      <>\n        <button className=\"btn outline\" onClick={() => pindah(\"dashboard\")}>← Kembali</button>\n        {error && <p role=\"alert\" style={{ color: \"#b42318\" }}>{error}</p>}\n        <section className=\"card\"><p>Belum ada tiket untuk ditampilkan.</p></section>\n      </>\n    );\n  }\n  const batal = ticket.status === \"CANCELLED\";\n\n  return (\n    <>\n      <button className=\"btn outline\" onClick={() => pindah(\"dashboard\")}>← Kembali</button>\n      {error && <p role=\"alert\" style={{ color: \"#b42318\" }}>{error}</p>}\n      <div className=\"baris\">\n        <h1>Tiket {ticket.ticket_number}</h1>\n        <span className={\"badge \" + ticket.priorityTone}>{ticket.priorityLabel}</span>\n        <span className={\"badge \" + ticket.statusTone}>{ticket.statusLabel}</span>\n      </div>\n      <div className=\"detail\">\n        <section className=\"card\">\n          <h2>{ticket.description}</h2>\n          <p>Kategori: {ticket.categoryName} / {ticket.serviceName}</p>\n          <p>Diajukan: {ticket.createdLabel}</p>\n          <p>Ditangani: {ticket.handlerLabel}</p>\n          <p>Lampiran: {ticket.attachments?.length ? ticket.attachments.map((a, idx) => (\n            <span key={a.attachment_id}>{idx > 0 ? \", \" : \"\"}<a href={`/api/v1/attachments/${a.attachment_id}`}>{a.filename}</a></span>\n          )) : \"-\"}</p>\n          <button className=\"btn danger\" disabled={batal || busy || !ticket.canCancel} onClick={() => setTanya(true)}>\n            {batal ? \"Tiket dibatalkan\" : \"Batalkan tiket\"}\n          </button>\n        </section>\n        <section className=\"card\">\n          <span className=\"redup\">Posisi antrean</span>\n          <b className=\"nomor\">{ticket.position ?? \"-\"}</b>\n          <h3>{ticket.estimatedWait != null ? `Estimasi tunggu ± ${ticket.estimatedWait} menit` : \"Estimasi belum tersedia\"}</h3>\n          {ticket.steps.map((s) => <p key={s}>{s}</p>)}\n        </section>\n      </div>\n      {tanya && (\n        <div className=\"latar\">\n          <div className=\"popup\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Konfirmasi batalkan tiket\">\n            <h2>Batalkan tiket {ticket.ticket_number}?</h2>\n            <p>Tiket akan keluar dari antrean.</p>\n            <button className=\"btn outline\" onClick={() => setTanya(false)}>Tidak jadi</button>{\" \"}\n            <button className=\"btn danger\" disabled={busy} onClick={async () => { if (await cancel()) setTanya(false); }}>Ya, batalkan</button>\n          </div>\n        </div>\n      )}\n    </>\n  );\n}",
-      "recommendation": "Periksa struktur kartu detail tiket dan dialog pembatalan pada src/pages/DetailTiket.jsx."
+      "id": "category-safe",
+      "file": "src/pages/applicant/SubmissionPage.jsx",
+      "component": "SubmissionPage",
+      "target": "const map = {};",
+      "replacement": "const map = Object.create(null);",
+      "recommendation": "Cocokkan kembali kontrak SubmissionPage dengan frontend dan uji build staging."
     },
     {
-      "id": "history-bind",
-      "file": "src/pages/Riwayat.jsx",
-      "component": "Riwayat",
-      "description": "Menghubungkan halaman riwayat tiket dengan GET /api/v1/tickets?scope=history.",
-      "target": "const data = [\n  { id: \"A-022\", status: \"Selesai\", warna: \"hijau\", jenis: \"Kartu Hasil Studi\", waktu: \"22 Des 2026, 09.14 WIB\", lampiran: \"tangkapan-layar-krs.png\" },\n  { id: \"T-012\", status: \"Dibatalkan\", warna: \"merah\", jenis: \"Transkrip Nilai\", waktu: \"10 Des 2026, 18.14 WIB\", lampiran: \"-\" },\n];\n\nexport default function Riwayat() {\n  return (\n    <>\n      <button className=\"btn outline\" onClick={() => pindah(\"dashboard\")}>← Kembali</button>\n      {data.map((t) => (\n        <section className=\"card sempit\" key={t.id}>\n          <div className=\"kepala\">\n            <h1>Tiket {t.id}</h1>\n            <span className={\"badge \" + t.warna}>{t.status}</span>\n          </div>\n          <p>Kategori: Akademik / KRS</p>\n          <p>Jenis: {t.jenis}</p>\n          <p>Diajukan: {t.waktu}</p>\n          <p>Lampiran: {t.lampiran}</p>\n        </section>\n      ))}\n    </>\n  );\n}",
-      "replacement": "import { useHistoryData } from \"../_qdemic/hooks/useStudentData\";\n\nexport default function Riwayat() {\n  const { loading, error, items } = useHistoryData();\n  return (\n    <>\n      <button className=\"btn outline\" onClick={() => pindah(\"dashboard\")}>← Kembali</button>\n      {error && <p role=\"alert\" style={{ color: \"#b42318\" }}>{error}</p>}\n      {loading && <section className=\"card sempit\"><p>Memuat riwayat...</p></section>}\n      {!loading && !items.length && <section className=\"card sempit\"><p>Belum ada riwayat tiket.</p></section>}\n      {items.map((t) => (\n        <section className=\"card sempit\" key={t.ticket_id} onClick={() => pindah(\"tiket/\" + t.ticket_id)} style={{ cursor: \"pointer\" }}>\n          <div className=\"kepala\">\n            <h1>Tiket {t.ticket_number}</h1>\n            <span className={\"badge \" + t.statusTone}>{t.statusLabel}</span>\n          </div>\n          <p>Kategori: {t.categoryName}</p>\n          <p>Jenis: {t.serviceName}</p>\n          <p>Diajukan: {t.createdLabel}</p>\n          <p>Lampiran: {t.attachmentLabel}</p>\n        </section>\n      ))}\n    </>\n  );\n}",
-      "recommendation": "Periksa daftar kartu pada src/pages/Riwayat.jsx."
+      "id": "OfficerPortal-live",
+      "file": "src/pages/officer/OfficerPortal.jsx",
+      "component": "OfficerPortal",
+      "target": "import { useCallback, useEffect,",
+      "replacement": "import { useLive } from \"../../_qdemic/hooks/useLive\";\nimport { useCallback, useEffect,",
+      "recommendation": "Cocokkan kembali kontrak OfficerPortal dengan frontend dan uji build staging."
     },
     {
-      "id": "notifications-bind",
-      "file": "src/pages/Notifikasi.jsx",
-      "component": "Notifikasi",
-      "description": "Menghubungkan halaman notifikasi dengan GET/PATCH /api/v1/notifications.",
-      "target": "const data = [\n  { judul: \"Pengajuan Diterima\", isi: \"Tiket T-024 Berhasil Dibuat\", waktu: \"Baru saja\", status: \"Menunggu\", warna: \"kuning\" },\n  { judul: \"Tiket T-022\", isi: \"telah diselesaikan\", waktu: \"kemarin\", status: \"Dibatalkan\", warna: \"merah\" },\n];\n\nexport default function Notifikasi() {\n  return (\n    <>\n      <button className=\"btn outline\" onClick={() => pindah(\"dashboard\")}>← Kembali</button>\n      {data.map((n) => (\n        <section className=\"card sempit\" key={n.judul}>\n          <div className=\"kepala\">\n            <h1>{n.judul}</h1>\n            <span className={\"badge \" + n.warna}>{n.status}</span>\n          </div>\n          <p>{n.isi}</p>\n          <p>{n.waktu}</p>\n        </section>\n      ))}\n    </>\n  );\n}",
-      "replacement": "import { useNotificationsData } from \"../_qdemic/hooks/useStudentData\";\n\nexport default function Notifikasi() {\n  const { loading, error, items, markRead } = useNotificationsData();\n  return (\n    <>\n      <button className=\"btn outline\" onClick={() => pindah(\"dashboard\")}>← Kembali</button>\n      {error && <p role=\"alert\" style={{ color: \"#b42318\" }}>{error}</p>}\n      {loading && <section className=\"card sempit\"><p>Memuat notifikasi...</p></section>}\n      {!loading && !items.length && <section className=\"card sempit\"><p>Belum ada notifikasi.</p></section>}\n      {items.map((n) => (\n        <section className=\"card sempit\" key={n.notification_id} onClick={() => markRead(n)} style={{ cursor: \"pointer\" }}>\n          <div className=\"kepala\">\n            <h1>{n.judul}</h1>\n            <span className={\"badge \" + n.warna}>{n.status}</span>\n          </div>\n          <p>{n.isi}</p>\n          <p>{n.waktu}</p>\n        </section>\n      ))}\n    </>\n  );\n}",
-      "recommendation": "Periksa daftar kartu pada src/pages/Notifikasi.jsx."
+      "id": "officer-poll",
+      "file": "src/pages/officer/OfficerPortal.jsx",
+      "component": "OfficerPortal",
+      "target": "  const escalated =",
+      "replacement": "  useLive(loadAll, busy || route === \"petugas-profil\");\n  const escalated =",
+      "recommendation": "Cocokkan kembali kontrak OfficerPortal dengan frontend dan uji build staging."
     },
     {
-      "id": "admin-imports",
-      "file": "src/pages/admin/Admin.jsx",
-      "component": "Admin",
-      "description": "Mengganti impor statis data.json dengan adapter dan hook API admin aktual.",
-      "target": "import data from \"./data.json\";\nimport Visualisasi from \"./Visualisasi\";\nimport Navbar from \"../../components/navigation/Navbar\";\n\nconst menu = [[\"dashboard\", \"Dashboard\"], ...Object.entries(data).map(([id, d]) => [id, d.judul]), [\"visualisasi\", \"Visualisasi Algoritma\"]];",
-      "replacement": "import Visualisasi from \"./Visualisasi\";\nimport Navbar from \"../../components/navigation/Navbar\";\nimport { ADMIN_MENU_ITEMS } from \"../../_qdemic/adapters/adminAdapter\";\nimport { STATUS_LABELS } from \"../../_qdemic/adapters/format\";\nimport { useAdminSummary, useAdminTable } from \"../../_qdemic/hooks/useAdminData\";\n\nconst menu = ADMIN_MENU_ITEMS;",
-      "recommendation": "Periksa impor data.json dan penyusunan menu pada src/pages/admin/Admin.jsx."
+      "id": "officer-limited",
+      "file": "src/pages/officer/OfficerPortal.jsx",
+      "component": "OfficerPortal",
+      "target": "<OfficerTicketDetail",
+      "replacement": "<OfficerTicketDetail key={ticketId} summary={allTickets.find(t => t.ticket_id === ticketId)}",
+      "recommendation": "Cocokkan kembali kontrak OfficerPortal dengan frontend dan uji build staging."
     },
     {
-      "id": "admin-ringkasan",
-      "file": "src/pages/admin/Admin.jsx",
-      "component": "Ringkasan",
-      "description": "Menghubungkan ringkasan admin, 7 agen AI, distribusi prioritas, dan tabel antrean terbaru ke backend.",
-      "target": "function Ringkasan() {\n  const stat = [[\"Total tiket\", 128], [\"Diproses\", 18], [\"Tiket menunggu\", 24], [\"Tiket selesai\", 86]];\n  const agen = [\"T-1 BUSY\", \"T-2 AVAILABLE\", \"T-3 BUSY\", \"S-1 BUSY\", \"S-2 AVAILABLE\", \"R-1 INACTIVE\", \"R-2 ERROR\"];\n  return (\n    <>\n      <span className=\"redup\">Data contoh untuk demonstrasi</span>\n      <div className=\"statistik\">\n        {stat.map(([l, n]) => <div className=\"card\" key={l}><span className=\"redup\">{l}</span><b className=\"angka\">{n}</b></div>)}\n      </div>\n      <section className=\"card\">\n        <h3>Status agen AI • 2 dari 7 tersedia</h3>\n        <div className=\"baris\">{agen.map((a) => <span className=\"badge biru\" key={a}>{a}</span>)}</div>\n      </section>\n      <section className=\"card\">\n        <h3>Distribusi tiket aktif</h3>\n        {[[\"Tinggi\", 9], [\"Sedang\", 16], [\"Rendah\", 12]].map(([l, n]) => (\n          <p className=\"grafik\" key={l}><span>{l} {n}</span><meter max=\"16\" value={n} /></p>\n        ))}\n      </section>\n      <section className=\"card gulir\">\n        <h3>Antrean terbaru</h3>\n        <table>\n          <thead><tr><th>Tiket</th><th>Pengguna</th><th>Prioritas</th><th>Status</th></tr></thead>\n          <tbody>\n            {[[\"T-024\", \"Raka Pratama\", \"Tinggi\", \"Menunggu\"], [\"S-011\", \"Nisa Aulia\", \"Sedang\", \"Diproses AI\"], [\"R-109\", \"Dimas Saputra\", \"Rendah\", \"Menunggu\"]].map((r) => (\n              <tr key={r[0]}>{r.map((c) => <td key={c}>{c}</td>)}</tr>\n            ))}\n          </tbody>\n        </table>\n      </section>\n    </>\n  );\n}",
-      "replacement": "function Ringkasan() {\n  const { loading, error, report, agents, queue } = useAdminSummary();\n  if (loading) return <p className=\"redup\">Memuat data aktual...</p>;\n  if (error) return <p role=\"alert\" style={{ color: \"#b42318\" }}>{error}</p>;\n  const byStatus = report?.by_status || {};\n  const diproses = (byStatus.AI_PROCESSING || 0) + (byStatus.HUMAN_PROCESSING || 0);\n  const menunggu = (byStatus.WAITING || 0) + (byStatus.ESCALATED || 0);\n  const stat = [\n    [\"Total tiket\", report?.total ?? 0],\n    [\"Diproses\", diproses],\n    [\"Tiket menunggu\", menunggu],\n    [\"Tiket selesai\", byStatus.COMPLETED ?? 0],\n  ];\n  const available = agents.filter((a) => a.enabled && a.status === \"AVAILABLE\").length;\n  const high = report?.by_priority?.HIGH ?? 0;\n  const med = report?.by_priority?.MEDIUM ?? 0;\n  const low = report?.by_priority?.LOW ?? 0;\n  const maxDist = Math.max(1, high, med, low);\n  const rows = queue?.ordered_queue || [];\n  return (\n    <>\n      <span className=\"redup\">Data aktual database (Asia/Jakarta)</span>\n      <div className=\"statistik\">\n        {stat.map(([l, n]) => <div className=\"card\" key={l}><span className=\"redup\">{l}</span><b className=\"angka\">{n}</b></div>)}\n      </div>\n      <section className=\"card\">\n        <h3>Status agen AI • {available} dari {agents.length} tersedia</h3>\n        <div className=\"baris\">{agents.map((a) => <span className=\"badge biru\" key={a.agent_id}>{a.code} {a.status}</span>)}</div>\n      </section>\n      <section className=\"card\">\n        <h3>Distribusi tiket aktif</h3>\n        {[[\"Tinggi\", high], [\"Sedang\", med], [\"Rendah\", low]].map(([l, n]) => (\n          <p className=\"grafik\" key={l}><span>{l} {n}</span><meter max={maxDist} value={n} /></p>\n        ))}\n      </section>\n      <section className=\"card gulir\">\n        <h3>Antrean terbaru</h3>\n        <table>\n          <thead><tr><th>Tiket</th><th>Prodi</th><th>Prioritas</th><th>Status</th></tr></thead>\n          <tbody>\n            {rows.length ? rows.map((t) => (\n              <tr key={t.ticket_id}>\n                <td>{t.ticket_number}</td><td>{t.program_code}</td><td>{t.current_priority}</td><td>{STATUS_LABELS[t.status] || t.status}</td>\n              </tr>\n            )) : <tr><td colSpan=\"4\">Belum ada tiket menunggu.</td></tr>}\n          </tbody>\n        </table>\n      </section>\n    </>\n  );\n}",
-      "recommendation": "Periksa komponen Ringkasan pada src/pages/admin/Admin.jsx."
+      "id": "OfficerTicketDetail-live",
+      "file": "src/pages/officer/OfficerTicketDetail.jsx",
+      "component": "OfficerTicketDetail",
+      "target": "import { useCallback, useEffect,",
+      "replacement": "import { useLive } from \"../../_qdemic/hooks/useLive\";\nimport { useCallback, useEffect,",
+      "recommendation": "Cocokkan kembali kontrak OfficerTicketDetail dengan frontend dan uji build staging."
     },
     {
-      "id": "admin-tabel",
-      "file": "src/pages/admin/Admin.jsx",
-      "component": "Tabel",
-      "description": "Menghubungkan seluruh 11 tab tabel admin, modal CRUD, dan ekspor PDF/Excel ke backend API tanpa data dummy.",
-      "target": "function Tabel({ id }) {\n  const { judul, kolom, baris, catatan } = data[id];\n  const [info, setInfo] = useState(\"\");\n  const [isi, setIsi] = useState(baris);\n  const [cari, setCari] = useState(\"\");\n  const [modal, setModal] = useState(null);\n  const aksi = id === \"prioritas\" ? -1 : kolom.length - 1;\n  const jumlahIsian = aksi < 0 ? kolom.length : aksi;\n  const bisaTambah = [\"pengguna\", \"petugas\", \"kategori\", \"knowledge\"].includes(id);\n  const status = kolom.indexOf(\"Status\");\n\n  function klik(a, n) {\n    if (a === \"PDF\" || a === \"Excel\") return setInfo(\"Ekspor \" + a + \" menunggu sambungan backend.\");\n    setModal({ jenis: a, n, nilai: [...isi[n]] });\n  }\n\n  function simpan(e) {\n    e.preventDefault();\n    const { jenis, n, nilai } = modal;\n    if (jenis === \"Hapus\") setIsi(isi.filter((_, i) => i !== n));\n    else if (jenis === \"Tambah\") {\n      const tombol = isi[0]?.[aksi] || \"Ubah\";\n      setIsi([...isi, nilai.map((v, i) => (i === aksi ? tombol : v))]);\n    } else {\n      if (jenis === \"Aktifkan\" || jenis === \"Nonaktifkan\") {\n        const aktif = jenis === \"Aktifkan\";\n        if (status >= 0) nilai[status] = id === \"agen\" ? (aktif ? \"AVAILABLE\" : \"INACTIVE\") : aktif ? \"Aktif\" : \"Nonaktif\";\n        nilai[aksi] = nilai[aksi].replace(jenis, aktif ? \"Nonaktifkan\" : \"Aktifkan\");\n      }\n      setIsi(isi.map((r, i) => (i === n ? nilai : r)));\n    }\n    setModal(null);\n  }\n\n  const form = modal && (modal.jenis === \"Ubah\" || modal.jenis === \"Tambah\");\n\n  return (\n    <>\n      <div className=\"judul-baris\">\n        <input className=\"cari\" placeholder=\"Cari…\" value={cari} onChange={(e) => setCari(e.target.value)} />\n        {bisaTambah && (\n          <button className=\"btn primary\" onClick={() => setModal({ jenis: \"Tambah\", nilai: kolom.map(() => \"\") })}>+ Tambah {judul}</button>\n        )}\n      </div>\n      <section className=\"card gulir\">\n        <table>\n          <thead><tr>{kolom.map((k) => <th key={k}>{k}</th>)}</tr></thead>\n          <tbody>\n            {isi.map((r, n) => r.join(\" \").toLowerCase().includes(cari.toLowerCase()) && (\n              <tr key={n}>\n                {r.map((c, i) => (\n                  <td key={i}>\n                    {i === aksi\n                      ? c.split(\" · \").map((a) => <button className=\"tautan\" key={a} onClick={() => klik(a, n)}>{a}</button>)\n                      : c}\n                  </td>\n                ))}\n              </tr>\n            ))}\n          </tbody>\n        </table>\n      </section>\n      {catatan.map((c) => c !== \"Cari…\" && <p className=\"redup\" key={c}>{c}</p>)}\n      {info && <p role=\"status\">{info}</p>}\n      {modal && (\n        <div className=\"latar\">\n          <form className=\"popup\" onSubmit={simpan}>\n            <h2>{modal.jenis} {judul}{form || modal.jenis === \"Detail\" ? \"\" : \"?\"}</h2>\n            {kolom.slice(0, jumlahIsian).map((k, i) =>\n              form ? (\n                <input key={k} required aria-label={k} placeholder={k} value={modal.nilai[i]}\n                  onChange={(e) => setModal({ ...modal, nilai: modal.nilai.map((v, j) => (j === i ? e.target.value : v)) })} />\n              ) : (\n                <p key={k}><b>{k}:</b> {modal.nilai[i]}</p>\n              )\n            )}\n            <div className=\"pilihan\">\n              <button type=\"button\" className=\"btn outline\" onClick={() => setModal(null)}>Batal</button>\n              {modal.jenis !== \"Detail\" && <button className=\"btn primary\">{form ? \"Simpan\" : \"Ya\"}</button>}\n            </div>\n          </form>\n        </div>\n      )}\n    </>\n  );\n}",
-      "replacement": "function Tabel({ id }) {\n  const { loading, error, judul, kolom, baris: isi, catatan, formKolomTambah, mutate } = useAdminTable(id);\n  const [info, setInfo] = useState(\"\");\n  const [cari, setCari] = useState(\"\");\n  const [modal, setModal] = useState(null);\n  const aksi = id === \"prioritas\" ? -1 : kolom.length - 1;\n  const jumlahIsian = aksi < 0 ? kolom.length : aksi;\n  const bisaTambah = [\"pengguna\", \"petugas\", \"kategori\", \"knowledge\"].includes(id);\n\n  function klik(a, n) {\n    if (a === \"PDF\" || a === \"Excel\") {\n      mutate(a, n, []);\n      setInfo(\"Mengunduh laporan \" + a + \" dari backend.\");\n      return;\n    }\n    setModal({ jenis: a, n, nilai: [...isi[n]] });\n  }\n\n  async function simpan(e) {\n    e.preventDefault();\n    const { jenis, n, nilai } = modal;\n    if (await mutate(jenis, n, nilai)) setModal(null);\n  }\n\n  const form = modal && (modal.jenis === \"Ubah\" || modal.jenis === \"Tambah\");\n  const fieldLabels = modal?.jenis === \"Tambah\" && formKolomTambah ? formKolomTambah : kolom.slice(0, jumlahIsian);\n\n  return (\n    <>\n      <div className=\"judul-baris\">\n        <input className=\"cari\" placeholder=\"Cari…\" value={cari} onChange={(e) => setCari(e.target.value)} />\n        {bisaTambah && (\n          <button className=\"btn primary\" onClick={() => setModal({ jenis: \"Tambah\", nilai: (formKolomTambah || kolom).map(() => \"\") })}>+ Tambah {judul}</button>\n        )}\n      </div>\n      {error && <p role=\"alert\" style={{ color: \"#b42318\" }}>{error}</p>}\n      <section className=\"card gulir\">\n        {loading ? <p>Memuat data...</p> : (\n          <table>\n            <thead><tr>{kolom.map((k) => <th key={k}>{k}</th>)}</tr></thead>\n            <tbody>\n              {isi.map((r, n) => r.join(\" \").toLowerCase().includes(cari.toLowerCase()) && (\n                <tr key={n}>\n                  {r.map((c, i) => (\n                    <td key={i}>\n                      {i === aksi\n                        ? c.split(\" · \").map((a) => <button className=\"tautan\" key={a} onClick={() => klik(a, n)}>{a}</button>)\n                        : c}\n                    </td>\n                  ))}\n                </tr>\n              ))}\n            </tbody>\n          </table>\n        )}\n      </section>\n      {catatan.map((c) => c !== \"Cari…\" && <p className=\"redup\" key={c}>{c}</p>)}\n      {info && <p role=\"status\">{info}</p>}\n      {modal && (\n        <div className=\"latar\">\n          <form className=\"popup\" onSubmit={simpan}>\n            <h2>{modal.jenis} {judul}{form || modal.jenis === \"Detail\" ? \"\" : \"?\"}</h2>\n            {error && <p role=\"alert\" style={{ color: \"#b42318\" }}>{error}</p>}\n            {fieldLabels.map((k, i) =>\n              form ? (\n                <input key={k} type={k.toLowerCase().includes(\"sandi\") ? \"password\" : \"text\"} required aria-label={k} placeholder={k} value={modal.nilai[i] ?? \"\"}\n                  onChange={(e) => setModal({ ...modal, nilai: modal.nilai.map((v, j) => (j === i ? e.target.value : v)) })} />\n              ) : (\n                <p key={k}><b>{k}:</b> {modal.nilai[i]}</p>\n              )\n            )}\n            <div className=\"pilihan\">\n              <button type=\"button\" className=\"btn outline\" onClick={() => setModal(null)}>Batal</button>\n              {modal.jenis !== \"Detail\" && <button className=\"btn primary\">{form ? \"Simpan\" : \"Ya\"}</button>}\n            </div>\n          </form>\n        </div>\n      )}\n    </>\n  );\n}",
-      "recommendation": "Periksa komponen Tabel dan struktur modal CRUD pada src/pages/admin/Admin.jsx."
+      "id": "officer-messages",
+      "file": "src/pages/officer/OfficerTicketDetail.jsx",
+      "component": "OfficerTicketDetail",
+      "target": "adapter.ticketMessages(ticketId).catch(() => [])",
+      "replacement": "adapter.ticketMessages(ticketId)",
+      "recommendation": "Cocokkan kembali kontrak OfficerTicketDetail dengan frontend dan uji build staging."
     },
     {
-      "id": "admin-route-check",
-      "file": "src/pages/admin/Admin.jsx",
-      "component": "Admin",
-      "description": "Mencocokkan bagian menu admin dari daftar ADMIN_MENU_ITEMS, bukan objek data.json statis.",
-      "target": "  const id = data[bagian] || bagian === \"visualisasi\" ? bagian : \"dashboard\";",
-      "replacement": "  const id = menu.some(([k]) => k === bagian) ? bagian : \"dashboard\";",
-      "recommendation": "Periksa penentuan tab aktif di komponen Admin pada src/pages/admin/Admin.jsx."
+      "id": "officer-detail-errors",
+      "file": "src/pages/officer/OfficerTicketDetail.jsx",
+      "component": "OfficerTicketDetail",
+      "target": "      setError(err.message || \"Gagal memuat detail tiket.\");",
+      "replacement": "      if ([401,403,404].includes(err.status)) {\n        setTicket(null);\n        setMessages([]);\n      }\n      setError(err.message || \"Gagal memuat detail tiket.\");",
+      "recommendation": "Cocokkan kembali kontrak OfficerTicketDetail dengan frontend dan uji build staging."
     },
     {
-      "id": "visualisasi-bind",
-      "file": "src/pages/admin/Visualisasi.jsx",
-      "component": "Visualisasi",
-      "description": "Menghubungkan Visualisasi Binary Min-Heap dan perbandingan FIFO ke /api/v1/admin/queue dan /api/v1/admin/simulations.",
-      "target": "const nama = { 1: \"LOW\", 2: \"MEDIUM\", 3: \"HIGH\" };\nconst masuk = { 101: \"08:00\", 102: \"09:00\", 103: \"10:00\", 104: \"10:30\", 105: \"10:45\" };\nconst tahap = [\n  { jam: \"10:59\", tombol: \"▶ Majukan ke 12:00\", heap: [103, 105, 102, 104, 101], bobot: { 101: 1, 102: 2, 103: 3, 104: 1, 105: 3 }, urutan: \"103 → 105 → 102 → 101 → 104\" },\n  { jam: \"12:00\", tombol: \"▶ Majukan ke 14:00\", heap: [102, 105, 103, 104, 101], bobot: { 101: 2, 102: 3, 103: 3, 104: 1, 105: 3 }, urutan: \"102 → 103 → 105 → 101 → 104\" },\n  { jam: \"14:00\", tombol: \"↺ Ulangi simulasi\", heap: [101, 102, 103, 104, 105], bobot: { 101: 3, 102: 3, 103: 3, 104: 2, 105: 3 }, urutan: \"101 → 102 → 103 → 105 → 104\" },\n];\n\nconst menit = (j) => Number(j.slice(0, 2)) * 60 + Number(j.slice(3));\nconst label = (w) => `${nama[w]} (${w})`;\n\nexport default function Visualisasi() {\n  const [n, setN] = useState(0);\n  const t = tahap[n];\n  const lama = tahap[Math.max(n - 1, 0)];\n  const tunggu = (id) => {\n    const m = menit(t.jam) - menit(masuk[id]);\n    return `${Math.floor(m / 60)}j ${String(m % 60).padStart(2, \"0\")}m`;\n  };\n\n  return (\n    <>\n      <div className=\"judul-baris\">\n        <span className=\"redup\">Data simulasi • pukul {t.jam}</span>\n        <button className=\"btn primary\" onClick={() => setN((n + 1) % tahap.length)}>{t.tombol}</button>\n      </div>\n\n      <div className=\"antrean-tiga\">\n        {[[\"Tinggi\", 3], [\"Sedang\", 2], [\"Rendah\", 1]].map(([judul, w]) => {\n          const isi = Object.keys(masuk).filter((id) => t.bobot[id] === w);\n          return (\n            <section className=\"card\" key={w}>\n              <h3>Antrean {judul}</h3>\n              {isi.length ? isi.map((id) => <p key={id}>Q-{id} • masuk {masuk[id]}</p>) : <p>Antrean kosong</p>}\n            </section>\n          );\n        })}\n      </div>\n\n      <section className=\"card gulir\">\n        <h3>Binary Heap (akar dilayani lebih dulu)</h3>\n        <div className=\"heap\">\n          {t.heap.map((id, i) => (\n            <div key={id} className={\"simpul s\" + i + (lama.heap[i] !== id ? \" pindah\" : \"\")}>\n              <b>[{i}] Q-{id} • {label(t.bobot[id])}</b>\n              <small>masuk {masuk[id]} • tunggu {tunggu(id)}</small>\n            </div>\n          ))}\n        </div>\n        <p>Urutan pelayanan: {t.urutan}</p>\n        <p className=\"redup\">Array: [{t.heap.join(\",\")}] • garis oranye = node berpindah</p>\n      </section>\n\n      <section className=\"card\">\n        <h3>Aturan Aging</h3>\n        <p>LOW → MEDIUM: 3 jam operasional</p>\n        <p>LOW → HIGH: 6 jam operasional</p>\n        <p>MEDIUM → HIGH: 3 jam operasional</p>\n        <p>HIGH tetap HIGH</p>\n        <p>Urutan: bobot lebih besar dulu, lalu waktu masuk lebih awal (FIFO)</p>\n        <p>Asumsi: tanpa jeda istirahat; belum ada tiket yang diambil agen</p>\n      </section>\n\n      <section className=\"card gulir\">\n        <table>\n          <thead><tr>{[\"Tiket\", \"Masuk\", \"Tunggu\", \"Prioritas awal\", \"Prioritas kini\", \"Indeks heap (sebelum → sesudah)\"].map((k) => <th key={k}>{k}</th>)}</tr></thead>\n          <tbody>\n            {Object.keys(masuk).map((id) => (\n              <tr key={id}>\n                <td>Q-{id}</td><td>{masuk[id]}</td><td>{tunggu(id)}</td>\n                <td>{label(tahap[0].bobot[id])}</td><td>{label(t.bobot[id])}</td>\n                <td>{n ? `${lama.heap.indexOf(Number(id))} → ` : \"\"}{t.heap.indexOf(Number(id))}</td>\n              </tr>\n            ))}\n          </tbody>\n        </table>\n      </section>\n    </>\n  );\n}",
-      "replacement": "import { useAdminVisualisasi } from \"../../_qdemic/hooks/useAdminData\";\n\nconst bobotPrio = { LOW: 1, MEDIUM: 2, HIGH: 3 };\nconst labelPrio = (p) => `${p} (${bobotPrio[p] ?? \"-\"})`;\n\nexport default function Visualisasi() {\n  const { loading, error, stages } = useAdminVisualisasi();\n  const [n, setN] = useState(0);\n  if (loading) return <p className=\"redup\">Memuat visualisasi algoritma...</p>;\n  if (error) return <p role=\"alert\" style={{ color: \"#b42318\" }}>{error}</p>;\n  if (!stages.length) return <p className=\"redup\">Tidak ada data antrean atau simulasi.</p>;\n\n  const t = stages[n % stages.length];\n  const lama = stages[Math.max((n % stages.length) - 1, 0)];\n  const prevIdx = (id) => lama.items.findIndex((x) => x.id === id);\n\n  return (\n    <>\n      <div className=\"judul-baris\">\n        <span className=\"redup\">{t.judul}{t.rerata ? ` • rerata tunggu ${t.rerata}` : \"\"}</span>\n        <button className=\"btn primary\" onClick={() => setN((n + 1) % stages.length)}>{t.tombol}</button>\n      </div>\n\n      <div className=\"antrean-tiga\">\n        {[[\"Tinggi\", \"HIGH\"], [\"Sedang\", \"MEDIUM\"], [\"Rendah\", \"LOW\"]].map(([judul, p]) => {\n          const isi = t.items.filter((x) => x.prio === p);\n          return (\n            <section className=\"card\" key={p}>\n              <h3>Antrean {judul}</h3>\n              {isi.length ? isi.map((x) => <p key={x.id}>{x.id} • masuk {x.masuk}</p>) : <p>Antrean kosong</p>}\n            </section>\n          );\n        })}\n      </div>\n\n      <section className=\"card gulir\">\n        <h3>Binary Heap (akar dilayani lebih dulu)</h3>\n        <div className=\"heap\">\n          {t.items.slice(0, 5).map((x, i) => (\n            <div key={x.id} className={\"simpul s\" + i + (lama.items[i]?.id !== x.id ? \" pindah\" : \"\")}>\n              <b>[{i}] {x.id} • {labelPrio(x.prio)}</b>\n              <small>masuk {x.masuk} • tunggu {x.tunggu}</small>\n            </div>\n          ))}\n        </div>\n        <p>Urutan pelayanan: {t.urutan || \"-\"}</p>\n        <p className=\"redup\">Array: [{t.items.map((x) => x.id).join(\",\")}] • garis oranye = node berpindah</p>\n      </section>\n\n      <section className=\"card\">\n        <h3>Aturan Aging</h3>\n        <p>LOW → MEDIUM: 3 jam operasional</p>\n        <p>LOW → HIGH: 6 jam operasional</p>\n        <p>MEDIUM → HIGH: 3 jam operasional</p>\n        <p>HIGH tetap HIGH</p>\n        <p>Urutan: bobot lebih besar dulu, lalu waktu masuk lebih awal (FIFO)</p>\n        <p>Sumber: algoritma asli Binary Min-Heap & LinkedQueue backend</p>\n      </section>\n\n      <section className=\"card gulir\">\n        <table>\n          <thead><tr>{[\"Tiket\", \"Masuk\", \"Tunggu\", \"Prioritas awal\", \"Prioritas kini\", \"Indeks heap (sebelum → sesudah)\"].map((k) => <th key={k}>{k}</th>)}</tr></thead>\n          <tbody>\n            {t.items.map((x, idx) => (\n              <tr key={x.id}>\n                <td>{x.id}</td><td>{x.masuk}</td><td>{x.tunggu}</td>\n                <td>{labelPrio(x.init)}</td><td>{labelPrio(x.prio)}</td>\n                <td>{n ? `${prevIdx(x.id)} → ` : \"\"}{idx}</td>\n              </tr>\n            ))}\n          </tbody>\n        </table>\n      </section>\n    </>\n  );\n}",
-      "recommendation": "Periksa struktur kartu heap dan tabel pada src/pages/admin/Visualisasi.jsx."
+      "id": "officer-detail-refresh",
+      "file": "src/pages/officer/OfficerTicketDetail.jsx",
+      "component": "OfficerTicketDetail",
+      "target": "  async function runAction(",
+      "replacement": "  useLive(load, busy || acceptOpen || transferOpen || completeOpen);\n  async function runAction(",
+      "recommendation": "Cocokkan kembali kontrak OfficerTicketDetail dengan frontend dan uji build staging."
+    },
+    {
+      "id": "officer-redacted",
+      "file": "src/pages/officer/OfficerTicketDetail.jsx",
+      "component": "OfficerTicketDetail",
+      "target": "{ ticketId, onBack, onChanged }",
+      "replacement": "{ ticketId, onBack, onChanged, summary: limited }",
+      "recommendation": "Cocokkan kembali kontrak OfficerTicketDetail dengan frontend dan uji build staging."
+    },
+    {
+      "id": "redacted-load",
+      "file": "src/pages/officer/OfficerTicketDetail.jsx",
+      "component": "OfficerTicketDetail",
+      "target": "    setError(\"\");\n    try {\n      const [detail, msgs]",
+      "replacement": "    setError(\"\");\n    if (limited?.is_assigned_to_me === false) {\n      setTicket(limited);\n      setMessages([]);\n      setLoading(false);\n      return;\n    }\n    try {\n      const [detail, msgs]",
+      "recommendation": "Cocokkan kembali kontrak OfficerTicketDetail dengan frontend dan uji build staging."
+    },
+    {
+      "id": "officer-scope",
+      "file": "src/pages/officer/OfficerTicketDetail.jsx",
+      "component": "OfficerTicketDetail",
+      "target": "}, [adapter, ticketId]);",
+      "replacement": "}, [adapter, ticketId, limited]);",
+      "recommendation": "Cocokkan kembali kontrak OfficerTicketDetail dengan frontend dan uji build staging."
+    },
+    {
+      "id": "peer-list",
+      "file": "src/pages/officer/OfficerTicketDetail.jsx",
+      "component": "OfficerTicketDetail",
+      "target": "  const [transferOpen,",
+      "replacement": "  const [peers, setPeers] = useState([]);\n  const [transferOpen,",
+      "recommendation": "Cocokkan kembali kontrak OfficerTicketDetail dengan frontend dan uji build staging."
+    },
+    {
+      "id": "peer-lookup",
+      "file": "src/pages/officer/OfficerTicketDetail.jsx",
+      "component": "OfficerTicketDetail",
+      "target": "onClick={() => setTransferOpen(true)}",
+      "replacement": "onClick={async () => {\n                    try {\n                      const rows = await adapter.peers();\n                      if (!rows.length) return setError(\"Belum ada petugas aktif lain di program studi ini.\");\n                      setPeers(rows);\n                      setTargetOfficer(\"\");\n                      setTransferOpen(true);\n                    } catch (e) { setError(e.message); }\n                  }}",
+      "recommendation": "Cocokkan kembali kontrak OfficerTicketDetail dengan frontend dan uji build staging."
+    },
+    {
+      "id": "peer-info",
+      "file": "src/pages/officer/OfficerTicketDetail.jsx",
+      "component": "OfficerTicketDetail",
+      "target": "Masukkan `officer_id` petugas aktif satu program studi. Backend belum menyediakan endpoint daftar petugas khusus peran OFFICER.",
+      "replacement": "Pilih petugas aktif dalam program studi yang sama.",
+      "recommendation": "Cocokkan kembali kontrak OfficerTicketDetail dengan frontend dan uji build staging."
+    },
+    {
+      "id": "peer-choice",
+      "file": "src/pages/officer/OfficerTicketDetail.jsx",
+      "component": "OfficerTicketDetail",
+      "target": "              <input\n                id=\"tf-officer\"\n                type=\"number\"\n                min=\"1\"\n                required\n                className=\"field-input\"\n                value={targetOfficer}\n                onChange={(e) => setTargetOfficer(e.target.value)}\n              />\n",
+      "replacement": "              <select id=\"tf-officer\" required className=\"field-input\" value={targetOfficer}\n                onChange={e => setTargetOfficer(e.target.value)}>\n                <option value=\"\">Pilih petugas</option>\n                {peers.map(p => <option key={p.officer_id} value={p.officer_id}>{p.display_name} (#{p.officer_id})</option>)}\n              </select>\n",
+      "recommendation": "Cocokkan kembali kontrak OfficerTicketDetail dengan frontend dan uji build staging."
+    },
+    {
+      "id": "transfer-close",
+      "file": "src/pages/officer/OfficerTicketDetail.jsx",
+      "component": "OfficerTicketDetail",
+      "target": "      await load();\n      await onChanged?.();",
+      "replacement": "      if (transferOpen || completeOpen) {\n        setTicket(null);\n        setMessages([]);\n        onBack();\n      } else await load();\n      await onChanged?.();",
+      "recommendation": "Cocokkan kembali kontrak OfficerTicketDetail dengan frontend dan uji build staging."
+    },
+    {
+      "id": "limited-label",
+      "file": "src/pages/officer/OfficerTicketDetail.jsx",
+      "component": "OfficerTicketDetail",
+      "target": "{ticket.status === \"COMPLETED\" ? \"Hanya baca\" : \"Aktif\"}",
+      "replacement": "{ticket.is_assigned_to_me === false ? \"Ringkasan terbatas\" : \"Aktif\"}",
+      "recommendation": "Cocokkan kembali kontrak OfficerTicketDetail dengan frontend dan uji build staging."
+    },
+    {
+      "id": "owner-identity",
+      "file": "src/pages/officer/OfficerTicketDetail.jsx",
+      "component": "OfficerTicketDetail",
+      "target": "#{ticket.user_id ?? \"-\"}",
+      "replacement": "{ticket.applicant_name || \"\"} #{ticket.user_id ?? \"-\"}",
+      "recommendation": "Cocokkan kembali kontrak OfficerTicketDetail dengan frontend dan uji build staging."
+    },
+    {
+      "id": "restricted-actions",
+      "file": "src/pages/officer/OfficerTicketDetail.jsx",
+      "component": "OfficerTicketDetail",
+      "target": "{ticket.status === \"HUMAN_PROCESSING\" && (",
+      "replacement": "{ticket.status === \"HUMAN_PROCESSING\" && actions.includes(\"message\") && (",
+      "recommendation": "Cocokkan kembali kontrak OfficerTicketDetail dengan frontend dan uji build staging."
+    },
+    {
+      "id": "ApplicantTicketDetail-live",
+      "file": "src/pages/applicant/ApplicantTicketDetail.jsx",
+      "component": "ApplicantTicketDetail",
+      "target": "import { useCallback, useEffect,",
+      "replacement": "import { useLive } from \"../../_qdemic/hooks/useLive\";\nimport { useCallback, useEffect,",
+      "recommendation": "Cocokkan kembali kontrak ApplicantTicketDetail dengan frontend dan uji build staging."
+    },
+    {
+      "id": "applicant-messages",
+      "file": "src/pages/applicant/ApplicantTicketDetail.jsx",
+      "component": "ApplicantTicketDetail",
+      "target": "adapter.ticketMessages(ticketId).catch(() => [])",
+      "replacement": "adapter.ticketMessages(ticketId)",
+      "recommendation": "Cocokkan kembali kontrak ApplicantTicketDetail dengan frontend dan uji build staging."
+    },
+    {
+      "id": "applicant-detail-errors",
+      "file": "src/pages/applicant/ApplicantTicketDetail.jsx",
+      "component": "ApplicantTicketDetail",
+      "target": "      setError(err.message || \"Gagal memuat detail tiket.\");",
+      "replacement": "      if ([401,403,404].includes(err.status)) {\n        setTicket(null);\n        setMessages([]);\n      }\n      setError(err.message || \"Gagal memuat detail tiket.\");",
+      "recommendation": "Cocokkan kembali kontrak ApplicantTicketDetail dengan frontend dan uji build staging."
+    },
+    {
+      "id": "applicant-detail-refresh",
+      "file": "src/pages/applicant/ApplicantTicketDetail.jsx",
+      "component": "ApplicantTicketDetail",
+      "target": "  async function runAction(",
+      "replacement": "  useLive(load, busy || editOpen || cancelOpen || escalateOpen || reopenOpen || ratingOpen);\n  async function runAction(",
+      "recommendation": "Cocokkan kembali kontrak ApplicantTicketDetail dengan frontend dan uji build staging."
+    },
+    {
+      "id": "detail-estimate",
+      "file": "src/pages/applicant/ApplicantTicketDetail.jsx",
+      "component": "ApplicantTicketDetail",
+      "target": "ticket.estimated_wait ?? summary?.estimates?.[String(ticket.ticket_id)]",
+      "replacement": "summary?.estimates?.[String(ticket.ticket_id)] ?? ticket.estimated_wait",
+      "recommendation": "Cocokkan kembali kontrak ApplicantTicketDetail dengan frontend dan uji build staging."
+    },
+    {
+      "id": "AdminPortal-live",
+      "file": "src/pages/admin/AdminPortal.jsx",
+      "component": "AdminPortal",
+      "target": "import { useCallback, useEffect,",
+      "replacement": "import { useLive } from \"../../_qdemic/hooks/useLive\";\nimport { useCallback, useEffect,",
+      "recommendation": "Cocokkan kembali kontrak AdminPortal dengan frontend dan uji build staging."
+    },
+    {
+      "id": "admin-poll",
+      "file": "src/pages/admin/AdminPortal.jsx",
+      "component": "AdminPortal",
+      "target": "  async function runSave(fn, msg) {",
+      "replacement": "  useLive(() => loadCurrent(true), Boolean(modal || drawer || busy || ![\"admin-dashboard\",\"admin-antrean\",\"admin-agen\"].includes(route)), 8000);\n  async function runSave(fn, msg) {",
+      "recommendation": "Cocokkan kembali kontrak AdminPortal dengan frontend dan uji build staging."
+    },
+    {
+      "id": "admin-live",
+      "file": "src/pages/admin/AdminPortal.jsx",
+      "component": "AdminPortal",
+      "target": "const loadCurrent = useCallback(async () => {",
+      "replacement": "const loadCurrent = useCallback(async (silent = false) => {",
+      "recommendation": "Cocokkan kembali kontrak AdminPortal dengan frontend dan uji build staging."
+    },
+    {
+      "id": "admin-background",
+      "file": "src/pages/admin/AdminPortal.jsx",
+      "component": "AdminPortal",
+      "target": "    setLoading(true);",
+      "replacement": "    if (silent !== true) setLoading(true);",
+      "recommendation": "Cocokkan kembali kontrak AdminPortal dengan frontend dan uji build staging."
+    },
+    {
+      "id": "log-import",
+      "file": "src/pages/admin/AdminPortal.jsx",
+      "component": "AdminPortal",
+      "target": "import { useLive }",
+      "replacement": "import { allLogs } from \"../../_qdemic/services/portal\";\nimport { useLive }",
+      "recommendation": "Cocokkan kembali kontrak AdminPortal dengan frontend dan uji build staging."
+    },
+    {
+      "id": "all-log-pages",
+      "file": "src/pages/admin/AdminPortal.jsx",
+      "component": "AdminPortal",
+      "target": "        const res = await adapter.adminLogs({ from: fromDate, to: toDate });\n        setLogs(res.items || []);\n",
+      "replacement": "        setLogs(await allLogs(adapter, { from: fromDate, to: toDate }));\n",
+      "recommendation": "Cocokkan kembali kontrak AdminPortal dengan frontend dan uji build staging."
+    },
+    {
+      "id": "kb-revision",
+      "file": "src/pages/admin/AdminPortal.jsx",
+      "component": "AdminPortal",
+      "target": "adapter.updateKnowledge(modal.record.kb_id, payload)",
+      "replacement": "adapter.updateKnowledge(modal.record.kb_id, { title: payload.title, content: payload.content, answer_template: payload.answer_template ?? null })",
+      "recommendation": "Cocokkan kembali kontrak AdminPortal dengan frontend dan uji build staging."
+    },
+    {
+      "id": "kb-lock-service_id",
+      "file": "src/pages/admin/AdminPortal.jsx",
+      "component": "AdminPortal",
+      "target": "value={modal.service_id}",
+      "replacement": "disabled={modal.mode !== \"add\"} value={modal.service_id}",
+      "recommendation": "Cocokkan kembali kontrak AdminPortal dengan frontend dan uji build staging."
+    },
+    {
+      "id": "kb-lock-source_ref",
+      "file": "src/pages/admin/AdminPortal.jsx",
+      "component": "AdminPortal",
+      "target": "value={modal.source_ref}",
+      "replacement": "disabled={modal.mode !== \"add\"} value={modal.source_ref}",
+      "recommendation": "Cocokkan kembali kontrak AdminPortal dengan frontend dan uji build staging."
+    },
+    {
+      "id": "officer-count",
+      "file": "src/pages/admin/AdminPortal.jsx",
+      "component": "AdminPortal",
+      "target": "<td><strong>{u.display_name}</strong></td>",
+      "replacement": "<td><strong>{u.display_name}</strong>{isOfficerPage && <div className=\"muted\">{u.active_count} aktif • {u.completed_count} selesai</div>}</td>",
+      "recommendation": "Cocokkan kembali kontrak AdminPortal dengan frontend dan uji build staging."
+    },
+    {
+      "id": "agent-count",
+      "file": "src/pages/admin/AdminPortal.jsx",
+      "component": "AdminPortal",
+      "target": "<td>{a.enabled ? \"Ya\" : \"Tidak\"}</td>",
+      "replacement": "<td>{a.enabled ? \"Ya\" : \"Tidak\"}<div className=\"muted\">{a.active_load} aktif • {a.success_count} dijawab • {a.escalated_count} eskalasi</div></td>",
+      "recommendation": "Cocokkan kembali kontrak AdminPortal dengan frontend dan uji build staging."
+    },
+    {
+      "id": "admin-error",
+      "file": "src/pages/admin/AdminPortal.jsx",
+      "component": "AdminPortal",
+      "target": "      setError(err.message || \"Operasi gagal disimpan.\");",
+      "replacement": "      setError(err.message || \"Operasi gagal disimpan.\");\n      notify(err.message || \"Operasi gagal disimpan.\", \"error\");",
+      "recommendation": "Cocokkan kembali kontrak AdminPortal dengan frontend dan uji build staging."
+    },
+    {
+      "id": "aging-adapter",
+      "file": "src/pages/admin/VisualisasiPage.jsx",
+      "component": "VisualisasiPage",
+      "target": "const PRIO_SORT = { HIGH: 0, MEDIUM: 1, LOW: 2 };",
+      "replacement": "import { agingStages } from \"../../_qdemic/adapters/aging\";",
+      "recommendation": "Cocokkan kembali kontrak VisualisasiPage dengan frontend dan uji build staging."
+    },
+    {
+      "id": "scheduler-order",
+      "file": "src/pages/admin/VisualisasiPage.jsx",
+      "component": "VisualisasiPage",
+      "target": "  const pqRecords = [...(sim?.priority_queue?.records || [])].sort(\n    (a, b) => (PRIO_SORT[a.final_priority || a.initial_priority] ?? 9) - (PRIO_SORT[b.final_priority || b.initial_priority] ?? 9)\n  );\n",
+      "replacement": "  const pqRecords = sim?.priority_queue?.records || [];\n",
+      "recommendation": "Cocokkan kembali kontrak VisualisasiPage dengan frontend dan uji build staging."
+    },
+    {
+      "id": "queue-projections",
+      "file": "src/pages/admin/VisualisasiPage.jsx",
+      "component": "VisualisasiPage",
+      "target": "  const stages = activeQueue.length\n    ? [\n        {\n          label: \"Antrean Aktif Database (Binary Min-Heap)\",\n          button: \"↺ Muat ulang\",\n          order: activeQueue.map((t) => t.ticket_number).join(\" → \"),\n          items: activeQueue.map((t) => ({\n            id: t.ticket_number,\n            masuk: formatTimeWib(t.queue_entered_at),\n            tunggu: t.estimated_wait != null ? `${t.estimated_wait} mnt` : \"-\",\n            init: t.initial_priority,\n            curr: t.current_priority,\n          })),\n          trace: (queue?.aging_events || []).map((e) => JSON.stringify(e)),\n        },\n      ]\n    : [\n",
+      "replacement": "  const stages = activeQueue.length\n    ? agingStages(queue)\n    : [\n",
+      "recommendation": "Cocokkan kembali kontrak VisualisasiPage dengan frontend dan uji build staging."
+    },
+    {
+      "id": "reload-stages",
+      "file": "src/pages/admin/VisualisasiPage.jsx",
+      "component": "VisualisasiPage",
+      "target": "stages.length === 1 ? load() : setStageIdx((n) => (n + 1) % stages.length)",
+      "replacement": "stageIdx + 1 >= stages.length ? (setStageIdx(0), load()) : setStageIdx(stageIdx + 1)",
+      "recommendation": "Cocokkan kembali kontrak VisualisasiPage dengan frontend dan uji build staging."
+    },
+    {
+      "id": "true-heap",
+      "file": "src/pages/admin/VisualisasiPage.jsx",
+      "component": "VisualisasiPage",
+      "target": "const heapNodes = current.items.slice(0, 7);",
+      "replacement": "const heapNodes = (current.heap || current.items).slice(0, 7);",
+      "recommendation": "Cocokkan kembali kontrak VisualisasiPage dengan frontend dan uji build staging."
+    },
+    {
+      "id": "heap-title",
+      "file": "src/pages/admin/VisualisasiPage.jsx",
+      "component": "VisualisasiPage",
+      "target": "Binary Heap (akar dilayani lebih dulu)",
+      "replacement": "{current.heap ? \"Binary Heap (akar dilayani lebih dulu)\" : \"Urutan hasil simulasi\"}",
+      "recommendation": "Cocokkan kembali kontrak VisualisasiPage dengan frontend dan uji build staging."
+    },
+    {
+      "id": "heap-array",
+      "file": "src/pages/admin/VisualisasiPage.jsx",
+      "component": "VisualisasiPage",
+      "target": "Array: [{current.items.map",
+      "replacement": "Array: [{(current.heap || current.items).map",
+      "recommendation": "Cocokkan kembali kontrak VisualisasiPage dengan frontend dan uji build staging."
+    },
+    {
+      "id": "offline-font",
+      "file": "src/index.css",
+      "component": "index",
+      "target": "@import url(\"https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap\");",
+      "replacement": "/* Offline: gunakan fallback font lokal dari frontend. */",
+      "recommendation": "Cocokkan kembali kontrak index dengan frontend dan uji build staging."
+    },
+    {
+      "id": "officer-download",
+      "file": "src/pages/officer/OfficerTicketDetail.jsx",
+      "component": "OfficerTicketDetail",
+      "target": "href={adapter.attachmentUrl(a.attachment_id)} target=\"_blank\" rel=\"noreferrer\"",
+      "replacement": "href={adapter.attachmentUrl(a.attachment_id)} download",
+      "recommendation": "Cocokkan kembali kontrak OfficerTicketDetail dengan frontend dan uji build staging."
+    },
+    {
+      "id": "officer-attachment",
+      "file": "src/pages/officer/OfficerTicketDetail.jsx",
+      "component": "OfficerTicketDetail",
+      "target": "{a.filename}",
+      "replacement": "{a.filename || (\"Lampiran #\" + a.attachment_id + \" (\" + a.mime_type + \")\")}",
+      "recommendation": "Cocokkan kembali kontrak OfficerTicketDetail dengan frontend dan uji build staging."
+    },
+    {
+      "id": "applicant-download",
+      "file": "src/pages/applicant/ApplicantTicketDetail.jsx",
+      "component": "ApplicantTicketDetail",
+      "target": "href={adapter.attachmentUrl(a.attachment_id)} target=\"_blank\" rel=\"noreferrer\"",
+      "replacement": "href={adapter.attachmentUrl(a.attachment_id)} download",
+      "recommendation": "Cocokkan kembali kontrak ApplicantTicketDetail dengan frontend dan uji build staging."
+    },
+    {
+      "id": "applicant-attachment",
+      "file": "src/pages/applicant/ApplicantTicketDetail.jsx",
+      "component": "ApplicantTicketDetail",
+      "target": "{a.filename}",
+      "replacement": "{a.filename || (\"Lampiran #\" + a.attachment_id + \" (\" + a.mime_type + \")\")}",
+      "recommendation": "Cocokkan kembali kontrak ApplicantTicketDetail dengan frontend dan uji build staging."
+    },
+    {
+      "id": "multi-select",
+      "file": "src/pages/applicant/SubmissionPage.jsx",
+      "component": "SubmissionPage",
+      "target": "{f.type === \"select\" ? (\n                  <select\n                    id={fid}\n                    className={`field-input ${fieldErrors[f.key] ? \"invalid\" : \"\"}`}\n                    value={val}\n                    onChange={(e) => setFormValues((p) => ({ ...p, [f.key]: e.target.value }))}\n                  >\n                    <option value=\"\">Pilih {f.label}</option>\n                    {(f.options || []).map((opt) => <option key={opt} value={opt}>{opt}</option>)}\n                  </select>\n",
+      "replacement": "{[\"select\",\"multiselect\"].includes(f.type) ? (\n                  <select\n                    id={fid}\n                    className={`field-input ${fieldErrors[f.key] ? \"invalid\" : \"\"}`}\n                    multiple={f.type === \"multiselect\"}\n                    value={f.type === \"multiselect\" ? (val || []) : val}\n                    onChange={(e) => setFormValues((p) => ({ ...p, [f.key]: f.type === \"multiselect\" ? Array.from(e.target.selectedOptions, x => x.value) : e.target.value }))}\n                  >\n                    {f.type !== \"multiselect\" && <option value=\"\">Pilih {f.label}</option>}\n                    {(f.options || []).map((opt) => <option key={opt} value={opt}>{opt}</option>)}\n                  </select>\n",
+      "recommendation": "Cocokkan kembali kontrak SubmissionPage dengan frontend dan uji build staging."
+    },
+    {
+      "id": "file-label",
+      "file": "src/pages/applicant/SubmissionPage.jsx",
+      "component": "SubmissionPage",
+      "target": "Lampiran (opsional)",
+      "replacement": "Lampiran {selected?.form_schema?.some(f => f.type === \"file\" && f.required) ? \"(wajib)\" : \"(opsional)\"}",
+      "recommendation": "Cocokkan kembali kontrak SubmissionPage dengan frontend dan uji build staging."
+    },
+    {
+      "id": "file-validation",
+      "file": "src/pages/applicant/SubmissionPage.jsx",
+      "component": "SubmissionPage",
+      "target": "if (field.required && files.length === 0) {\n          errs[field.key] =",
+      "replacement": "if (field.required && files.length === 0) {\n          errs.files =",
+      "recommendation": "Cocokkan kembali kontrak SubmissionPage dengan frontend dan uji build staging."
+    },
+    {
+      "id": "file-errors",
+      "file": "src/pages/applicant/SubmissionPage.jsx",
+      "component": "SubmissionPage",
+      "target": "<label htmlFor=\"sub-file\">",
+      "replacement": "{fieldErrors.files && <div className=\"field-error\">{fieldErrors.files}</div>}\n          <label htmlFor=\"sub-file\">",
+      "recommendation": "Cocokkan kembali kontrak SubmissionPage dengan frontend dan uji build staging."
+    },
+    {
+      "id": "services-open",
+      "file": "src/pages/admin/AdminPortal.jsx",
+      "component": "AdminPortal",
+      "target": "<label>Jenis layanan terdaftar (hanya tampilan ringkasan)</label>",
+      "replacement": "<label>Jenis layanan terdaftar</label>\n                <button type=\"button\" className=\"link-btn\"\n                  onClick={() => openService(modal.record.category_id)}>+ Tambah layanan</button>",
+      "recommendation": "Cocokkan kembali kontrak AdminPortal dengan frontend dan uji build staging."
+    },
+    {
+      "id": "services-edit",
+      "file": "src/pages/admin/AdminPortal.jsx",
+      "component": "AdminPortal",
+      "target": "<span>{s.name}</span>",
+      "replacement": "<span>{s.name}</span>\n                      <button type=\"button\" className=\"link-btn\" onClick={() => openService(s.category_id, s)}>Ubah layanan</button>",
+      "recommendation": "Cocokkan kembali kontrak AdminPortal dengan frontend dan uji build staging."
+    },
+    {
+      "id": "service-fields",
+      "file": "src/pages/admin/AdminPortal.jsx",
+      "component": "AdminPortal",
+      "target": "  async function runSave(fn, msg) {",
+      "replacement": "  function openService(category_id, item = {}) {\n    setModal({ kind: \"service\", category_id, id: item.service_id,\n      name: item.name || \"\", role_code: item.role_code || \"STUDENT\",\n      default_priority: item.default_priority || \"LOW\", spm_minutes: item.spm_minutes || 10,\n      difficulty: item.difficulty || \"\", success_criteria: item.success_criteria || \"\",\n      schema: JSON.stringify(item.form_schema || [], null, 2), requires_officer: !!item.requires_officer,\n      is_active: item.is_active ?? true });\n  }\n\n  async function runSave(fn, msg) {",
+      "recommendation": "Cocokkan kembali kontrak AdminPortal dengan frontend dan uji build staging."
+    },
+    {
+      "id": "service-save",
+      "file": "src/pages/admin/AdminPortal.jsx",
+      "component": "AdminPortal",
+      "target": "      {modal?.kind === \"category-form\" && (",
+      "replacement": "      {modal?.kind === \"service\" && (\n        <Modal title={modal.id ? \"Ubah layanan\" : \"Tambah layanan\"} onClose={() => setModal(null)}>\n          <form className=\"form-stack\" onSubmit={e => {\n            e.preventDefault();\n            runSave(() => {\n              const { id, schema, kind, ...payload } = modal;\n              if (kind !== \"service\") throw new Error(\"Formulir layanan sudah ditutup.\");\n              try { payload.form_schema = JSON.parse(schema); }\n              catch { throw new Error(\"Skema formulir harus berupa JSON yang valid.\"); }\n              payload.spm_minutes = Number(payload.spm_minutes);\n              return id ? adapter.updateService(id, payload) : adapter.createService(payload);\n            }, \"Layanan disimpan.\");\n          }}>\n            {Object.entries({name:\"Nama layanan\", difficulty:\"Kesulitan\", success_criteria:\"Indikator keberhasilan\", spm_minutes:\"SPM (menit)\"}).map(([key,label]) =>\n              <label key={key}>{label}\n                <input required className=\"field-input\" type={key === \"spm_minutes\" ? \"number\" : \"text\"} min=\"1\"\n                  value={modal[key]} onChange={e => setModal({...modal,[key]:e.target.value})}/>\n              </label>)}\n            <label>Peran\n              <select className=\"field-input\" value={modal.role_code} onChange={e => setModal({...modal,role_code:e.target.value})}>\n                <option value=\"STUDENT\">Mahasiswa</option><option value=\"LECTURER\">Dosen</option>\n              </select>\n            </label>\n            <label>Prioritas\n              <select className=\"field-input\" value={modal.default_priority} onChange={e => setModal({...modal,default_priority:e.target.value})}>\n                {Object.entries(PRIORITY_LABELS).map(([key,label]) => <option key={key} value={key}>{label}</option>)}\n              </select>\n            </label>\n            <label>Skema formulir (JSON)\n              <textarea required className=\"field-input\" value={modal.schema} onChange={e => setModal({...modal,schema:e.target.value})}/>\n            </label>\n            <div className=\"radio-row\">\n              <label><input type=\"checkbox\" checked={modal.requires_officer} onChange={e => setModal({...modal,requires_officer:e.target.checked})}/> Perlu petugas</label>\n              <label><input type=\"checkbox\" checked={modal.is_active} onChange={e => setModal({...modal,is_active:e.target.checked})}/> Aktif</label>\n            </div>\n            <div className=\"modal-actions\">\n              <button type=\"button\" className=\"btn outline\" onClick={() => setModal(null)}>Batal</button>\n              <button type=\"submit\" className=\"btn primary\" disabled={busy}>Simpan layanan</button>\n            </div>\n          </form>\n        </Modal>\n      )}\n\n      {modal?.kind === \"category-form\" && (",
+      "recommendation": "Cocokkan kembali kontrak AdminPortal dengan frontend dan uji build staging."
+    },
+    {
+      "id": "dashboard-counter",
+      "file": "src/pages/applicant/ApplicantPortal.jsx",
+      "component": "ApplicantPortal",
+      "target": "user?.active_count ?? activeTickets.length",
+      "replacement": "activeTickets.length",
+      "recommendation": "Cocokkan kembali kontrak ApplicantPortal dengan frontend dan uji build staging."
+    },
+    {
+      "id": "cross-tab-check",
+      "file": "src/contracts/PortalContext.jsx",
+      "component": "PortalContext",
+      "target": "if (!document.hidden) adapter.me().catch(() => {});",
+      "replacement": "if (!document.hidden) adapter.me().then(next => {\n        if (next.user_id !== user.user_id || next.role_code !== user.role_code) window.location.reload();\n      }).catch(() => {});",
+      "recommendation": "Cocokkan kembali kontrak PortalContext dengan frontend dan uji build staging."
+    },
+    {
+      "id": "visible-sim-error",
+      "file": "src/pages/admin/VisualisasiPage.jsx",
+      "component": "VisualisasiPage",
+      "target": "adapter.adminSimulate({ max_concurrency: 3, enable_aging: true }).catch(() => null)",
+      "replacement": "adapter.adminSimulate({ max_concurrency: 3, enable_aging: true })",
+      "recommendation": "Cocokkan kembali kontrak VisualisasiPage dengan frontend dan uji build staging."
+    },
+    {
+      "id": "admin-filter-reset",
+      "file": "src/pages/admin/AdminPortal.jsx",
+      "component": "AdminPortal",
+      "target": "  const loadCurrent = useCallback",
+      "replacement": "  useEffect(() => {\n    setSearch(\"\");\n    setDrawer(null);\n    setModal(null);\n  }, [route]);\n\n  const loadCurrent = useCallback",
+      "recommendation": "Cocokkan kembali kontrak AdminPortal dengan frontend dan uji build staging."
     }
   ]
 }

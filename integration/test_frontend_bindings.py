@@ -49,7 +49,7 @@ def test_check_status_and_propagation_on_temp_frontend(tmp_path):
         css_file.read_text(encoding="utf-8") + "\n.qdemic-marker-css { border-color: #123456; }\n",
         encoding="utf-8",
     )
-    auth_file = src / "src" / "pages" / "Auth.jsx"
+    auth_file = src / "src" / "pages" / "auth" / "AuthPage.jsx"
     auth_file.write_text(
         auth_file.read_text(encoding="utf-8").replace(
             "Queue and Digital Management for Education and Campus",
@@ -57,7 +57,7 @@ def test_check_status_and_propagation_on_temp_frontend(tmp_path):
         ),
         encoding="utf-8",
     )
-    sidebar_file = src / "src" / "components" / "navigation" / "Sidebar.jsx"
+    sidebar_file = src / "src" / "components" / "navigation" / "AppShell.jsx"
     sidebar_file.write_text(
         sidebar_file.read_text(encoding="utf-8").replace(
             "</aside>",
@@ -71,8 +71,8 @@ def test_check_status_and_propagation_on_temp_frontend(tmp_path):
     status = build_ui.check_status(source=src, out=out)
     assert status["needs_rebuild"] is True
     assert "frontend/src/index.css" in status["changed_files"]
-    assert "frontend/src/pages/Auth.jsx" in status["changed_files"]
-    assert "frontend/src/components/navigation/Sidebar.jsx" in status["changed_files"]
+    assert "frontend/src/pages/auth/AuthPage.jsx" in status["changed_files"]
+    assert "frontend/src/components/navigation/AppShell.jsx" in status["changed_files"]
     assert "frontend/public/qdemic-icon.png" in status["changed_files"]
 
     build_ui.build(source=src, out=out)
@@ -93,10 +93,10 @@ def test_broken_binding_reports_details_and_preserves_valid_site(tmp_path):
     marker_html = "<!doctype html><title>BUILD-VALID-LAMA</title>"
     (out / "index.html").write_text(marker_html, encoding="utf-8")
 
-    auth = src / "src" / "pages" / "Auth.jsx"
+    auth = src / "src" / "pages" / "auth" / "AuthPage.jsx"
     auth.write_text(
         auth.read_text(encoding="utf-8").replace(
-            "function masuk(e)",
+            "function handleSubmit(e)",
             "function submitBerubah(e)",
         ),
         encoding="utf-8",
@@ -106,7 +106,7 @@ def test_broken_binding_reports_details_and_preserves_valid_site(tmp_path):
         build_ui.build(source=src, out=out)
 
     msg = str(exc_info.value)
-    assert "src/pages/Auth.jsx" in msg
+    assert "src/pages/auth/AuthPage.jsx" in msg
     assert "Auth" in msg
     assert "auth-submit-handler" in msg
     assert "Rekomendasi:" in msg
@@ -117,15 +117,15 @@ def test_broken_binding_reports_details_and_preserves_valid_site(tmp_path):
 
 def test_duplicate_anchor_is_rejected(tmp_path):
     src = _copy_frontend(tmp_path / "fe")
-    navbar = src / "src" / "components" / "navigation" / "Navbar.jsx"
+    navbar = src / "src" / "components" / "navigation" / "AppShell.jsx"
     content = navbar.read_text(encoding="utf-8")
-    navbar.write_text(content + "\n// import { pindah } from \"../../App\";\n", encoding="utf-8")
+    navbar.write_text(content + "\n// import { Icons } from \"../ui/Icons\";\n", encoding="utf-8")
 
     with pytest.raises(BindingError) as exc_info:
         apply_bindings(src)
 
     assert exc_info.value.failures[0]["count"] == 2
-    assert exc_info.value.failures[0]["binding_id"] == "navbar-import"
+    assert exc_info.value.failures[0]["binding_id"] == "shell-import"
 
 
 def test_admin_adapter_has_no_hardcoded_password():
@@ -137,9 +137,9 @@ def test_admin_adapter_has_no_hardcoded_password():
 def test_visualisasi_binding_keeps_high_weight_3_and_low_weight_1(tmp_path):
     staging = _copy_frontend(tmp_path / "staging")
     apply_bindings(staging)
-    vis = (staging / "src" / "pages" / "admin" / "Visualisasi.jsx").read_text(encoding="utf-8")
-    assert "LOW: 1, MEDIUM: 2, HIGH: 3" in vis
-    assert "PRIORITY_RANK" not in vis
+    vis = (staging / "src" / "utils" / "format.js").read_text(encoding="utf-8")
+    assert "LOW: 1, MEDIUM: 2, HIGH: 3" in " ".join(vis.split())
+    assert "PRIORITY_RANK" not in " ".join(vis.split())
 
 
 def test_live_backend_contracts_used_by_bindings(tmp_path, monkeypatch):

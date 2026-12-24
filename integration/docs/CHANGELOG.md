@@ -1,3 +1,5 @@
+> **Arsip versi sebelumnya.** Untuk build empat peran, gunakan [panduan saat ini](../README.md) dan [hasil pengujian terbaru](VERIFIKASI.md).
+
 # Changelog Lapisan Integrasi
 
 ## 24 Desember 2026 — Incremental Update Baseline `bba86ea`

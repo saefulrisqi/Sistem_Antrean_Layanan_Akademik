@@ -1,3 +1,5 @@
+> **Arsip versi sebelumnya.** Untuk build empat peran, gunakan [panduan saat ini](../README.md) dan [hasil pengujian terbaru](VERIFIKASI.md).
+
 # Laporan Audit Independen QDEMIC · Commit `c23994b`
 
 Tanggal audit: 24 Desember 2026 (WIB)  
