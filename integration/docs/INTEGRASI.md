@@ -22,7 +22,7 @@ React (integration/site: Portal Mahasiswa + Portal Admin)
 - `queue_bridge.py`: menjembatani snapshot DB ke struktur data manual Anggota 4 (`LinkedQueue`, `BinaryMinHeap`, `PriorityQueue`, `AgingManager` 180 menit operasional, `OperatingCalendar`, `MovingAverageTracker`, `WaitTimeEstimator`, `MultiServerScheduler`, `OfficerAssigner`, `compare_fifo_and_priority`).
 - `catalog.py`: mengimpor 4 kategori dan 16 layanan Anggota 6 ke SQLite serta membatasi jawaban otomatis hanya pada topik panduan yang terverifikasi (`101`, `106`, `108`, `109`, `203`, `205`), sisanya dieskalasi ke petugas.
 - `responder.py`: memeriksa environment live sebelum mengizinkan pemilihan urutan `SYARAT`/`PANDUAN` lewat 9Router tanpa pernah mengirim PII.
-- `web/main.jsx`, `Submission.jsx`, `Ticket.jsx`, `AdminPortal.jsx`, `api.js`, `portal.css`: antarmuka Mahasiswa sesuai `design (png)/halaman mahasiswa/` serta antarmuka Administrator sesuai tata letak `frontend/src/pages/admin/` yang sepenuhnya terhubung ke `/api/v1/admin/*` (tanpa `data.json` statis).
+- `web/main.jsx`, `Submission.jsx`, `Ticket.jsx`, `AdminPortal.jsx`, `api.js`, `portal.css`: catatan historis antarmuka Mahasiswa sesuai `desain(png)/mahasiswa/` (sebelumnya `design (png)/halaman mahasiswa/`) serta antarmuka Administrator sesuai tata letak `frontend/src/pages/admin/` yang sepenuhnya terhubung ke `/api/v1/admin/*` (tanpa `data.json` statis).
 - `build_ui.py`: membangun bundle produksi ke `integration/site/` memakai direktori staging sementara sehingga `frontend/` tetap utuh.
 - `run.py` & `START.bat`: launcher Windows 11 dengan bootstrap venv di `%USERPROFILE%\.qdemic\runtime-...`.
 - `verify.py`, `originals.json`, `originals_81f5024.json`: pemeriksaan integritas SHA-256 seluruh 152 berkas asli repo.

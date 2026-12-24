@@ -22,7 +22,7 @@ Pengujian membandingkan build **`frontend/` mentah tanpa modifikasi** (`http://1
 | Admin Dashboard | Identik sidebar 13 menu, KPI, badge agen, `<meter>`, tabel | Data contoh (`128/18/24/86`, `2 dari 7 tersedia`) diganti data DB aktual (`Total tiket 1`, `7 dari 7 tersedia`, distribusi `Sedang 1`, tabel `Belum ada tiket menunggu.` karena `B001` sudah berstatus `AI_RESPONDED`) |
 | Visualisasi Algoritma | Identik `antrean-tiga`, `heap`, `Aturan Aging`, tabel | Menggunakan hasil `/api/v1/admin/simulations` (`A001–A002 HIGH (3)`, `B001–B002 MEDIUM (2)`, `C001–C004 LOW (1)`, rerata tunggu `5 menit`). Urutan pelayanan `C001 → C002 → B001 → A001 → ...` berasal langsung dari algoritma `simulation.py` karena `C001` datang lebih awal (09:00) saat agen kosong sebelum `A001` (09:04) |
 
-## Perbedaan Bawaan pada `frontend/` Asli & `design (png)/` (Tidak Diubah Sesuai Aturan)
+## Perbedaan Bawaan pada `frontend/` Asli & `desain(png)/` (Tidak Diubah Sesuai Aturan)
 
 1. **`frontend/src/index.css:73` — Landing page mobile (`390×844` dan `375×667`)**:
    Aturan `@media (max-width: 760px) { .auth-logo, .auth-teks { display: none; } }` menyembunyikan logo dan judul pada **build mentah maupun build integrasi**, sehingga halaman awal mobile hanya menampilkan latar biru tua dan tombol `LOGIN`. Perbaikan diserahkan ke Anggota 2.
@@ -30,7 +30,7 @@ Pengujian membandingkan build **`frontend/` mentah tanpa modifikasi** (`http://1
    Pada mode `.is-login`, kotak putih `.auth-logo` sedikit menimpa bagian atas teks `<h1>QDEMIC</h1>` pada **build mentah maupun build integrasi**.
 3. **Overlay modal pada form tinggi (`BuatPengajuan` setelah field dinamis tampil)**:
    Kelas `.latar { position: fixed; inset: 0; }` bekerja penuh pada viewport browser; pada screenshot `full_page=True` Playwright, tinggi overlay terbatas pada viewport (`768px`) sementara halaman memanjang ke bawah.
-4. **Perbedaan `frontend/` terhadap `design (png)/halaman mahasiswa/`**:
+4. **Perbedaan `frontend/` terhadap `desain(png)/mahasiswa/`**:
    - `Sidebar.jsx` belum mencantumkan menu `Antrean` dan `Profil` (ada pada PNG mahasiswa).
    - Placeholder kolom `Deskripsikan Permasalahan*` di `BuatPengajuan.jsx` bertuliskan `Masukkan Judul Pengajuan` (bawaan file asli).
    - `Auth.jsx` memakai label `Email / NIM` sementara backend menerima `login_id` (`MHS001`, `ADM001`, dll.).
