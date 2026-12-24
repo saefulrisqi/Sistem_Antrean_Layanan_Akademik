@@ -4,9 +4,24 @@ import { pindah } from "../App";
 export default function Auth({ login }) {
   const [lihat, setLihat] = useState(false);
 
+  const [salah, setSalah] = useState({});
+  const [terkirim, setTerkirim] = useState(false);
+
   function masuk(e) {
     e.preventDefault();
-    pindah(e.target.email.value.startsWith("admin") ? "admin" : "dashboard");
+    const email = e.target.email.value.trim().toLowerCase();
+    const sandi = e.target.sandi.value;
+    const err = {};
+    if (!/^(\d{8,}|[^@\s]+@[^@\s]+\.[a-z]+)$/.test(email)) err.email = "Masukkan email atau NIM yang valid.";
+    if (!sandi) err.sandi = "Kata sandi wajib diisi.";
+    else if (!err.email && email.includes("@") && !email.endsWith("uinsgd.ac.id")) err.umum = "Email/NIM atau kata sandi salah. Coba lagi.";
+    setSalah(err);
+    if (Object.keys(err).length) return;
+    if (email.startsWith("admin")) return pindah("admin");
+    if (email.startsWith("petugas")) return pindah("petugas");
+    const dosen = email.endsWith("@uinsgd.ac.id");
+    sessionStorage.setItem("peran", dosen ? "DOSEN" : "MAHASISWA");
+    pindah("dashboard");
   }
 
   return (
@@ -28,23 +43,27 @@ export default function Auth({ login }) {
       </div>
 
       <section className="auth-panel" inert={!login}>
-        <form onSubmit={masuk}>
+        <form onSubmit={masuk} noValidate>
           <h2>Halo, Selamat Datang!</h2>
           <h3>Masuk ke akun akademik Anda</h3>
-          <label htmlFor="email">Email / NIM</label>
-          <input id="email" name="email" placeholder="nama@student.uinsgd.ac.id" />
+          {salah.umum && <p className="galat" role="alert">{salah.umum}</p>}
+          <label htmlFor="email">Email / NIM/NIP</label>
+          <input id="email" name="email" placeholder="Masukkan email atau NIM" />
+          {salah.email && <p className="galat">{salah.email}</p>}
           <label htmlFor="sandi">Kata sandi</label>
           <div className="sandi">
-            <input id="sandi" type={lihat ? "text" : "password"} placeholder="••••••••" />
+            <input id="sandi" name="sandi" type={lihat ? "text" : "password"} placeholder="Masukkan kata sandi" />
             <button type="button" onClick={() => setLihat(!lihat)}>
               {lihat ? "Sembunyikan" : "Tampilkan"}
             </button>
           </div>
+          {salah.sandi && <p className="galat">{salah.sandi}</p>}
           <div className="opsi">
             <label><input type="checkbox" /> Ingat saya</label>
-            <a href="#login">Lupa kata sandi?</a>
+            <a href="#login" onClick={() => setTerkirim(true)}>Lupa kata sandi?</a>
           </div>
           <button className="btn primary">Masuk</button>
+          {terkirim && <p role="status">Periksa email Anda. Jika email terdaftar, tautan untuk mengatur ulang kata sandi akan dikirim.</p>}
         </form>
       </section>
     </main>

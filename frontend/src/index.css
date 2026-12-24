@@ -136,3 +136,4 @@ th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--line); 
 .popup.kiri .radio input { width: auto; }
 .layanan { display: flex; gap: 10px; align-items: center; }
 .aksi-popup { display: flex; gap: 10px; flex-wrap: wrap; }
+.galat { color: #b42318; margin: 0; font-size: 12px; }

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { pindah } from "../../App";
 
-export default function Navbar({ judul, peran = "MAHASISWA" }) {
+export default function Navbar({ judul, peran = sessionStorage.getItem("peran") || "MAHASISWA" }) {
   const [buka, setBuka] = useState(false);
   const [keluar, setKeluar] = useState(false);
 
@@ -9,7 +9,7 @@ export default function Navbar({ judul, peran = "MAHASISWA" }) {
     <header className="navbar">
       <strong>{judul}</strong>
       <div className="user">
-        {peran === "MAHASISWA" && (
+        {peran !== "ADMIN" && (
           <button aria-label="Notifikasi" onClick={() => pindah("notifikasi")}>🔔</button>
         )}
         <button aria-expanded={buka} onClick={() => setBuka(!buka)}>

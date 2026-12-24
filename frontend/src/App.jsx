@@ -4,6 +4,8 @@ import Auth from "./pages/Auth";
 import BuatPengajuan from "./pages/BuatPengajuan";
 import Riwayat from "./pages/Riwayat";
 import Notifikasi from "./pages/Notifikasi";
+import DashboardDosen from "./pages/DashboardDosen";
+import ProfilDosen from "./pages/ProfilDosen";
 import Dashboard from "./pages/Dashboard";
 import DetailTiket from "./pages/DetailTiket";
 import MainLayout from "./components/navigation/MainLayout";
@@ -36,11 +38,14 @@ export default function App() {
   if (halaman === "notifikasi") {
     return <MainLayout judul="Notifikasi" aktif="notifikasi"><Notifikasi /></MainLayout>;
   }
+  if (halaman === "profil-dosen") {
+    return <MainLayout judul="Profil Dosen" aktif="profil-dosen"><ProfilDosen /></MainLayout>;
+  }
   if (halaman === "tiket") {
     return <MainLayout judul="Tiket Saya" aktif="tiket"><DetailTiket /></MainLayout>;
   }
   if (halaman === "dashboard") {
-    return <MainLayout judul="Dashboard" aktif="dashboard"><Dashboard /></MainLayout>;
+    return <MainLayout judul="Dashboard" aktif="dashboard">{sessionStorage.getItem("peran") === "DOSEN" ? <DashboardDosen /> : <Dashboard />}</MainLayout>;
   }
   return <MainLayout judul="QDEMIC"><p>Halaman ini belum dibuat.</p></MainLayout>;
 }
