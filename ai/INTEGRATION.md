@@ -88,8 +88,14 @@ result = service.process_request(
 
 Output `kind`: `ANSWER`, `TEMPLATE`, atau `ESCALATE`.
 
-Config diambil dari environment (lihat `config.py`):
-`AI_MODE=demo|9router`, `AI_PROVIDER=demo|9router`, `ROUTER_API_KEY`,
+Config diambil dari environment / file `ai/.env` (lihat `config.py`).
+
+Gemini:
+`AI_MODE=gemini`, `AI_PROVIDER=gemini`, `GEMINI_API_KEY`, `GEMINI_MODEL`,
+`AI_TIMEOUT_SECONDS`.
+
+9Router:
+`AI_MODE=9router`, `AI_PROVIDER=9router`, `ROUTER_API_KEY`,
 `ROUTER_API_URL`, `ROUTER_MODEL`, `AI_TIMEOUT_SECONDS`.
 
 ## Testing
