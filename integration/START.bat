@@ -3,6 +3,10 @@ setlocal
 cd /d "%~dp0"
 set PYTHONDONTWRITEBYTECODE=1
 set PYTHONUTF8=1
+if not defined DEMO_PASSWORD (
+  set "DEMO_PASSWORD=12345678"
+  echo Database baru memakai akun demo: MHS001, DSN001, PTG001, ADM001 ^| Sandi: 12345678
+)
 py -3.12 -V >nul 2>&1
 if not errorlevel 1 (
   py -3.12 -B "run.py" %*
