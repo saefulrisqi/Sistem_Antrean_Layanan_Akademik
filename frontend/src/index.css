@@ -115,3 +115,15 @@ th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--line); 
 .biru { background: var(--soft); color: var(--blue); }
 .grafik { display: grid; grid-template-columns: 100px 1fr; align-items: center; }
 .grafik meter { width: 100%; }
+
+/* Visualisasi */
+.antrean-tiga { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+.heap { display: grid; grid-template-columns: repeat(4, minmax(140px, 1fr)); gap: 16px 8px; margin: 12px 0; }
+.simpul { grid-column: span 1; border: 2px solid var(--line); border-radius: 8px; padding: 8px; text-align: center; }
+.simpul small { display: block; }
+.simpul.pindah { border-color: #f79009; }
+.s0 { grid-area: 1 / 2 / 2 / 4; justify-self: center; }
+.s1 { grid-area: 2 / 1 / 3 / 3; justify-self: center; }
+.s2 { grid-area: 2 / 3 / 3 / 5; justify-self: center; }
+.s3 { grid-area: 3 / 1; }
+.s4 { grid-area: 3 / 2; }

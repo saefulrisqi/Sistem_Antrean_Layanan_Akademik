@@ -1,8 +1,9 @@
 import { useState } from "react";
 import data from "./data.json";
+import Visualisasi from "./Visualisasi";
 import Navbar from "../../components/navigation/Navbar";
 
-const menu = [["dashboard", "Dashboard"], ...Object.entries(data).map(([id, d]) => [id, d.judul])];
+const menu = [["dashboard", "Dashboard"], ...Object.entries(data).map(([id, d]) => [id, d.judul]), ["visualisasi", "Visualisasi Algoritma"]];
 
 function Ringkasan() {
   const stat = [["Total tiket", 128], ["Diproses", 18], ["Tiket menunggu", 24], ["Tiket selesai", 86]];
@@ -39,15 +40,18 @@ function Ringkasan() {
 }
 
 function Tabel({ id }) {
-  const { judul, kolom, baris } = data[id];
+  const { judul, kolom, baris, catatan } = data[id];
+  const [info, setInfo] = useState("");
   const [isi, setIsi] = useState(baris);
   const [cari, setCari] = useState("");
   const [modal, setModal] = useState(null);
-  const aksi = kolom.length - 1;
+  const aksi = id === "prioritas" ? -1 : kolom.length - 1;
+  const jumlahIsian = aksi < 0 ? kolom.length : aksi;
   const bisaTambah = ["pengguna", "petugas", "kategori", "knowledge"].includes(id);
   const status = kolom.indexOf("Status");
 
   function klik(a, n) {
+    if (a === "PDF" || a === "Excel") return setInfo("Ekspor " + a + " menunggu sambungan backend.");
     setModal({ jenis: a, n, nilai: [...isi[n]] });
   }
 
@@ -97,11 +101,13 @@ function Tabel({ id }) {
           </tbody>
         </table>
       </section>
+      {catatan.map((c) => c !== "Cari…" && <p className="redup" key={c}>{c}</p>)}
+      {info && <p role="status">{info}</p>}
       {modal && (
         <div className="latar">
           <form className="popup" onSubmit={simpan}>
             <h2>{modal.jenis} {judul}{form || modal.jenis === "Detail" ? "" : "?"}</h2>
-            {kolom.slice(0, aksi).map((k, i) =>
+            {kolom.slice(0, jumlahIsian).map((k, i) =>
               form ? (
                 <input key={k} required aria-label={k} placeholder={k} value={modal.nilai[i]}
                   onChange={(e) => setModal({ ...modal, nilai: modal.nilai.map((v, j) => (j === i ? e.target.value : v)) })} />
@@ -121,7 +127,7 @@ function Tabel({ id }) {
 }
 
 export default function Admin({ bagian }) {
-  const id = data[bagian] ? bagian : "dashboard";
+  const id = data[bagian] || bagian === "visualisasi" ? bagian : "dashboard";
   return (
     <div className="layout">
       <aside className="sidebar">
@@ -131,8 +137,8 @@ export default function Admin({ bagian }) {
         </nav>
       </aside>
       <div className="kanan">
-        <Navbar judul={id === "dashboard" ? "Dashboard Admin" : data[id].judul} peran="ADMIN" />
-        <main className="isi">{id === "dashboard" ? <Ringkasan /> : <Tabel key={id} id={id} />}</main>
+        <Navbar judul={menu.find(([k]) => k === id)[1] + (id === "dashboard" ? " Admin" : "")} peran="ADMIN" />
+        <main className="isi">{id === "dashboard" ? <Ringkasan /> : id === "visualisasi" ? <Visualisasi /> : <Tabel key={id} id={id} />}</main>
         <footer>© 2026 QDEMIC. All Rights Reserved.</footer>
       </div>
     </div>
