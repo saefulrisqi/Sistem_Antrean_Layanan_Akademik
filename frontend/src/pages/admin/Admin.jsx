@@ -1,6 +1,7 @@
 import { useState } from "react";
 import data from "./data.json";
 import Visualisasi from "./Visualisasi";
+import Popup from "./Popup";
 import Navbar from "../../components/navigation/Navbar";
 
 const menu = [["dashboard", "Dashboard"], ...Object.entries(data).map(([id, d]) => [id, d.judul]), ["visualisasi", "Visualisasi Algoritma"]];
@@ -52,17 +53,23 @@ function Tabel({ id }) {
 
   function klik(a, n) {
     if (a === "PDF" || a === "Excel") return setInfo("Ekspor " + a + " menunggu sambungan backend.");
-    setModal({ jenis: a, n, nilai: [...isi[n]] });
+    setModal({ jenis: a, n, awal: [...isi[n]] });
   }
 
-  function simpan(e) {
-    e.preventDefault();
-    const { jenis, n, nilai } = modal;
+  function tambah() {
+    const awal = kolom.map(() => "");
+    if (id === "petugas") Object.assign(awal, { 1: "PT-" + String(isi.length + 1).padStart(2, "0"), 4: "0", 5: "0" });
+    if (id === "kategori") awal[2] = "Aktif";
+    if (id === "knowledge") Object.assign(awal, { 1: "-", 3: "Draf", 4: "24 Des 2026" });
+    awal[aksi] = isi[0]?.[aksi] || "Ubah";
+    setModal({ jenis: "Tambah", awal });
+  }
+
+  function simpan(nilai) {
+    const { jenis, n } = modal;
     if (jenis === "Hapus") setIsi(isi.filter((_, i) => i !== n));
-    else if (jenis === "Tambah") {
-      const tombol = isi[0]?.[aksi] || "Ubah";
-      setIsi([...isi, nilai.map((v, i) => (i === aksi ? tombol : v))]);
-    } else {
+    else if (jenis === "Tambah") setIsi([...isi, nilai]);
+    else {
       if (jenis === "Aktifkan" || jenis === "Nonaktifkan") {
         const aktif = jenis === "Aktifkan";
         if (status >= 0) nilai[status] = id === "agen" ? (aktif ? "AVAILABLE" : "INACTIVE") : aktif ? "Aktif" : "Nonaktif";
@@ -73,14 +80,12 @@ function Tabel({ id }) {
     setModal(null);
   }
 
-  const form = modal && (modal.jenis === "Ubah" || modal.jenis === "Tambah");
-
   return (
     <>
       <div className="judul-baris">
         <input className="cari" placeholder="Cari…" value={cari} onChange={(e) => setCari(e.target.value)} />
         {bisaTambah && (
-          <button className="btn primary" onClick={() => setModal({ jenis: "Tambah", nilai: kolom.map(() => "") })}>+ Tambah {judul}</button>
+          <button className="btn primary" onClick={tambah}>+ Tambah {judul}</button>
         )}
       </div>
       <section className="card gulir">
@@ -103,25 +108,10 @@ function Tabel({ id }) {
       </section>
       {catatan.map((c) => c !== "Cari…" && <p className="redup" key={c}>{c}</p>)}
       {info && <p role="status">{info}</p>}
-      {modal && (
-        <div className="latar">
-          <form className="popup" onSubmit={simpan}>
-            <h2>{modal.jenis} {judul}{form || modal.jenis === "Detail" ? "" : "?"}</h2>
-            {kolom.slice(0, jumlahIsian).map((k, i) =>
-              form ? (
-                <input key={k} required aria-label={k} placeholder={k} value={modal.nilai[i]}
-                  onChange={(e) => setModal({ ...modal, nilai: modal.nilai.map((v, j) => (j === i ? e.target.value : v)) })} />
-              ) : (
-                <p key={k}><b>{k}:</b> {modal.nilai[i]}</p>
-              )
-            )}
-            <div className="pilihan">
-              <button type="button" className="btn outline" onClick={() => setModal(null)}>Batal</button>
-              {modal.jenis !== "Detail" && <button className="btn primary">{form ? "Simpan" : "Ya"}</button>}
-            </div>
-          </form>
-        </div>
+      {["operasional", "prioritas", "sistem"].includes(id) && (
+        <button className="btn primary" onClick={() => setInfo("Perubahan disimpan sementara (belum ke database).")}>Simpan</button>
       )}
+      {modal && <Popup id={id} kolom={kolom} jenis={modal.jenis} awal={modal.awal} tutup={() => setModal(null)} simpan={simpan} />}
     </>
   );
 }

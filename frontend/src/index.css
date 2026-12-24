@@ -127,3 +127,12 @@ th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--line); 
 .s2 { grid-area: 2 / 3 / 3 / 5; justify-self: center; }
 .s3 { grid-area: 3 / 1; }
 .s4 { grid-area: 3 / 2; }
+
+/* Popup admin */
+.popup.kiri { display: flex; flex-direction: column; gap: 10px; width: min(480px, 100%); background: #fff; text-align: left; }
+.popup.kiri label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+.popup.kiri select, .popup.kiri input { margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font-family: inherit; }
+.popup.kiri label.radio { display: inline-flex; flex-direction: row; margin-right: 16px; font-weight: 400; }
+.popup.kiri .radio input { width: auto; }
+.layanan { display: flex; gap: 10px; align-items: center; }
+.aksi-popup { display: flex; gap: 10px; flex-wrap: wrap; }
