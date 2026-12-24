@@ -1,0 +1,24 @@
+@echo off
+setlocal
+cd /d "%~dp0"
+set PYTHONDONTWRITEBYTECODE=1
+set PYTHONUTF8=1
+py -3.12 -V >nul 2>&1
+if not errorlevel 1 (
+  py -3.12 -B "run.py" %*
+  goto finish
+)
+py -3 -V >nul 2>&1
+if not errorlevel 1 (
+  py -3 -B "run.py" %*
+  goto finish
+)
+python -V >nul 2>&1
+if errorlevel 1 (
+  echo Pasang Python 3.12 dan aktifkan Add Python to PATH.
+  pause
+  exit /b 1
+)
+python -B "run.py" %*
+:finish
+if errorlevel 1 pause
