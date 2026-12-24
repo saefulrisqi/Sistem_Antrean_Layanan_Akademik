@@ -107,7 +107,7 @@ Setiap **180 menit kerja** menunggu, tiket naik satu tingkat (`LOW → MEDIUM �
 
 ### 4. Jam Operasional
 
-Bawaan: Senin–Jumat, 08.00–16.00 WIB. Tiket dapat diajukan kapan saja, tetapi baru diproses saat layanan buka. Administrator dapat menambahkan hari libur atau jadwal khusus.
+Layanan demo secara default buka 24 jam setiap hari (00:00–23:59 WIB, termasuk menit terakhir). Tiket dapat diajukan kapan saja, tetapi baru diproses saat layanan buka. Administrator dapat menambahkan hari libur atau jadwal khusus.
 
 ### 5. Penjadwalan Agen
 

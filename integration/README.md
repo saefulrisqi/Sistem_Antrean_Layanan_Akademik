@@ -23,7 +23,7 @@ Semua akun awal memakai sandi latihan yang dibuat pada inisialisasi. Gunakan pro
 
 Masukkan NIM numerik, isi seluruh kolom wajib, lalu tulis “Apa syarat konsultasi tugas akhir?” pada deskripsi. Pada jam buka, tunggu worker mengisi jawaban. Pilih **Masalah selesai** untuk mengembalikan kuota, atau **Minta bantuan petugas** untuk eskalasi. Pada akun yang menerima penawaran pilih **Ambil**, kirim balasan, lalu transfer ke rekan aktif. Penerima baru dapat membalas dan mengisi ringkasan penyelesaian. Pemohon dapat memberi nilai atau membuka kembali kasus.
 
-Jam awal Senin–Jumat 08.00–16.00 WIB. Di luar jam buka, tiket menunggu. Untuk demo di waktu lain gunakan jadwal tanggal khusus dari admin pada database latihan. Grafik +180 dan +360 memproyeksikan menit kerja bila tiket tetap menunggu. Proyeksi tidak memodifikasi antrean.
+Layanan demo buka setiap hari 24 jam WIB. Pasangan 00:00-23:59 mencakup menit terakhir hingga tengah malam. Saat pertama dijalankan, jadwal bawaan lama Senin-Jumat 08:00-16:00 diperbarui otomatis. Jadwal kustom dan pengecualian tanggal khusus tetap berlaku. Grafik +180 dan +360 memproyeksikan menit kerja bila tiket tetap menunggu. Proyeksi tidak memodifikasi antrean.
 
 ## Konfigurasi proses
 

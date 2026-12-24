@@ -111,15 +111,27 @@ class TimeInterval:
         object.__setattr__(self, "closes_at", close_t)
 
     @property
+    def full_day(self) -> bool:
+        """The admin HH:MM picker represents a whole day as 00:00-23:59."""
+        return self.opens_at == time.min and self.closes_at == time(23, 59)
+
+    def end_on(self, day: date, tz: tzinfo) -> datetime:
+        if self.full_day:
+            return datetime.combine(day + timedelta(days=1), time.min, tzinfo=tz)
+        return datetime.combine(day, self.closes_at, tzinfo=tz)
+
+    @property
     def duration(self) -> timedelta:
         """Durasi eksak interval dalam bentuk ``timedelta``."""
+        if self.full_day:
+            return timedelta(days=1)
         return datetime.combine(_REF_DATE, self.closes_at) - datetime.combine(
             _REF_DATE, self.opens_at
         )
 
     def contains(self, value: time) -> bool:
         """Mengembalikan ``True`` jika ``opens_at <= value < closes_at``."""
-        return self.opens_at <= value < self.closes_at
+        return self.full_day or self.opens_at <= value < self.closes_at
 
     def to_dict(self) -> dict[str, str]:
         """Mengonversi interval ke dictionary JSON-serializable."""
@@ -521,7 +533,7 @@ class OperatingCalendar:
                 break
             for interval in self._intervals_for_date_raw(day):
                 open_dt = datetime.combine(day, interval.opens_at, tzinfo=self._tz)
-                close_dt = datetime.combine(day, interval.closes_at, tzinfo=self._tz)
+                close_dt = interval.end_on(day, self._tz)
                 seg_start = max(start_local, open_dt) if offset == 0 else open_dt
                 if seg_start >= close_dt:
                     continue
@@ -572,7 +584,7 @@ class OperatingCalendar:
                 break
             for interval in self._intervals_for_date_raw(day):
                 open_dt = datetime.combine(day, interval.opens_at, tzinfo=self._tz)
-                close_dt = datetime.combine(day, interval.closes_at, tzinfo=self._tz)
+                close_dt = interval.end_on(day, self._tz)
                 if offset == 0:
                     if open_dt <= dt_local < close_dt:
                         return dt_local
@@ -592,9 +604,7 @@ class OperatingCalendar:
         local_time = dt_local.time()
         for interval in self._intervals_for_date_raw(dt_local.date()):
             if interval.contains(local_time):
-                return datetime.combine(
-                    dt_local.date(), interval.closes_at, tzinfo=self._tz
-                )
+                return interval.end_on(dt_local.date(), self._tz)
         return None
 
     def weekly_schedule(self) -> dict[int, tuple[TimeInterval, ...]]:
@@ -697,7 +707,7 @@ class OperatingCalendar:
         total = timedelta(0)
         for interval in self._intervals_for_date_raw(day):
             open_dt = datetime.combine(day, interval.opens_at, tzinfo=self._tz)
-            close_dt = datetime.combine(day, interval.closes_at, tzinfo=self._tz)
+            close_dt = interval.end_on(day, self._tz)
             seg_start = open_dt if lower_bound is None else max(open_dt, lower_bound)
             seg_end = close_dt if upper_bound is None else min(close_dt, upper_bound)
             if seg_end > seg_start:

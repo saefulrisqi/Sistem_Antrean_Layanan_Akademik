@@ -25,7 +25,7 @@ from flask import g, request, session, send_from_directory
 from werkzeug.serving import make_server
 from backend import create_app
 from backend.core.auth import require_roles, sessions as auth_sessions
-from backend.core.db import WIB, get_db
+from backend.core.db import WIB, get_db, write_tx
 from backend.core.errors import ApiError
 from backend.core.integration import adapter, algorithm
 from backend.tickets.integration import (
@@ -99,6 +99,23 @@ def _validate_schema_patterns(raw_schema, form_data):
                 )
 
 
+def install_daily_hours():
+    """Upgrade only the original demo schedule once, keeping date overrides."""
+    with write_tx() as db:
+        if db.execute("SELECT 1 FROM settings WHERE setting_key='daily_hours_v1'").fetchone():
+            return
+        rows = db.execute("SELECT weekday, opens_at, closes_at, is_closed, updated_by "
+                          "FROM operational_hours WHERE weekday IS NOT NULL ORDER BY weekday").fetchall()
+        if not rows:
+            return
+        if [tuple(r[:4]) for r in rows] == [(d, "08:00", "16:00", 0) for d in range(1, 6)]:
+            db.execute("UPDATE operational_hours SET opens_at='00:00', closes_at='23:59' WHERE weekday IS NOT NULL")
+            db.executemany("INSERT INTO operational_hours(weekday,opens_at,closes_at,is_closed,updated_by) "
+                           "VALUES(?,'00:00','23:59',0,?)", [(d, rows[0][4]) for d in (6, 7)])
+        db.execute("INSERT INTO settings(setting_key,setting_value,updated_by,updated_at) "
+                   "VALUES('daily_hours_v1','true',?,CURRENT_TIMESTAMP)", (rows[0][4],))
+
+
 def make_app(home, password=None):
     home = Path(home).expanduser().resolve()
     app = create_app(dict(DATABASE=str(home / "portal.sqlite3"),
@@ -135,6 +152,7 @@ def make_app(home, password=None):
         # Retry catalog initialization after an interrupted first start.
         if not db.execute("SELECT 1 FROM services WHERE service_id=101").fetchone():
             catalog.install()
+        install_daily_hours()
 
     @app.before_request
     def enforce_form_patterns():

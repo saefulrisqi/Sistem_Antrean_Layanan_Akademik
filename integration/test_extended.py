@@ -137,6 +137,7 @@ def test_aging_edit_reset_and_quota_rules(tmp_path, monkeypatch):
     # Gunakan jam tutup agar tidak diklaim AI saat menguji aging murni.
     with app.app_context():
         db = get_db()
+        db.execute("UPDATE operational_hours SET opens_at='08:00', closes_at='16:00' WHERE weekday IS NOT NULL")
         db.execute("UPDATE tickets SET created_at=? WHERE ticket_id=?", (MON_14.isoformat(), t2.json["ticket_id"]))
         db.execute("UPDATE queues SET queue_entered_at=?, aging_started_at=? WHERE ticket_id=?",
                    (MON_14.isoformat(), MON_14.isoformat(), t2.json["ticket_id"]))

@@ -30,6 +30,10 @@ def submit(student, service=108, question="Apa syarat konsultasi tugas akhir?", 
 def test_student(demo, tmp_path):
     app, student, password = demo
     path = submit(student)
+    with app.app_context():
+        db = get_db()
+        # Jadwal terbatas khusus untuk menguji waktu di luar jam kerja.
+        db.execute("UPDATE operational_hours SET opens_at='08:00', closes_at='16:00' WHERE weekday IS NOT NULL")
     tick(app, OPEN.replace(hour=22))
     assert student.get(path).json["status"] == "WAITING"
     tick(app, OPEN)
