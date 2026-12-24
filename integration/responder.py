@@ -192,6 +192,20 @@ def select_style(intent):
     return None
 
 
+# Alamat publik diisi setelah Worker berhasil dipasang. Tidak memuat key.
+WORKER_URL = "https://qdemic-gemini-247.qdemic-247-team.workers.dev"
+
+
+def _worker_answer(service, intent):
+    import requests
+    response = requests.post(WORKER_URL + "/answer",
+                             json={"service": service, "intent": intent},
+                             timeout=(4, 32), allow_redirects=False)
+    if response.status_code == 200:
+        return response.json()["answer"]
+    return None
+
+
 def answer(payload):
     result = catalog.answer(payload)
     if result.get("kind") != "TEMPLATE":
@@ -206,15 +220,20 @@ def answer(payload):
     )
     provider = _provider()
 
-    if provider == "gemini":
+    if provider == "gemini" or (not provider and WORKER_URL and os.getenv("QDEMIC_CLOUD") == "1"):
         try:
-            composed = _compose_gemini(intent, guide, required)
+            if provider == "gemini":
+                composed = _compose_gemini(intent, guide, required)
+            else:
+                composed = _worker_answer(payload["service_id"], intent)
         except Exception:
             composed = None
         if composed and _validate_grounded(composed, guide, required):
             result["kind"] = "AI"
+            print("Jawaban Gemini lolos validasi.", flush=True)
             result["body"] = composed[:10000]
             return result
+        print("Gemini tidak tersedia atau jawaban ditolak. Memakai template lokal.", flush=True)
     elif provider == "9router":
         style = None
         try:

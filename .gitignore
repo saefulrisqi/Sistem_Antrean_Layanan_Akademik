@@ -36,3 +36,7 @@
 !/ai/.env.example
 __pycache__/
 *.pyc
+
+.wrangler/
+.dev.vars*
+*.dpapi

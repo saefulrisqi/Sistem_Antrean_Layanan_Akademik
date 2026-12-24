@@ -190,3 +190,22 @@ def test_gemini_answer_saved_to_database_via_tick(monkeypatch, tmp_path):
     assert row["status"] == "AI_RESPONDED"
     assert msg["source"] == "AI"
     assert "Halo! Untuk konsultasi tugas akhir" in msg["body"]
+
+
+def test_cloud_without_user_key(monkeypatch):
+    monkeypatch.setenv("QDEMIC_CLOUD", "1")
+    monkeypatch.setenv("QDEMIC_GEMINI", "0")
+    monkeypatch.setenv("QDEMIC_9ROUTER", "0")
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setattr(responder, "WORKER_URL", "https://worker.example")
+    with patch("requests.post") as send:
+        send.return_value.status_code = 200
+        send.return_value.json.return_value = {"answer": VALID_GEMINI_TEXT}
+        assert responder.answer(PAYLOAD)["kind"] == "AI"
+        send.assert_called_once_with("https://worker.example/answer",
+                                     json={"service": 108, "intent": "persyaratan"},
+                                     timeout=(4, 32), allow_redirects=False)
+        send.return_value.status_code = 429
+        assert responder.answer(PAYLOAD)["kind"] == "TEMPLATE"
+        assert responder.answer(dict(PAYLOAD, requires_officer=True))["kind"] == "ESCALATE"
+        assert send.call_count == 2

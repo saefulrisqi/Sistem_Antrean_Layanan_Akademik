@@ -1,5 +1,6 @@
 @echo off
 setlocal
+if not defined QDEMIC_CLOUD set "QDEMIC_CLOUD=1"
 cd /d "%~dp0"
 set PYTHONDONTWRITEBYTECODE=1
 set PYTHONUTF8=1
