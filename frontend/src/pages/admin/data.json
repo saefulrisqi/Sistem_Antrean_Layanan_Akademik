@@ -336,5 +336,116 @@
    ]
   ],
   "catatan": []
+ },
+ "operasional": {
+  "judul": "Operasional",
+  "kolom": [
+   "Pengaturan",
+   "Nilai contoh",
+   "Aksi"
+  ],
+  "baris": [
+   [
+    "Hari kerja",
+    "Senin–Jumat",
+    "Ubah"
+   ],
+   [
+    "Jam operasional",
+    "08.00–16.00 WIB",
+    "Ubah"
+   ],
+   [
+    "Hari libur",
+    "25 Des 2026",
+    "Ubah"
+   ]
+  ],
+  "catatan": []
+ },
+ "prioritas": {
+  "judul": "Prioritas",
+  "kolom": [
+   "Prioritas",
+   "Bobot",
+   "Keterangan"
+  ],
+  "baris": [
+   [
+    "HIGH",
+    "3",
+    "Prioritas tertinggi"
+   ],
+   [
+    "MEDIUM",
+    "2",
+    "Prioritas menengah"
+   ],
+   [
+    "LOW",
+    "1",
+    "Prioritas terendah"
+   ]
+  ],
+  "catatan": [
+   "Jika prioritas sama, tiket yang masuk lebih awal dilayani dulu (FIFO)."
+  ]
+ },
+ "laporan": {
+  "judul": "Laporan",
+  "kolom": [
+   "Laporan",
+   "Periode",
+   "Aksi"
+  ],
+  "baris": [
+   [
+    "Statistik tiket",
+    "Des 2026",
+    "PDF · Excel"
+   ],
+   [
+    "Kinerja AI",
+    "Des 2026",
+    "PDF · Excel"
+   ],
+   [
+    "Kinerja petugas",
+    "Des 2026",
+    "PDF · Excel"
+   ],
+   [
+    "Waktu tunggu",
+    "Des 2026",
+    "PDF · Excel"
+   ]
+  ],
+  "catatan": []
+ },
+ "sistem": {
+  "judul": "Sistem",
+  "kolom": [
+   "Pengaturan",
+   "Nilai contoh",
+   "Aksi"
+  ],
+  "baris": [
+   [
+    "Batas tiket aktif",
+    "3 per akun",
+    "Ubah"
+   ],
+   [
+    "Sesi otomatis keluar",
+    "30 menit",
+    "Ubah"
+   ],
+   [
+    "Notifikasi",
+    "Aktif",
+    "Ubah"
+   ]
+  ],
+  "catatan": []
  }
 }
