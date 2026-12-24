@@ -1,0 +1,42 @@
+import { useEffect, useState } from "react";
+import Auth from "./pages/Auth";
+import BuatPengajuan from "./pages/BuatPengajuan";
+import Riwayat from "./pages/Riwayat";
+import Notifikasi from "./pages/Notifikasi";
+import Dashboard from "./pages/Dashboard";
+import DetailTiket from "./pages/DetailTiket";
+import MainLayout from "./components/navigation/MainLayout";
+
+export function pindah(halaman) {
+  window.location.hash = halaman;
+}
+
+export default function App() {
+  const [halaman, setHalaman] = useState(window.location.hash.slice(1));
+
+  useEffect(() => {
+    const ubah = () => setHalaman(window.location.hash.slice(1));
+    window.addEventListener("hashchange", ubah);
+    return () => window.removeEventListener("hashchange", ubah);
+  }, []);
+
+  if (halaman === "" || halaman === "login") {
+    return <Auth login={halaman === "login"} />;
+  }
+  if (halaman === "pengajuan") {
+    return <MainLayout judul="Buat Pengajuan" aktif="pengajuan"><BuatPengajuan /></MainLayout>;
+  }
+  if (halaman === "riwayat") {
+    return <MainLayout judul="Riwayat Tiket Saya" aktif="riwayat"><Riwayat /></MainLayout>;
+  }
+  if (halaman === "notifikasi") {
+    return <MainLayout judul="Notifikasi" aktif="notifikasi"><Notifikasi /></MainLayout>;
+  }
+  if (halaman === "tiket") {
+    return <MainLayout judul="Tiket Saya" aktif="tiket"><DetailTiket /></MainLayout>;
+  }
+  if (halaman === "dashboard") {
+    return <MainLayout judul="Dashboard" aktif="dashboard"><Dashboard /></MainLayout>;
+  }
+  return <MainLayout judul="QDEMIC"><p>Halaman ini belum dibuat.</p></MainLayout>;
+}
