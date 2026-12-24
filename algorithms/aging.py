@@ -27,8 +27,6 @@ _PROMOTABLE_PRIORITIES: Final[tuple[Priority, ...]] = (
 
 @dataclass(frozen=True)
 class _AgingEvent:
-    """Satu kandidat peristiwa kenaikan prioritas di dalam heap peristiwa."""
-
     event_id: int
     promote_at: datetime
     old_queue_entered_at: datetime
@@ -40,7 +38,6 @@ class _AgingEvent:
 
     @property
     def sort_key(self) -> tuple[datetime, datetime, int]:
-        """Kunci urutan kronologis dan pemecah seri masuk lama."""
         return (self.promote_at, self.old_queue_entered_at, self.old_entry_seq)
 
 
@@ -53,12 +50,6 @@ def _event_id_key(event: _AgingEvent) -> int:
 
 
 class AgingManager:
-    """Pengelola kenaikan prioritas otomatis berdasarkan jam operasional.
-
-    Seluruh evaluasi memakai timezone milik ``OperatingCalendar`` (default WIB
-    UTC+07:00) dan aritmetika ``timedelta`` eksak agar tidak terjadi galat
-    pembulatan floating point pada batas ambang.
-    """
 
     def __init__(
         self,
@@ -66,20 +57,8 @@ class AgingManager:
         *,
         threshold_minutes: int | float = DEFAULT_AGING_THRESHOLD_MINUTES,
     ) -> None:
-        """Membuat pengelola Aging baru.
-
-        Args:
-            calendar: Kalender jam operasional aktif.
-            threshold_minutes: Ambang menit operasional untuk naik satu tingkat
-                (default: 180 menit).
-
-        Raises:
-            TypeError: Jika ``calendar`` bukan instance ``OperatingCalendar``.
-            ValueError: Jika ``threshold_minutes`` bukan angka positif terbatas.
-        """
         if not isinstance(calendar, OperatingCalendar):
             raise TypeError(
-                "calendar harus berupa instance OperatingCalendar, "
                 f"bukan {type(calendar).__name__}."
             )
         validated_threshold = validate_positive_number(
@@ -92,17 +71,14 @@ class AgingManager:
 
     @property
     def calendar(self) -> OperatingCalendar:
-        """Kalender operasional yang digunakan untuk perhitungan Aging."""
         return self._calendar
 
     @property
     def threshold_minutes(self) -> int | float:
-        """Ambang menit operasional per satu kali kenaikan prioritas."""
         return self._threshold_minutes
 
     @property
     def threshold_duration(self) -> timedelta:
-        """Ambang durasi operasional eksak dalam bentuk ``timedelta``."""
         return self._threshold_duration
 
     def next_promotion_time(self, ticket: Ticket) -> datetime | None:
