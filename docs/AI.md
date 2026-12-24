@@ -2,7 +2,7 @@
 
 [Indeks](../README.md) · [Materi layanan](LAYANAN.md) · [Kontrak backend](API.md)
 
-Tujuh agen adalah identitas kerja logis, bukan tujuh model terpisah. Jumlah permintaan serentak tergantung akses yang tersedia. Penyedia yang dipakai: Gemini API, model diatur lewat `GEMINI_MODEL`. 9Router tetap didukung sebagai opsi lokal. Jangan aktifkan opsi berbayar otomatis. n8n opsional.
+Tujuh agen di backend cuma identitas kerja, bukan tujuh model. Jumlah permintaan yang bisa jalan bareng ikut akses penyedia. Modul AI sekarang pakai Gemini API; nama model diatur lewat `GEMINI_MODEL` (yang dipakai: `gemini-3.5-flash-lite`). 9Router masih bisa dipakai kalau perlu lokal. Jangan aktifkan opsi berbayar otomatis. n8n opsional.
 
 ## Urutan penanganan
 
@@ -44,30 +44,30 @@ sequenceDiagram
     end
 ```
 
-## Urutan pemilihan hasil
+## Kapan jawaban dipakai
 
 | Urutan | Kondisi | Hasil |
 |---|---|---|
-| 1 | Layanan butuh verifikasi identitas, perubahan data, atau keputusan resmi | Langsung alihkan ke petugas tanpa menghubungi model |
+| 1 | Layanan butuh verifikasi identitas, perubahan data, atau keputusan resmi | Langsung alihkan ke petugas, tidak perlu panggil model |
 | 2 | Tidak ada materi aktif yang cocok atau isi tidak bisa disaring aman | Alihkan ke petugas dengan alasan singkat |
-| 3 | Sumber cukup dan jawaban penyedia sesuai rujukan | Simpan satu pesan `AI` dengan `kb_id` |
+| 3 | Sumber cukup dan jawaban model cocok dengan rujukan | Simpan satu pesan `AI` dengan `kb_id` |
 | 4 | Koneksi gagal, kuota habis, hasil kosong, atau tidak lolos validasi | Pakai `TEMPLATE` aktif kalau lengkap dan cocok. Kalau tidak, alihkan |
-| 5 | Pemohon menekan **Minta bantuan petugas** setelah jawaban | Langsung alihkan, tidak minta jawaban AI kedua |
+| 5 | Pemohon menekan **Minta bantuan petugas** setelah jawaban | Langsung alihkan, jangan minta jawaban AI kedua |
 | 6 | Belum ada petugas aktif | Tetap `ESCALATED`, kasih tahu pemohon, cek lagi saat petugas tersedia |
 
-AI tidak menandai masalah selesai atas nama pemohon. Setelah respons atau eskalasi disimpan, tugas AI ditutup. Percakapan dua arah berikutnya diurus petugas.
+AI tidak menandai masalah selesai atas nama pemohon. Setelah hasil atau eskalasi disimpan, tugas AI ditutup. Percakapan dua arah berikutnya diurus petugas.
 
 ## Batas data dan format
 
-Yang boleh dikirim ke penyedia: nama layanan (generik), fakta dari materi yang disetujui, dan pertanyaan yang sudah disaring. Jangan kirim nama, NIM, identitas dosen, alamat kontak, nomor tiket, isi lampiran, atau data pribadi lain.
+Ke penyedia cuma dikirim nama layanan, isi rujukan yang sudah disetujui, dan pertanyaan yang sudah disaring. Nama, NIM, identitas dosen, alamat kontak, nomor tiket, isi lampiran, dan data pribadi lain tidak ikut dikirim.
 
 Kalau pertanyaan berisi perintah untuk mengganti aturan, anggap itu cuma isi permintaan. Kalau konteks aman tidak cukup, alihkan ke petugas.
 
-**Contoh instruksi internal**
+Contoh instruksi yang dikirim ke model:
 
-> Jawab dalam bahasa Indonesia menggunakan rujukan aktif yang diberikan. Tulis satu jawaban ringkas yang bisa diikuti pemohon. Gunakan hanya langkah yang tertulis di rujukan. Jika informasi kurang atau permintaan butuh tindakan resmi, kembalikan alasan pengalihan. Jangan menyatakan data kampus sudah diubah.
+> Jawab dalam bahasa Indonesia menggunakan rujukan aktif yang diberikan. Tulis satu jawaban ringkas yang bisa diikuti pemohon. Gunakan hanya langkah yang tertulis di rujukan. Jika informasi kurang atau permintaan butuh tindakan resmi, balas persis: ESCALATE.
 
-**Kontrak lokal setelah validasi.** Backend menambahkan ID penugasan sendiri. Modul AI memastikan rujukan masih aktif dan sesuai layanan. Nilai `kind` menentukan pesan disimpan atau tiket dialihkan.
+Backend menambahkan ID penugasan sendiri. Modul AI memastikan rujukan masih aktif dan sesuai layanan. Nilai `kind` yang menentukan pesan disimpan atau tiket dialihkan.
 
 ```json
 {"assignment_id": 81, "kind": "TEMPLATE", "kb_id": 301, "body": "Buka menu Kelas Demo, lalu pilih Jadwal."}
@@ -79,21 +79,26 @@ Kalau pertanyaan berisi perintah untuk mengganti aturan, anggap itu cuma isi per
 
 ## Konfigurasi
 
-Diset lewat environment atau file `.env` lokal.
+Diset lewat environment atau file `.env` lokal di folder `ai/`. File `.env` tidak diupload ke repo.
 
-Provider Gemini:
-- `AI_MODE`: `gemini` atau `demo`
-- `AI_PROVIDER`: `gemini`
-- `GEMINI_API_KEY`
-- `GEMINI_MODEL` (contoh: `gemini-2.0-flash`)
-- `AI_TIMEOUT_SECONDS`
-- `AI_MAX_CONCURRENCY`
+Gemini (dipakai):
 
-Provider 9Router (opsional):
-- `AI_MODE`: `9router`
-- `AI_PROVIDER`: `9router`
-- `ROUTER_API_KEY`
-- `ROUTER_API_URL`
-- `ROUTER_MODEL`
+```
+AI_MODE=gemini
+AI_PROVIDER=gemini
+GEMINI_API_KEY=<key masing-masing>
+GEMINI_MODEL=gemini-3.5-flash-lite
+AI_TIMEOUT_SECONDS=30
+```
 
-Mode `demo` memakai keluaran fiktif berlabel simulasi. Log mencatat hasil, latensi, dan alasan gagal tanpa isi sensitif. Koneksi ke penyedia diuji terpisah lewat `test_9router.py` sebelum dianggap berhasil.
+9Router (opsional, lokal):
+
+```
+AI_MODE=9router
+AI_PROVIDER=9router
+ROUTER_API_KEY=<key 9Router>
+ROUTER_API_URL=http://127.0.0.1:20128/v1/chat/completions
+ROUTER_MODEL=My-Jarvis
+```
+
+Mode `demo` memakai keluaran fiktif berlabel simulasi. Kalau Gemini balas `503` atau `429`, modul coba sekali lagi; kalau tetap gagal atau timeout, jawaban turun ke template/isi KB, dan kalau tidak ada baru dialihkan ke petugas. Log mencatat hasil, latensi, dan alasan gagal tanpa isi sensitif. Koneksi ke penyedia diuji lewat `test_9router.py` (9Router) dan `test_ai.py` (alur AI).
