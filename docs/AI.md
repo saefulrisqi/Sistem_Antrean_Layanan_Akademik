@@ -2,7 +2,7 @@
 
 [Indeks](../README.md) · [Materi layanan](LAYANAN.md) · [Kontrak backend](API.md)
 
-Tujuh agen adalah identitas kerja logis, bukan tujuh model terpisah. Jumlah permintaan serentak tergantung akses yang tersedia. Kandidat penyedia gratis yang dipakai: 9Router dengan model My-Jarvis. Ketersediaan kuota dan akses tim masih dicek. Jangan aktifkan opsi berbayar otomatis. n8n opsional.
+Tujuh agen adalah identitas kerja logis, bukan tujuh model terpisah. Jumlah permintaan serentak tergantung akses yang tersedia. Penyedia yang dipakai: Gemini API, model diatur lewat `GEMINI_MODEL`. 9Router tetap didukung sebagai opsi lokal. Jangan aktifkan opsi berbayar otomatis. n8n opsional.
 
 ## Urutan penanganan
 
@@ -79,14 +79,21 @@ Kalau pertanyaan berisi perintah untuk mengganti aturan, anggap itu cuma isi per
 
 ## Konfigurasi
 
-Diset lewat environment, jangan disimpan di repo:
+Diset lewat environment atau file `.env` lokal (tidak diupload ke repo).
 
-- `AI_MODE`: `demo` atau `9router`
-- `AI_PROVIDER`: `demo` atau `9router`
-- `ROUTER_API_KEY`
-- `ROUTER_API_URL`
-- `ROUTER_MODEL`
+Provider Gemini:
+- `AI_MODE`: `gemini` atau `demo`
+- `AI_PROVIDER`: `gemini`
+- `GEMINI_API_KEY`
+- `GEMINI_MODEL` (contoh: `gemini-2.0-flash`)
 - `AI_TIMEOUT_SECONDS`
 - `AI_MAX_CONCURRENCY`
 
-Mode `demo` memakai keluaran fiktif berlabel simulasi. Log mencatat hasil, latensi, dan alasan gagal tanpa isi sensitif. Koneksi ke 9Router diuji terpisah lewat `test_9router.py` sebelum dianggap berhasil.
+Provider 9Router (opsional):
+- `AI_MODE`: `9router`
+- `AI_PROVIDER`: `9router`
+- `ROUTER_API_KEY`
+- `ROUTER_API_URL`
+- `ROUTER_MODEL`
+
+Mode `demo` memakai keluaran fiktif berlabel simulasi. Log mencatat hasil, latensi, dan alasan gagal tanpa isi sensitif. Koneksi ke penyedia diuji terpisah lewat `test_9router.py` sebelum dianggap berhasil.
