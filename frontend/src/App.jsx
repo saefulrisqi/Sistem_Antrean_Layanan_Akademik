@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Admin from "./pages/admin/Admin";
+import Petugas from "./pages/Petugas";
 import Auth from "./pages/Auth";
 import BuatPengajuan from "./pages/BuatPengajuan";
 import Riwayat from "./pages/Riwayat";
@@ -23,6 +24,9 @@ export default function App() {
     return () => window.removeEventListener("hashchange", ubah);
   }, []);
 
+  if (halaman.startsWith("petugas")) {
+    return <Petugas bagian={halaman.slice(8)} />;
+  }
   if (halaman.startsWith("admin")) {
     return <Admin bagian={halaman.slice(6)} />;
   }

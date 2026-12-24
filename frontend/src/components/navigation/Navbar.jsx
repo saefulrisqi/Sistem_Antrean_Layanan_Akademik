@@ -9,7 +9,7 @@ export default function Navbar({ judul, peran = sessionStorage.getItem("peran") 
     <header className="navbar">
       <strong>{judul}</strong>
       <div className="user">
-        {peran !== "ADMIN" && (
+        {(peran === "MAHASISWA" || peran === "DOSEN") && (
           <button aria-label="Notifikasi" onClick={() => pindah("notifikasi")}>🔔</button>
         )}
         <button aria-expanded={buka} onClick={() => setBuka(!buka)}>
