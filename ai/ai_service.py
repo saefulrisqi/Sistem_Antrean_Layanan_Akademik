@@ -36,7 +36,7 @@ class AIService:
         self.dataset = self._load_dataset()
     
     def _load_dataset(self) -> list:
-        path = os.path.join(os.path.dirname(__file__), "..", "knowledge-base", "dataset_permasalahan_akademik.json")
+        path = os.path.join(os.path.dirname(__file__), "..", "knowledge_base", "dataset_permasalahan_akademik.json")
         try:
             if os.path.exists(path):
                 with open(path, "r", encoding="utf-8") as f:
