@@ -1,6 +1,28 @@
 """Konfigurasi modul AI. Nilai bisa dioverride lewat environment."""
 
 import os
+from pathlib import Path
+
+
+def _load_dotenv():
+    path = Path(__file__).with_name(".env")
+    if not path.is_file():
+        return
+    try:
+        for line in path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            key = key.strip()
+            value = value.strip().strip('"').strip("'")
+            if key and key not in os.environ:
+                os.environ[key] = value
+    except OSError:
+        pass
+
+
+_load_dotenv()
 
 AI_PROVIDER = os.getenv("AI_PROVIDER", "demo")
 AI_API_KEY = os.getenv("AI_API_KEY", "")
